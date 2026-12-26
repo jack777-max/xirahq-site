@@ -186,6 +186,28 @@ footer a{color:var(--cyan);text-decoration:none}
 .small-note{color:var(--muted);font-size:12px;margin-top:8px}
 @media(max-width:560px){.msg{max-width:92%}#messages{height:340px}.tok .nm{max-width:104px}th.hide,td.hide{display:none}}
 
+
+/* xira tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.tool{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px;min-width:0}
+.tool h3{color:var(--cyan);font-size:18px;margin-bottom:6px}
+.tool p{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:12px}
+.toolrow{display:flex;gap:8px;flex-wrap:wrap}
+.toolrow input{flex:1;min-width:120px;background:#060d1c;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;font-size:14px;outline:none;text-transform:uppercase}
+.toolrow input:focus{border-color:var(--cyan)}
+.tool .btn{padding:11px 16px;font-size:14px}
+.toolout{margin-top:12px;font-size:14px;line-height:1.6;color:#d6e6ff;word-break:break-word}
+.toolout .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.toolout .row:last-child{border-bottom:0}
+.mini{font-size:12px;color:var(--muted)}
+.score{font-size:34px;font-weight:800;color:var(--cyan)}
+.barwrap{height:8px;background:#060d1c;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.barfill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--cyan)}
+.pill.bad{color:#ffb3c0;border-color:#6b2135}.pill.good{color:#a7ffd2;border-color:#14532d}
+.xbtn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 9px;cursor:pointer;flex:none}
+.alertbox{border:1px solid #6b4a12;background:rgba(255,180,60,.08);border-radius:14px;padding:13px 15px;color:#ffd9a0;font-size:14px;line-height:1.6;margin-bottom:14px;display:none}
+
 /* realistic hologram sprite */
 .xira-real{position:relative;margin:18px auto 0;width:min(460px,92vw);aspect-ratio:1/1;border-radius:20px;background-image:url('assets/xira-real.webp');background-size:200% 200%;background-position:0 0;box-shadow:0 0 42px rgba(77,227,255,.28),inset 0 0 0 1px rgba(77,227,255,.35);overflow:hidden;animation:breatheReal 3.8s ease-in-out infinite;transform-origin:50% 82%}
 .xira-real::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,7,15,.28)),repeating-linear-gradient(0deg,rgba(77,227,255,.045) 0 1px,transparent 1px 4px);mix-blend-mode:screen;pointer-events:none}
@@ -204,12 +226,38 @@ footer a{color:var(--cyan);text-decoration:none}
 .stage.speaking .xira-real{transform:translateY(var(--nod,0px)) rotate(var(--tilt,0deg)) scale(1.012)}
 .stage.speaking .voice-ring{transform:scale(var(--voice-scale,1));opacity:var(--voice-opacity,.55)}
 .stage.speaking .xira-frame.open{clip-path:inset(52% 0 0 0)}
-.viseme{position:absolute;left:44.1%;top:30.4%;width:8.4%;aspect-ratio:1.55;transform:translate(-50%,-50%);opacity:0;transition:opacity .05s linear;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.viseme{position:absolute;left:46.2%;top:30.7%;width:8.4%;aspect-ratio:1.55;transform:translate(-50%,-50%);opacity:0;transition:opacity .05s linear;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 .stage.speaking .viseme{opacity:1}
 .viseme path,.viseme ellipse{transition:all .06s ease-in-out}
-.viseme .lip{fill:#b96a72}.viseme .inner{fill:#4a161d}.viseme .teeth{fill:#f4ecec}.viseme .tongue{fill:#c65d68}
+.viseme .lip{fill:#9e5560}.viseme .inner{fill:#4a161d}.viseme .teeth{fill:#f4ecec}.viseme .tongue{fill:#c65d68}
 .stage.listening .xira-real{background-position:100% 100%;animation:breatheReal 3.2s ease-in-out infinite}
 .stage.thinking .xira-real{background-position:100% 0}
+
+/* strong speaking motion, mobile visible */
+.stage.speaking .xira-real{animation:speakBody .46s ease-in-out infinite alternate!important;will-change:transform}
+@keyframes speakBody{0%{transform:translateY(0) rotate(-.7deg) scale(1.005)}55%{transform:translateY(-7px) rotate(.35deg) scale(1.02)}100%{transform:translateY(-2px) rotate(.85deg) scale(1.012)}}
+.stage.speaking .voice-ring{animation:none;transform:translate(-50%,-50%) scale(var(--voice-scale,1.05));opacity:var(--voice-opacity,.8);border-width:3px}
+.viseme{width:9.6%!important;z-index:5;opacity:0}
+.stage.speaking .viseme{opacity:.94}
+.stage[data-viseme="A"] .viseme{transform:translate(-50%,-50%) scale(1.12,1.35)}
+.stage[data-viseme="I"] .viseme{transform:translate(-50%,-50%) scale(1.28,.72)}
+.stage[data-viseme="U"] .viseme{transform:translate(-50%,-50%) scale(.72,1.05)}
+.stage[data-viseme="E"] .viseme{transform:translate(-50%,-50%) scale(1.18,.95)}
+.stage[data-viseme="O"] .viseme{transform:translate(-50%,-50%) scale(.88,1.3)}
+.stage[data-viseme="closed"] .viseme{transform:translate(-50%,-50%) scale(1,.55)}
+.gesture-hand{position:absolute;bottom:9%;width:17%;z-index:4;opacity:0;pointer-events:none;filter:drop-shadow(0 0 10px rgba(77,227,255,.8));transition:opacity .15s}
+.gesture-hand.left{left:4%}.gesture-hand.right{right:4%;transform:scaleX(-1)}
+.stage.speaking .gesture-hand{opacity:.96}
+.stage.speaking .gesture-hand.left{animation:handL .62s ease-in-out infinite alternate}
+.stage.speaking .gesture-hand.right{animation:handR .62s ease-in-out infinite alternate-reverse}
+@keyframes handL{from{transform:translateY(10px) rotate(-9deg)}to{transform:translateY(-22px) rotate(11deg)}}
+@keyframes handR{from{transform:scaleX(-1) translateY(10px) rotate(-9deg)}to{transform:scaleX(-1) translateY(-24px) rotate(12deg)}}
+.wavebars{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);display:none;gap:4px;align-items:flex-end;height:34px;z-index:6}
+.stage.speaking .wavebars{display:flex}
+.wavebars i{display:block;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--cyan),var(--violet));animation:wavebar .42s ease-in-out infinite alternate}
+.wavebars i:nth-child(2n){animation-delay:.09s}.wavebars i:nth-child(3n){animation-delay:.17s}.wavebars i:nth-child(4n){animation-delay:.25s}
+@keyframes wavebar{from{height:7px}to{height:32px}}
+
 </style>
 </head>
 <body>
@@ -217,7 +265,7 @@ footer a{color:var(--cyan);text-decoration:none}
 <header>
   <div class="logo">XIRA</div>
   <nav>
-    <a href="#talk">Talk</a><a href="#market">Market</a><a href="#about">About</a><a href="#utility">Utility</a><a href="#faq">FAQ</a><a href="#whitepaper">Whitepaper</a>
+    <a href="#talk">Talk</a><a href="#tools">Tools</a><a href="#market">Market</a><a href="#about">About</a><a href="#utility">Utility</a><a href="#faq">FAQ</a><a href="#whitepaper">Whitepaper</a>
   </nav>
   <span class="badge">xirahq.xyz</span>
 </header>
@@ -240,7 +288,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <div class="stage" id="stage">
     <div class="grid"></div>
     <div class="ring"></div><div class="ring ring2"></div><div class="voice-ring"></div>
-    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"><div class="xira-frame closed"></div><div class="xira-frame open"></div><svg class="viseme" viewBox="0 0 100 64" aria-hidden="true"><defs><filter id="vsoft"><feGaussianBlur stdDeviation="0.7"/></filter></defs><g filter="url(#vsoft)"><path class="lip" d="M8 32 Q50 4 92 32 Q50 60 8 32Z"/><path class="inner" d="M22 32 Q50 18 78 32 Q50 48 22 32Z"/><path class="teeth" d="M30 27 Q50 20 70 27 L66 33 Q50 29 34 33Z"/><ellipse class="tongue" cx="50" cy="42" rx="15" ry="6"/></g></svg></div>
+    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"><div class="xira-frame closed"></div><div class="xira-frame open"></div><svg class="viseme" viewBox="0 0 100 64" aria-hidden="true"><defs><filter id="vsoft"><feGaussianBlur stdDeviation="0.7"/></filter></defs><g filter="url(#vsoft)"><path class="lip" d="M8 32 Q50 4 92 32 Q50 60 8 32Z"/><path class="inner" d="M22 32 Q50 18 78 32 Q50 48 22 32Z"/><path class="teeth" d="M30 27 Q50 20 70 27 L66 33 Q50 29 34 33Z"/><ellipse class="tongue" cx="50" cy="42" rx="15" ry="6"/></g></svg><svg class="gesture-hand left" viewBox="0 0 100 110" aria-hidden="true"><path d="M28 104 V58 q-12-4-10-17 q2-11 12-8 l4 8 V24 q0-10 9-10 q8 0 8 10 V14 q0-10 9-10 q9 0 9 11 v7 q1-9 9-8 q8 1 7 11 l-3 24 q10-6 15 1 q5 8-4 17 l-16 18 q-8 12-24 16 z" fill="rgba(120,225,255,.28)" stroke="#4de3ff" stroke-width="3"/></svg><svg class="gesture-hand right" viewBox="0 0 100 110" aria-hidden="true"><path d="M28 104 V58 q-12-4-10-17 q2-11 12-8 l4 8 V24 q0-10 9-10 q8 0 8 10 V14 q0-10 9-10 q9 0 9 11 v7 q1-9 9-8 q8 1 7 11 l-3 24 q10-6 15 1 q5 8-4 17 l-16 18 q-8 12-24 16 z" fill="rgba(120,225,255,.28)" stroke="#4de3ff" stroke-width="3"/></svg><div class="wavebars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="statusbar">
       <div id="statusText">Xira is awake. Say something.</div>
       <div class="mood" id="moodText">mood: curious · core stable</div>
@@ -260,6 +308,7 @@ footer a{color:var(--cyan);text-decoration:none}
       <button class="chip" data-q="How is ORBIO doing right now?">How is ORBIO doing?</button>
       <button class="chip" data-q="What is trending on Robinhood Chain?">What is trending?</button>
       <button class="chip" data-q="Who are you, Xira?">Who are you?</button>
+      <button class="chip" id="hearChip">Hear Xira speak</button>
       <button class="chip" data-q="When does XIRA launch and what is the contract?">Launch and contract?</button>
     </div>
     <div class="composer">
@@ -294,6 +343,40 @@ footer a{color:var(--cyan);text-decoration:none}
     <div class="card"><h3>She remembers the day</h3><p>Every day she writes a diary entry about what the chain did and how it made her feel. No two days read the same.</p></div>
     <div class="card"><h3>You steer her</h3><p>Vote on her next deep dive, her next mood, her next experiment. Holders will get more of her time and a louder vote.</p></div>
   </div>
+</section>
+
+
+<section id="tools">
+  <h2>Xira's tools</h2>
+  <p class="lead">Not another chart page. Xira watches tokens for you, hunts copycats, spots fresh launches, and scores pair health from live data. She explains the numbers, she never promises profit.</p>
+  <div class="alertbox" id="watchAlert"></div>
+  <div class="tools">
+    <div class="tool">
+      <h3>Xira Watchlist</h3>
+      <p>Add a token symbol. Xira remembers it on this device, checks it live, and tells you when price moves 5% or liquidity drops 20% since her last check.</p>
+      <div class="toolrow"><input id="watchInput" placeholder="$ORBIO" maxlength="12"><button class="btn primary" id="watchAdd">Watch it</button><button class="btn" id="watchRefresh">Check now</button></div>
+      <div class="toolout" id="watchOut"><span class="mini">Nothing watched yet. Add your first token.</span></div>
+    </div>
+    <div class="tool">
+      <h3>Copycat Guard</h3>
+      <p>Type any ticker. Xira counts how many different contracts use that exact symbol on Robinhood Chain and shows which one actually holds the liquidity.</p>
+      <div class="toolrow"><input id="guardInput" placeholder="$XIRA" maxlength="12"><button class="btn primary" id="guardBtn">Check copies</button></div>
+      <div class="toolout" id="guardOut"><span class="mini">Try $XIRA. Spoiler, she is guarding her own name.</span></div>
+    </div>
+    <div class="tool">
+      <h3>Pair Health</h3>
+      <p>A 0 to 100 score from liquidity depth, volume against liquidity, pair age, buy and sell balance, and duplicate contracts. A reading, not a recommendation.</p>
+      <div class="toolrow"><input id="healthInput" placeholder="$ORBIO" maxlength="12"><button class="btn primary" id="healthBtn">Score it</button></div>
+      <div class="toolout" id="healthOut"><span class="mini">Thin liquidity and many copies score low. Deep and old scores high.</span></div>
+    </div>
+    <div class="tool">
+      <h3>Launch Radar</h3>
+      <p>The newest Robinhood Chain pools, live from GeckoTerminal. Fresh pairs are the riskiest place on the chain, so Xira shows age and liquidity first.</p>
+      <div class="toolrow"><button class="btn primary" id="radarBtn">Refresh radar</button></div>
+      <div class="toolout" id="radarOut"><span class="mini">Scanning fresh pools…</span></div>
+    </div>
+  </div>
+  <p class="small-note">Tools use live DexScreener and GeckoTerminal public data. Watchlist is saved only in your browser. If a feed fails, Xira says so instead of inventing numbers.</p>
 </section>
 
 <section id="diary">
@@ -336,6 +419,10 @@ footer a{color:var(--cyan);text-decoration:none}
     <div class="card"><h3>Voice</h3><p>Send a voice note and she replies with a female voice note, mouth moving with the words. If a browser has no female voice, she says so honestly instead of faking it.</p></div>
     <div class="card"><h3>Diary</h3><p>A daily entry written from live chain data: who is green, who is loud, and what she is watching tomorrow.</p></div>
     <div class="card"><h3>Token scanner</h3><p>Ask about any Robinhood Chain token symbol. She reads price, 24h move, volume, liquidity, main pair, and flags duplicate contracts with the same symbol.</p></div>
+    <div class="card"><h3>Xira Watchlist</h3><p>Add tokens and she watches them on your device, then tells you when price moves 5% or liquidity drops 20% since her last check.</p></div>
+    <div class="card"><h3>Copycat Guard</h3><p>Count every contract using a ticker and see which one holds the real liquidity. Built because copycats are this chain's favorite trick.</p></div>
+    <div class="card"><h3>Pair Health</h3><p>A 0 to 100 reading from liquidity, volume, pair age, trade balance, and duplicates. Explained factor by factor, never a buy signal.</p></div>
+    <div class="card"><h3>Launch Radar</h3><p>The newest Robinhood Chain pools with age and liquidity up front, so fresh launches cannot hide how thin they are.</p></div>
     <div class="card"><h3>Vote</h3><p>Vote on tomorrow: deep dive, copycat hunt, or voice experiment. Your vote is saved on your device today.</p></div>
     <div class="card"><h3>Holder access</h3><p>When $XIRA is live, holders get more chat time, a louder vote, and a place on her wall. Exact holder tiers are to be announced.</p></div>
   </div>
@@ -348,6 +435,7 @@ footer a{color:var(--cyan);text-decoration:none}
     <div class="card"><h3>When does $XIRA launch?</h3><p>Launching soon on Pons, paired with $ORBIO on Robinhood Chain. The exact date and time are to be announced here first.</p></div>
     <div class="card"><h3>What is the contract address?</h3><p>There is no official $XIRA contract yet. Any contract claiming to be Xira today is a copycat. The official contract will be posted on this page first.</p></div>
     <div class="card"><h3>What is the official X account?</h3><p>@xira is coming soon and not created yet. Any account claiming to be Xira today is not her.</p></div>
+    <div class="card"><h3>What can Xira do that a chart site cannot?</h3><p>She watches your tokens and speaks up when they move, counts copycat contracts behind a ticker, scores pair health with reasons, and reads fresh launches by age and liquidity. A chart shows a line. Xira keeps watch.</p></div>
     <div class="card"><h3>What does the token do?</h3><p>Creator fees help keep her core running, more compute, more voice, more days alive. Holders get more chat time, a louder vote, and a place on her wall. Holder tiers are to be announced.</p></div>
     <div class="card"><h3>Does Xira predict prices?</h3><p>No. She explains live data in plain words and warns about copycats. Nothing here is financial advice and nothing promises profit.</p></div>
     <div class="card"><h3>Why does her voice sound different per device?</h3><p>Her voice uses the best female voice your browser offers, tuned with her own pitch, rate, and intonation per sentence. If no female voice exists, she answers in text and says why.</p></div>
@@ -368,7 +456,7 @@ footer a{color:var(--cyan);text-decoration:none}
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">3 · UTILITY</div>
-    <p>Chat and voice access, the daily diary, the token scanner, and community votes are open to visitors. When $XIRA is live, holders receive more chat time, a louder vote, and a place on her wall. Exact holder tiers are to be announced.</p>
+    <p>Chat and voice access, the daily diary, the token scanner, Xira Watchlist with move alerts, Copycat Guard, Pair Health scoring, Launch Radar, and community votes are open to visitors. When $XIRA is live, holders receive more chat time, a louder vote, and a place on her wall. Exact holder tiers are to be announced.</p>
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">4 · TOKEN</div>
@@ -380,7 +468,7 @@ footer a{color:var(--cyan);text-decoration:none}
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">6 · ROADMAP</div>
-    <p>Now: living website, chat, voice, diary, scanner, vote. Next: $XIRA launch on Pons paired with $ORBIO, official contract posted here, holder access. Later: deeper voice, longer memory, and community chosen experiments. Dates are to be announced.</p>
+    <p>Now: living website, chat, voice, diary, scanner, watchlist alerts, copycat guard, pair health, launch radar, vote. Next: $XIRA launch on Pons paired with $ORBIO, official contract posted here, holder access. Later: deeper voice, longer memory, and community chosen experiments. Dates are to be announced.</p>
   </div>
 </section>
 
@@ -511,13 +599,21 @@ function typeInto(el,text,done){
 }
 /* voice */
 let voices=[];
-const XIRA_VOICE_RANK=['microsoft aria','aria','microsoft jenny','jenny','google uk english female','samantha','fiona','karen','moira','tessa','zira','veena','lekha','google us english','female','woman'];
-function femaleVoices(){const list=voices.filter(v=>/female|woman|zira|samantha|aria|jenny|google uk english female|google us english|microsoft aria|microsoft jenny|fiona|karen|moira|tessa|veena|lekha/i.test(v.name)||(/en[-_]/i.test(v.lang)&&!/male|david|daniel|alex|fred|george|thomas/i.test(v.name)));
-  return list.sort((a,b)=>{const rank=v=>{const i=XIRA_VOICE_RANK.findIndex(k=>v.name.toLowerCase().includes(k));return i<0?99:i;};return rank(a)-rank(b);});}
+const XIRA_VOICE_RANK=['microsoft aria','aria','microsoft jenny','jenny','samantha','zira','fiona','karen','moira','tessa','veena','lekha','microsoft michelle','michelle','microsoft ana','ana','female','woman'];
+const isGoogleVoice=v=>/google/i.test(v.name);
+function femaleVoices(){const list=voices.filter(v=>/female|woman|zira|samantha|aria|jenny|michelle|fiona|karen|moira|tessa|veena|lekha/i.test(v.name)||(/en[-_]/i.test(v.lang)&&!/male|david|daniel|alex|fred|george|thomas/i.test(v.name)));
+  return list.sort((a,b)=>{
+    if(isGoogleVoice(a)!==isGoogleVoice(b))return isGoogleVoice(a)?1:-1;
+    const rank=v=>{const i=XIRA_VOICE_RANK.findIndex(k=>v.name.toLowerCase().includes(k));return i<0?99:i;};
+    return rank(a)-rank(b);});}
 function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('#voiceSel');const cur=sel.value;
   sel.innerHTML='<option value="">Xira voice</option>';
-  femaleVoices().slice(0,12).forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent='Voice '+(i+1);sel.appendChild(o);});
-  sel.value=cur;}
+  femaleVoices().slice(0,14).forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;
+    o.textContent='Voice '+(i+1)+(isGoogleVoice(v)?' (Google)':'');sel.appendChild(o);});
+  sel.value=cur;
+  const fv=femaleVoices();
+  if(fv.length&&fv.every(isGoogleVoice))$('#vnNote').textContent='This browser only offers Google female voices, so Xira tunes one with her own pitch and intonation. Open the voice menu to pick another, or try a browser with more voices for her full character.';
+  else if(fv.length)$('#vnNote').textContent='Xira voice uses a non Google female voice from your browser, tuned with her own pitch, pace, and intonation. Open the voice menu to hear the others.';}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
 let lipTimer=null,lipRun=0;
 const VISEMES={
@@ -571,23 +667,24 @@ function startLips(text){
 }
 function speak(text){
   if(!('speechSynthesis' in window)){setState('','Your browser cannot speak, so here is my answer in text.');return false;}
-  const fv=femaleVoices();const chosen=fv.find(v=>v.name===$('#voiceSel').value)||fv[0];
+  const fv=femaleVoices();const chosen=fv.find(v=>v.name===$('#voiceSel').value)||fv.find(v=>!isGoogleVoice(v))||fv[0];
   if(!chosen){setState('','No female voice is available in this browser, so I will not fake it with a male voice. My answer is in text.');return false;}
   speechSynthesis.cancel();stopLips();
   const clean=text.replace(/\$/g,'').replace(/\s+/g,' ').trim();
-  const sentences=clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean];
+  const sentences=clean.match(/[^.!?,;]+[.!?,;]+|[^.!?,;]+$/g)||[clean];
   let idx=0;
   function next(){
     if(idx>=sentences.length){stopLips();setState('','Xira is awake. Say something.');return;}
     const sentence=sentences[idx].trim();const question=/\?$/.test(sentence);const excited=/!$/.test(sentence);
     const u=new SpeechSynthesisUtterance(sentence);
     u.voice=chosen;
-    u.pitch=question?1.28:excited?1.24:(idx%2?1.14:1.2);
-    u.rate=question?0.93:excited?0.99:0.94;
+    u.pitch=question?1.44:excited?1.4:(idx%3===0?1.3:idx%3===1?1.22:1.36);
+    u.rate=question?0.88:excited?0.96:(idx%2?0.9:0.93);
     u.volume=1;
-    u.onstart=()=>{setState('speaking','Xira is speaking…');startLips(sentence);};
+    let started=false;const begin=()=>{if(started)return;started=true;setState('speaking','Xira is speaking…');startLips(sentence);};
+    u.onstart=begin;begin();
     u.onboundary=()=>{};
-    u.onend=()=>{idx++;stopLips();setTimeout(next,question?260:210);};
+    u.onend=()=>{idx++;stopLips();setTimeout(next,question?340:/[,;]$/.test(sentence)?150:280);};
     u.onerror=()=>{stopLips();setState('','Xira is awake. Say something.');};
     speechSynthesis.speak(u);
   }
@@ -609,7 +706,8 @@ async function ask(q,viaVoice){
 }
 $('#sendBtn').onclick=()=>{const v=$('#chatInput').value;$('#chatInput').value='';ask(v,false);};
 $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sendBtn').click();});
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>ask(c.dataset.q,false));
+document.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>ask(c.dataset.q,false));
+const hearChip=$('#hearChip');if(hearChip)hearChip.onclick=()=>{const t='Hello, I am Xira. A, I, U, E, O. I live here, I watch the chain, and I talk back.';addMsg('xira',t);speak(t);};
 /* mic / voice note */
 let recog=null,recording=false;
 $('#micBtn').onclick=()=>{
@@ -639,6 +737,134 @@ function renderVote(){
 renderVote();
 /* realistic sprite states: typing frames, speaking, listening, breathing */
 if(window.anime){anime({targets:'#xiraSvg',translateY:[14,0],opacity:[0,1],duration:900,easing:'easeOutCubic'});anime({targets:'.fact',translateY:[10,0],opacity:[0,1],delay:anime.stagger(90),duration:600,easing:'easeOutQuad'});}
+
+/* ---------- xira tools ---------- */
+const cleanSym=v=>String(v||'').replace(/^\$/,'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
+const shortAddr=a=>a?a.slice(0,6)+'…'+a.slice(-4):'—';
+const ageText=ts=>{if(!ts)return 'age unknown';const m=Math.max(0,Math.floor((Date.now()-ts)/60000));
+  if(m<60)return m+'m old';if(m<1440)return Math.floor(m/60)+'h old';return Math.floor(m/1440)+'d old';};
+async function dexPairs(sym){
+  const r=await fetch('https://api.dexscreener.com/latest/dex/search?q='+encodeURIComponent(sym));
+  if(!r.ok)throw new Error('feed');
+  const d=await r.json();
+  return (d.pairs||[]).filter(p=>p.chainId==='robinhood'&&p.baseToken.symbol.toUpperCase()===sym)
+    .sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
+}
+/* watchlist */
+let watchlist=[];try{watchlist=JSON.parse(localStorage.getItem('xira-watchlist')||'[]');}catch(e){watchlist=[];}
+const saveWatch=()=>localStorage.setItem('xira-watchlist',JSON.stringify(watchlist));
+function renderWatch(){
+  const out=$('#watchOut');if(!out)return;
+  if(!watchlist.length){out.innerHTML='<span class="mini">Nothing watched yet. Add your first token.</span>';return;}
+  out.innerHTML=watchlist.map((w,i)=>{
+    const d=w.startPrice?((w.price-w.startPrice)/w.startPrice*100):0;
+    return `<div class="row"><span><b>$${esc(w.sym)}</b> ${fmtPrice(w.price)}<br><span class="mini">liq ${fmtUsd(w.liq)} · since added <span class="${d>=0?'up':'down'}">${d>=0?'+':''}${d.toFixed(1)}%</span> · checked ${new Date(w.lastCheck).toLocaleTimeString()}</span></span><button class="xbtn" data-watch-del="${i}">remove</button></div>`;}).join('');
+  out.querySelectorAll('[data-watch-del]').forEach(b=>b.onclick=()=>{watchlist.splice(+b.dataset.watchDel,1);saveWatch();renderWatch();});
+}
+async function checkWatch(announce){
+  if(!watchlist.length){renderWatch();return;}
+  const alerts=[];
+  for(const w of watchlist){
+    try{
+      const pairs=await dexPairs(w.sym);if(!pairs.length)continue;
+      const p=pairs[0],price=+p.priceUsd||0,liq=p.liquidity?.usd||0;
+      if(w.price&&price){const mv=(price-w.price)/w.price*100;
+        if(Math.abs(mv)>=5)alerts.push(`$${w.sym} moved ${mv>=0?'+':''}${mv.toFixed(1)}% since my last check, now ${fmtPrice(price)}.`);}
+      if(w.liq&&liq<w.liq*0.8)alerts.push(`$${w.sym} liquidity dropped from ${fmtUsd(w.liq)} to ${fmtUsd(liq)}. That deserves a look.`);
+      w.price=price;w.liq=liq;w.lastCheck=Date.now();
+    }catch(e){}
+  }
+  saveWatch();renderWatch();
+  const box=$('#watchAlert');
+  if(alerts.length){box.style.display='block';box.innerHTML='<b>Xira noticed:</b><br>'+alerts.map(esc).join('<br>');
+    if(announce)addMsg('xira','Watchlist alert. '+alerts.join(' '));}
+  else if(announce){box.style.display='block';box.textContent='Xira checked your watchlist. Nothing moved past the alert lines since her last check.';}
+}
+$('#watchAdd').onclick=async()=>{
+  const sym=cleanSym($('#watchInput').value);if(!sym)return;
+  if(watchlist.some(w=>w.sym===sym)){$('#watchOut').innerHTML='<span class="mini">$'+esc(sym)+' is already on your watchlist.</span>';renderWatch();return;}
+  $('#watchOut').innerHTML='<span class="mini">Xira is finding $'+esc(sym)+'…</span>';
+  try{
+    const pairs=await dexPairs(sym);
+    if(!pairs.length){$('#watchOut').innerHTML='<span class="mini">No live Robinhood Chain pair with exact symbol $'+esc(sym)+'. Nothing added.</span>';return;}
+    const p=pairs[0];
+    watchlist.push({sym,price:+p.priceUsd||0,startPrice:+p.priceUsd||0,liq:p.liquidity?.usd||0,lastCheck:Date.now()});
+    saveWatch();renderWatch();
+    addMsg('xira','Watching $'+sym+' for you at '+fmtPrice(p.priceUsd)+'. I will speak up if it moves 5% or its liquidity drops 20% between my checks.');
+  }catch(e){$('#watchOut').innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
+};
+$('#watchRefresh').onclick=()=>checkWatch(true);
+/* copycat guard */
+$('#guardBtn').onclick=async()=>{
+  const sym=cleanSym($('#guardInput').value)||'XIRA';const out=$('#guardOut');
+  out.innerHTML='<span class="mini">Counting contracts named $'+esc(sym)+'…</span>';
+  try{
+    const pairs=await dexPairs(sym);
+    const byAddr={};pairs.forEach(p=>{const a=p.baseToken.address.toLowerCase();
+      if(!byAddr[a]||(p.liquidity?.usd||0)>(byAddr[a].liquidity?.usd||0))byAddr[a]=p;});
+    const contracts=Object.values(byAddr).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
+    if(!contracts.length){out.innerHTML=`<span class="pill good">clean so far</span><br>No live contract uses $${esc(sym)} on Robinhood Chain right now.`;return;}
+    const totalLiq=contracts.reduce((s,p)=>s+(p.liquidity?.usd||0),0);
+    const topShare=totalLiq?Math.round((contracts[0].liquidity?.usd||0)/totalLiq*100):0;
+    out.innerHTML=`<span class="pill ${contracts.length>1?'bad':'good'}">${contracts.length} contract${contracts.length>1?'s':''} named $${esc(sym)}</span>
+      <div class="mini" style="margin:8px 0">The deepest one holds ${topShare}% of the liquidity. Same ticker never means same token.</div>`+
+      contracts.slice(0,5).map((p,i)=>`<div class="row"><span>${i===0?'👑':'·'} <b>${esc(p.baseToken.name)}</b><br><span class="mini">${shortAddr(p.baseToken.address)} · pair ${esc(p.quoteToken.symbol)} · ${ageText(p.pairCreatedAt)}</span></span><span style="text-align:right">${fmtUsd(p.liquidity?.usd)}<br><span class="mini">liquidity</span></span></div>`).join('');
+  }catch(e){out.innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
+};
+/* pair health */
+$('#healthBtn').onclick=async()=>{
+  const sym=cleanSym($('#healthInput').value)||'ORBIO';const out=$('#healthOut');
+  out.innerHTML='<span class="mini">Reading $'+esc(sym)+' pair health…</span>';
+  try{
+    const pairs=await dexPairs(sym);
+    if(!pairs.length){out.innerHTML='No live pair with exact symbol $'+esc(sym)+' on Robinhood Chain. Score: none, because there is nothing to score.';return;}
+    const p=pairs[0],liq=p.liquidity?.usd||0,vol=p.volume?.h24||0;
+    const addrs=new Set(pairs.map(x=>x.baseToken.address.toLowerCase())).size;
+    const liqScore=Math.max(0,Math.min(35,(Math.log10(Math.max(liq,1))-3)/(Math.log10(500000)-3)*35));
+    const ratio=liq?vol/liq:0;
+    const volScore=ratio>=1?20:ratio>=0.3?15:ratio>=0.1?10:ratio>0?5:0;
+    const ageDays=p.pairCreatedAt?(Date.now()-p.pairCreatedAt)/86400000:0;
+    const ageScore=ageDays>=30?15:ageDays>=7?11:ageDays>=1?7:ageDays>0?3:0;
+    const buys=p.txns?.h24?.buys||0,sells=p.txns?.h24?.sells||0;
+    const bal=(buys+sells)?1-Math.abs(buys-sells)/(buys+sells):0;
+    const txScore=Math.round(bal*15);
+    const dupScore=addrs===1?15:addrs===2?9:addrs<=4?5:0;
+    const score=Math.round(liqScore+volScore+ageScore+txScore+dupScore);
+    const label=score>=70?'deep and established':score>=45?'tradeable but watch it':score>=25?'thin, move carefully':'fragile';
+    out.innerHTML=`<span class="score">${score}</span> <span class="pill ${score>=45?'good':'bad'}">${label}</span>
+      <div class="barwrap"><div class="barfill" style="width:${score}%"></div></div>
+      <div class="row"><span>Liquidity depth</span><b>${Math.round(liqScore)}/35</b></div>
+      <div class="mini">${fmtUsd(liq)} in the main pair against ${esc(p.quoteToken.symbol)}</div>
+      <div class="row"><span>Volume vs liquidity</span><b>${volScore}/20</b></div>
+      <div class="mini">${fmtUsd(vol)} traded in 24h, ratio ${ratio.toFixed(2)}</div>
+      <div class="row"><span>Pair age</span><b>${ageScore}/15</b></div>
+      <div class="mini">${ageText(p.pairCreatedAt)}</div>
+      <div class="row"><span>Buy sell balance</span><b>${txScore}/15</b></div>
+      <div class="mini">${buys} buys, ${sells} sells in 24h</div>
+      <div class="row"><span>Copycat pressure</span><b>${dupScore}/15</b></div>
+      <div class="mini">${addrs} contract${addrs>1?'s':''} use $${esc(sym)}</div>
+      <div class="mini" style="margin-top:8px">A health reading from live data, not a buy signal.</div>`;
+  }catch(e){out.innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
+};
+/* launch radar */
+async function loadRadar(){
+  const out=$('#radarOut');if(!out)return;
+  try{
+    const r=await fetch('https://api.geckoterminal.com/api/v2/networks/robinhood/new_pools?page=1&include=base_token');
+    if(!r.ok)throw new Error('feed');
+    const d=await r.json();const inc={};
+    (d.included||[]).forEach(i=>inc[i.id]=i.attributes);
+    const pools=(d.data||[]).slice(0,8).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
+      return {name:bt.name||a.name,symbol:bt.symbol||'',logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,
+        created:a.pool_created_at?Date.parse(a.pool_created_at):null,liq:a.reserve_in_usd,vol:a.volume_usd?.h24,price:a.base_token_price_usd};});
+    if(!pools.length){out.innerHTML='<span class="mini">Radar is quiet right now. No fresh pools returned.</span>';return;}
+    out.innerHTML=pools.map(t=>`<div class="row"><span class="tok">${logoHtml(t.symbol,t.logo)}<span><span class="nm">${esc(t.name)}</span><br><span class="mini">$${esc(t.symbol)} · ${ageText(t.created)}</span></span></span><span style="text-align:right">${fmtUsd(t.liq)}<br><span class="mini">liq · vol ${fmtUsd(t.vol)}</span></span></div>`).join('');
+  }catch(e){out.innerHTML='<span class="mini">Radar feed hiccuped. Tap refresh in a few seconds.</span>';}
+}
+$('#radarBtn').onclick=loadRadar;
+renderWatch();checkWatch(false);loadRadar();
+setInterval(()=>{checkWatch(true);loadRadar();},300000);
+
 /* boot */
 addMsg('xira','Hello, I am Xira. I live here, I watch Robinhood Chain, and I talk back. Ask me anything, or tap the mic and send me a voice note.');
 loadTrending();loadPair('ORBIO');loadPair('PONS');
