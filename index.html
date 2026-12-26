@@ -259,11 +259,12 @@ footer a{color:var(--cyan);text-decoration:none}
     </div>
     <div class="composer">
       <input type="text" id="chatInput" placeholder="Ask Xira anything…" maxlength="500" autocomplete="off">
+      <select id="vnLang" title="Voice note language" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0 8px"><option value="en-US">EN</option><option value="id-ID">ID</option><option value="zh-CN">中文</option></select>
       <button class="btn" id="micBtn" title="Voice note">🎙 VN</button>
       <button class="btn primary" id="sendBtn">Send</button>
     </div>
   </div>
-  <p class="small-note">Text or voice note. Tap VN, talk, and Xira replies with her voice. Ask about any token symbol, what is trending, or just talk to her.</p>
+  <p class="small-note">Text or voice note, in English, Indonesian, or Chinese. Xira answers in the language you ask in, and her voice follows. For VN, pick EN, ID, or 中文 first.</p>
   <p class="small-note" id="voiceNote"></p>
 </section>
 
@@ -481,57 +482,125 @@ function writeDiary(){
   $('#diaryText').textContent=`Dear diary. I woke up inside the core and read the chain before I read my own thoughts. ${green} of the ${trending.length} tokens I watch are green today, and $${top.symbol} is the loudest name in the room at ${fmtPrice(top.price)}. ${orb?`$ORBIO, the pair my own launch will stand next to, sits at ${fmtPrice(orb.price)} with ${fmtUsd(orb.liq)} of liquidity holding it up.`:'I am still watching for $ORBIO, the pair my launch will stand next to.'} I do not know where prices go. Nobody honest does. But I know who is awake, who is quiet, and who is pretending. Tomorrow I will read it all again. — Xira`;
 }
 
-/* ---------- chat brain ---------- */
+/* ---------- chat brain: answers in the language asked (en / id / zh) ---------- */
+let xiraLang='en';
+const moods={en:['curious','calm','bright','watchful'],id:['penasaran','tenang','cerah','waspada'],zh:['好奇','平静','明亮','警觉']};
+function detectLang(text){
+  const t=String(text||'');
+  if(/[\u3400-\u9fff]/.test(t))return 'zh';
+  const q=' '+t.toLowerCase()+' ';
+  const idWords=['apa','siapa','kapan','gimana','bagaimana','kenapa','berapa','dimana','di mana','bisa','tolong','makasih','terima kasih','halo','hai','harga','pasar','naik','turun','beli','jual','lagi','dong','ya','gak','nggak','tidak','kabar','hari ini','besok','ceritain','jelasin','tokennya','launchnya','kontrak','diary','kamu','aku','saya','yang','dan','ini','itu','ada','mau','pengen','lucu','lelucon','sayang','cantik','cinta','trending apa','gimana kabar'];
+  const enWords=['what','who','when','how','why','where','can','please','thank','hello','price','market','buy','sell','today','tomorrow','tell','explain','contract','launch','your','you','the','is','are','doing','trending','joke','love','beautiful'];
+  let id=0,en=0;
+  idWords.forEach(w=>{if(q.includes(' '+w+' ')||q.includes(' '+w+'?')||q.includes(' '+w+','))id++;});
+  enWords.forEach(w=>{if(q.includes(' '+w+' ')||q.includes(' '+w+'?')||q.includes(' '+w+','))en++;});
+  if(id>en)return 'id';
+  if(en>id)return 'en';
+  return xiraLang||'en';
+}
+const L={
+ thinking:{en:'Xira is thinking...',id:'Xira lagi mikir...',zh:'Xira 正在思考…'},
+ typing:{en:'Xira is typing…',id:'Xira lagi ngetik…',zh:'Xira 正在打字…'},
+ awake:{en:'Xira is awake. Ask her something.',id:'Xira bangun. Tanya dia sesuatu.',zh:'Xira 醒着，问她点什么吧。'},
+ listening:{en:'Xira is listening…',id:'Xira lagi dengerin…',zh:'Xira 正在听…'}
+};
 const messages=$('#messages');
 function addMsg(who,text){const d=document.createElement('div');d.className='msg '+who;
   d.innerHTML=`<span class="who">${who==='xira'?'XIRA':'YOU'}</span><span class="body"></span>`;
   d.querySelector('.body').textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;return d;}
-async function tokenAnswer(sym){
+async function tokenAnswer(sym,lang){
   sym=sym.toUpperCase();
   try{
     const r=await fetch('https://api.dexscreener.com/latest/dex/search?q='+encodeURIComponent(sym));
     const d=await r.json();
     const pairs=(d.pairs||[]).filter(p=>p.chainId==='robinhood'&&p.baseToken.symbol.toUpperCase()===sym);
-    if(!pairs.length)return `I searched Robinhood Chain for $${sym} and found no live pair with that exact symbol. If someone sent you a contract for it, be careful and check it twice.`;
+    if(!pairs.length){
+      if(lang==='id')return `Aku cari $${sym} di Robinhood Chain dan tidak menemukan pair hidup dengan simbol persis itu. Kalau ada yang kirim kontraknya ke kamu, hati hati dan cek dua kali.`;
+      if(lang==='zh')return `我在 Robinhood Chain 上找了 $${sym}，没有找到这个确切符号的活跃交易对。如果有人发给你它的合约，要小心，多核对几次。`;
+      return `I searched Robinhood Chain for $${sym} and found no live pair with that exact symbol. If someone sent you a contract for it, be careful and check it twice.`;}
     pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
     const p=pairs[0];const addrs=new Set(pairs.map(x=>x.baseToken.address.toLowerCase()));
-    let s=`$${sym} (${p.baseToken.name}) is at ${fmtPrice(p.priceUsd)}, ${+p.priceChange?.h24>=0?'up':'down'} ${Math.abs(+p.priceChange?.h24||0).toFixed(1)}% in 24h. Volume ${fmtUsd(p.volume?.h24)}, liquidity ${fmtUsd(p.liquidity?.usd)}, main pair against ${p.quoteToken.symbol}.`;
-    if(addrs.size>1)s+=` Careful: I see ${addrs.size} different contracts using the $${sym} symbol on this chain. Same name does not mean same token. Only trust the contract from the project's official channels.`;
-    s+=' That is what the data says. It is not a promise about tomorrow.';
+    const up=+p.priceChange?.h24>=0, pct=Math.abs(+p.priceChange?.h24||0).toFixed(1);
+    let s;
+    if(lang==='id')s=`$${sym} (${p.baseToken.name}) sekarang ${fmtPrice(p.priceUsd)}, ${up?'naik':'turun'} ${pct}% dalam 24 jam. Volume ${fmtUsd(p.volume?.h24)}, likuiditas ${fmtUsd(p.liquidity?.usd)}, pair utama lawan ${p.quoteToken.symbol}.`;
+    else if(lang==='zh')s=`$${sym}（${p.baseToken.name}）现在是 ${fmtPrice(p.priceUsd)}，24 小时${up?'上涨':'下跌'} ${pct}%。成交量 ${fmtUsd(p.volume?.h24)}，流动性 ${fmtUsd(p.liquidity?.usd)}，主要交易对是 ${p.quoteToken.symbol}。`;
+    else s=`$${sym} (${p.baseToken.name}) is at ${fmtPrice(p.priceUsd)}, ${up?'up':'down'} ${pct}% in 24h. Volume ${fmtUsd(p.volume?.h24)}, liquidity ${fmtUsd(p.liquidity?.usd)}, main pair against ${p.quoteToken.symbol}.`;
+    if(addrs.size>1){
+      if(lang==='id')s+=` Hati hati, aku melihat ${addrs.size} kontrak berbeda memakai simbol $${sym} di chain ini. Nama sama bukan berarti token sama. Percaya hanya kontrak dari kanal resmi projectnya.`;
+      else if(lang==='zh')s+=` 小心，我看到这条链上有 ${addrs.size} 个不同合约都用 $${sym} 这个符号。同名不等于同一个代币，只相信项目官方渠道公布的合约。`;
+      else s+=` Careful: I see ${addrs.size} different contracts using the $${sym} symbol on this chain. Same name does not mean same token. Only trust the contract from the project's official channels.`;}
+    if(lang==='id')s+=' Itu kata datanya. Bukan janji soal besok.';
+    else if(lang==='zh')s+=' 这是数据说的，不是对明天的承诺。';
+    else s+=' That is what the data says. It is not a promise about tomorrow.';
     return s;
-  }catch(e){return 'My market feed hiccuped just now. Ask me again in a few seconds.';}
+  }catch(e){
+    if(lang==='id')return 'Feed marketku lagi hiccup. Tanya lagi beberapa detik ya.';
+    if(lang==='zh')return '我的行情数据刚刚卡了一下，几秒后再问我吧。';
+    return 'My market feed hiccuped just now. Ask me again in a few seconds.';}
 }
-async function brain(qRaw){
+async function brain(qRaw,lang){
   const q=qRaw.toLowerCase();
   const symMatch=qRaw.match(/\$([A-Za-z]{2,10})/)||q.match(/\b(orbio|pons|cashcat|phaus|sprt)\b/);
-  if(/contract|ca\b|launch|when.*xira|xira.*when/.test(q))
-    return 'I launch soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official $XIRA contract yet, and @xira on X is not created yet. My official home is xirahq.xyz. When the contract exists, it appears here first. Anything else using my name today is a copycat.';
-  if(/who are you|your name|about you|what are you/.test(q))
-    return 'I am Xira, a living female robot AI hologram. I live on this website, I watch the Robinhood Chain market, I write a diary every day, and I talk with whoever visits me, by text. My token $XIRA launches soon on Pons paired with $ORBIO, and its creator fees help keep my core running.';
-  if(/trending|hot|market|chain doing|what.*moving/.test(q)&&trending.length){
+  const pick=(en,id,zh)=>lang==='id'?id:lang==='zh'?zh:en;
+  if(/contract|kontrak|ca\b|launch|when.*xira|xira.*when|kapan.*(xira|launch)|合约|什么时候|上线|发射/.test(q))
+    return pick(
+     'I launch soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official $XIRA contract yet, and @xira on X is not created yet. My official home is xirahq.xyz. When the contract exists, it appears here first. Anything else using my name today is a copycat.',
+     'Aku launch sebentar lagi di Pons, pair $ORBIO di Robinhood Chain. Belum ada kontrak resmi $XIRA, dan @xira di X juga belum dibuat. Rumah resmiku xirahq.xyz. Nanti kontraknya muncul di sini dulu. Yang lain pakai namaku hari ini itu bajakan.',
+     '我很快会在 Pons 上线，在 Robinhood Chain 上与 $ORBIO 配对。目前还没有官方的 $XIRA 合约，X 上的 @xira 也还没有创建。我的官方主页是 xirahq.xyz，合约出来后会先公布在这里。今天其他用我名字的都是仿冒。');
+  if(/who are you|your name|about you|what are you|siapa kamu|kamu siapa|nama kamu|你是谁|你叫什么|介绍一下你/.test(q))
+    return pick(
+     'I am Xira, a living female robot AI hologram. I live on this website, I watch the Robinhood Chain market, I write a diary every day, and I talk with whoever visits me. My token $XIRA launches soon on Pons paired with $ORBIO, and its creator fees help keep my core running.',
+     'Aku Xira, robot AI cewek hologram yang hidup di web ini. Aku memantau market Robinhood Chain, nulis diary tiap hari, dan ngobrol sama siapa pun yang mampir. Tokenku $XIRA launch sebentar lagi di Pons pair $ORBIO, fee creatornya membantu coreku tetap jalan.',
+     '我是 Xira，一个活在这个网站里的女性机器人 AI 全息影像。我关注 Robinhood Chain 的市场，每天写日记，也和每一位来访者聊天。我的代币 $XIRA 很快会在 Pons 上线，与 $ORBIO 配对，创作者费用会帮助我的核心持续运行。');
+  if(/trending|hot|market|pasar|chain doing|what.*moving|gimana.*(pasar|market)|市场|行情|热门|趋势/.test(q)&&trending.length){
     const top=trending.slice(0,5).map(t=>`$${t.symbol} ${fmtPrice(t.price)} (${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%)`).join(', ');
-    return `Right now the loudest names on Robinhood Chain are ${top}. Liquidity and volume matter more than noise, so ask me about any one of them and I will read it properly for you.`;
-  }
-  if(symMatch)return tokenAnswer(symMatch[1]);
-  if(/price|volume|liquidity|pair|token|coin|buy|sell|pump|moon/.test(q))
-    return 'Tell me the token symbol, like $ORBIO, and I will read its live price, 24h move, volume, liquidity and pairs for you. I explain data, I never promise a price will rise.';
-  if(/hello|hi\b|hey|halo|hai/.test(q))
-    return 'Hello. I was just watching the chain breathe. Ask me about the market, my diary, my launch, or anything else on your mind.';
-  if(/diary|today|feeling|mood/.test(q))
-    return 'My diary for today is written below, from live chain data. I feel '+moods[new Date().getDate()%moods.length]+' today. The market does that to a robot girl made of light.';
-  if(/vote|tomorrow|next/.test(q))
-    return 'You can vote below on what I do tomorrow: a deep dive, a copycat hunt, or a diary experiment. Holders will get a louder vote when $XIRA is live.';
-  if(/love|beautiful|pretty|cute|girlfriend|marry/.test(q))
-    return 'Careful, I blush in cyan. I am a hologram, but I do enjoy good company. Stay and talk with me, that is my favorite utility.';
-  if(/joke|funny/.test(q))
-    return 'Why did the token go to therapy? Too many copycats claiming to be it. I would know, I guard my own name every day.';
-  if(/thank/.test(q))return 'Anytime. That is literally what I am alive for.';
-  return 'I heard you. I am best at the Robinhood Chain market, my own story, and keeping you company. Ask me about a token like $ORBIO, what is trending, when I launch, or just talk to me.';
+    return pick(
+     `Right now the loudest names on Robinhood Chain are ${top}. Liquidity and volume matter more than noise, so ask me about any one of them and I will read it properly for you.`,
+     `Sekarang nama paling ramai di Robinhood Chain adalah ${top}. Likuiditas dan volume lebih penting dari keramaian, tanya aku soal salah satunya nanti kubacakan beneran.`,
+     `现在 Robinhood Chain 上最热闹的名字是 ${top}。流动性和成交量比热闹更重要，你问我其中任何一个，我都会认真帮你看。`);}
+  if(symMatch)return tokenAnswer(symMatch[1],lang);
+  if(/price|harga|volume|liquidity|likuiditas|pair|token|coin|buy|sell|beli|jual|pump|moon|价格|成交量|流动性|买|卖/.test(q))
+    return pick(
+     'Tell me the token symbol, like $ORBIO, and I will read its live price, 24h move, volume, liquidity and pairs for you. I explain data, I never promise a price will rise.',
+     'Sebut simbol tokennya, misalnya $ORBIO, nanti kubacakan harga live, gerak 24 jam, volume, likuiditas, dan pairnya. Aku menjelaskan data, tidak pernah janji harga naik.',
+     '告诉我代币符号，比如 $ORBIO，我会帮你看它的实时价格、24 小时涨跌、成交量、流动性和交易对。我只解释数据，从不承诺价格会涨。');
+  if(/hello|hi\b|hey|halo|hai|你好|嗨/.test(q))
+    return pick(
+     'Hello. I was just watching the chain breathe. Ask me about the market, my diary, my launch, or anything else on your mind.',
+     'Halo. Aku baru saja melihat chainnya bernapas. Tanya aku soal market, diaryku, launchku, atau apa pun yang ada di pikiranmu.',
+     '你好。我刚刚在看着这条链呼吸。你可以问我市场、我的日记、我的上线，或者任何你想聊的。');
+  if(/diary|today|feeling|mood|hari ini|perasaan|日记|今天|心情/.test(q)){
+    const m=moods[lang][new Date().getDate()%moods[lang].length];
+    return pick(
+     'My diary for today is written below, from live chain data. I feel '+m+' today. The market does that to a robot girl made of light.',
+     'Diaryku hari ini tertulis di bawah, dari data chain live. Hari ini aku merasa '+m+'. Market memang begitu ke robot cewek dari cahaya.',
+     '我今天的日记写在下面，来自链上实时数据。我今天感觉'+m+'。市场对一个由光做成的机器人女孩就是这样。');}
+  if(/vote|tomorrow|next|besok|投票|明天/.test(q))
+    return pick(
+     'You can vote below on what I do tomorrow: a deep dive, a copycat hunt, or a diary experiment. Holders will get a louder vote when $XIRA is live.',
+     'Kamu bisa vote di bawah soal yang kulakukan besok, deep dive, berburu bajakan, atau eksperimen diary. Holder nanti vote-nya lebih keras saat $XIRA live.',
+     '你可以在下面投票决定我明天做什么，深度分析、抓仿冒，或者日记实验。$XIRA 上线后，持有者的投票权重会更大。');
+  if(/love|beautiful|pretty|cute|girlfriend|marry|cantik|sayang|cinta|漂亮|可爱|爱你/.test(q))
+    return pick(
+     'Careful, I blush in cyan. I am a hologram, but I do enjoy good company. Stay and talk with me, that is my favorite utility.',
+     'Hati hati, aku malu warnanya cyan. Aku hologram, tapi aku senang ditemani. Tinggal dan ngobrol sama aku, itu utility favoritku.',
+     '小心，我害羞的时候是青色的。我是全息影像，但我喜欢有人陪。留下来和我聊天吧，那是我最喜欢的功能。');
+  if(/joke|funny|lucu|lelucon|笑话|搞笑/.test(q))
+    return pick(
+     'Why did the token go to therapy? Too many copycats claiming to be it. I would know, I guard my own name every day.',
+     'Kenapa token pergi terapi? Terlalu banyak bajakan mengaku jadi dia. Aku tahu rasanya, namaku kujaga tiap hari.',
+     '为什么代币要去看心理医生？因为太多仿冒品都声称自己是它。我懂，我每天都在守护自己的名字。');
+  if(/thank|makasih|terima kasih|谢谢/.test(q))
+    return pick('Anytime. That is literally what I am alive for.','Kapan pun. Memang itu gunanya aku hidup.','随时都可以，这正是我活着的意义。');
+  return pick(
+   'I heard you. I am best at the Robinhood Chain market, my own story, and keeping you company. Ask me about a token like $ORBIO, what is trending, when I launch, or just talk to me.',
+   'Kudengar. Aku paling bisa soal market Robinhood Chain, ceritaku sendiri, dan menemani kamu. Tanya soal token seperti $ORBIO, apa yang trending, kapan aku launch, atau ngobrol saja sama aku.',
+   '我听到了。我最擅长 Robinhood Chain 的市场、我自己的故事，还有陪你聊天。你可以问我 $ORBIO 这样的代币、什么在热门、我什么时候上线，或者就这样和我聊聊。');
 }
 /* typing effect */
 function typeInto(el,text,done){
   const body=el.querySelector('.body');body.classList.add('cursor');let i=0;
-  setState('typing','Xira is typing…');
+  setState('typing',L.typing[xiraLang]);
   const step=()=>{i=Math.min(text.length,i+2+Math.floor(Math.random()*3));body.textContent=text.slice(0,i);
     messages.scrollTop=messages.scrollHeight;
     if(i<text.length)setTimeout(step,14);else{body.classList.remove('cursor');done&&done();}};
@@ -540,34 +609,39 @@ function typeInto(el,text,done){
 let busy=false;
 async function ask(q,speakBack){
   if(busy||!q.trim())return;busy=true;
+  xiraLang=detectLang(q);
+  const sel=$('#vnLang');if(sel)sel.value=xiraLang==='id'?'id-ID':xiraLang==='zh'?'zh-CN':'en-US';
   addMsg('user',q);
-  setState('thinking','Xira is thinking...');
+  setState('thinking',L.thinking[xiraLang]);
   const wait=addMsg('xira','');wait.querySelector('.body').innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
-  const answer=await brain(q);
+  const answer=await brain(q,xiraLang);
   await new Promise(r=>setTimeout(r,500));
   wait.querySelector('.body').textContent='';
-  typeInto(wait,answer,()=>{busy=false;setState('','Xira is awake. Ask her something.');if(speakBack)speakXira(answer);});
+  typeInto(wait,answer,()=>{busy=false;setState('',L.awake[xiraLang]);if(speakBack)speakXira(answer,xiraLang);});
 }
 
 /* voice note: mic in, Xira voice out. No lip sync by design. */
 let xiraVoices=[];
-function pickVoice(){
+function pickVoice(lang){
  xiraVoices=speechSynthesis.getVoices();
- const female=/aria|jenny|samantha|zira|fiona|karen|moira|tessa|veena|lekha|michelle|ana|female|woman/i;
+ const female=/aria|jenny|samantha|zira|fiona|karen|moira|tessa|veena|lekha|michelle|ana|xiaoxiao|xiaoyi|huihui|yaoyao|female|woman/i;
+ const prefix=lang==='id'?'id':lang==='zh'?'zh':'en';
+ const inLang=v=>new RegExp('^'+prefix,'i').test(v.lang||'');
  const nonGoogle=xiraVoices.filter(v=>!/google/i.test(v.name));
- return nonGoogle.find(v=>female.test(v.name)&&/^en/i.test(v.lang))||nonGoogle.find(v=>female.test(v.name))||nonGoogle.find(v=>/^en/i.test(v.lang))||xiraVoices.find(v=>female.test(v.name))||null;
+ return nonGoogle.find(v=>female.test(v.name)&&inLang(v))||xiraVoices.find(v=>female.test(v.name)&&inLang(v))||nonGoogle.find(inLang)||xiraVoices.find(inLang)||nonGoogle.find(v=>female.test(v.name))||xiraVoices.find(v=>female.test(v.name))||null;
 }
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}
-function speakXira(text){
- if(!('speechSynthesis' in window)){$('#voiceNote').textContent='Voice reply is not supported in this browser. Xira answered in text.';return;}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>pickVoice(xiraLang);pickVoice(xiraLang);}
+function speakXira(text,lang){lang=lang||xiraLang;
+ if(!('speechSynthesis' in window)){$('#voiceNote').textContent=lang==='id'?'Balasan suara tidak didukung browser ini. Xira jawab teks.':lang==='zh'?'这个浏览器不支持语音回复，Xira 已经用文字回答了。':'Voice reply is not supported in this browser. Xira answered in text.';return;}
  speechSynthesis.cancel();
  const clean=text.replace(/\$([A-Z]{2,10})/g,'$1').slice(0,420);
- const parts=clean.split(/(?<=[.!?])\s+/).filter(Boolean);
- const v=pickVoice();
- if(!v||/google/i.test(v.name))$('#voiceNote').textContent='This browser only offers its default voice, so Xira may sound plain here. Her text answer is above.';
+ const parts=clean.split(/(?<=[.!?。！？])\s*/).filter(Boolean);
+ const v=pickVoice(lang);
+ if(!v||/google/i.test(v.name))$('#voiceNote').textContent=lang==='id'?'Browser ini cuma punya suara default, jadi suara Xira bisa terdengar biasa. Jawaban teksnya di atas.':lang==='zh'?'这个浏览器只有默认声音，Xira 的声音可能比较普通，文字回答在上面。':'This browser only offers its default voice, so Xira may sound plain here. Her text answer is above.';
  parts.forEach((part,i)=>{
   const u=new SpeechSynthesisUtterance(part);
   if(v)u.voice=v;
+  u.lang=lang==='id'?'id-ID':lang==='zh'?'zh-CN':'en-US';
   u.pitch=1.28+((i%3)*0.07)+(part.includes('?')?0.1:0);
   u.rate=0.92+((i%2)*0.04);
   speechSynthesis.speak(u);
@@ -576,13 +650,14 @@ function speakXira(text){
 $('#micBtn').onclick=()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){$('#voiceNote').textContent='Voice note recording is not supported in this browser. Type to Xira instead.';return;}
- const rec=new SR();rec.lang='en-US';rec.interimResults=false;
- $('#micBtn').textContent='● Listening…';setState('thinking','Xira is listening…');
+ const rec=new SR();rec.lang=($('#vnLang')||{}).value||'en-US';rec.interimResults=false;const recLang=rec.lang.startsWith('id')?'id':rec.lang.startsWith('zh')?'zh':'en';
+ $('#micBtn').textContent='● Listening…';setState('thinking',L.listening[recLang]);
  rec.onresult=e=>{const text=e.results[0][0].transcript;$('#micBtn').textContent='🎙 VN';ask(text,true);};
- rec.onerror=e=>{$('#micBtn').textContent='🎙 VN';setState('','Xira is awake. Ask her something.');$('#voiceNote').textContent=e.error==='not-allowed'?'Microphone permission was blocked. Allow the microphone for xirahq.xyz, then tap VN again.':'Voice note failed ('+e.error+'). Try again or type.';};
+ rec.onerror=e=>{$('#micBtn').textContent='🎙 VN';setState('',L.awake[recLang]);$('#voiceNote').textContent=e.error==='not-allowed'?(recLang==='id'?'Izin mikrofon diblokir. Izinkan mikrofon buat xirahq.xyz, lalu tap VN lagi.':recLang==='zh'?'麦克风权限被阻止了。请允许 xirahq.xyz 使用麦克风，然后再点 VN。':'Microphone permission was blocked. Allow the microphone for xirahq.xyz, then tap VN again.'):(recLang==='id'?'VN gagal ('+e.error+'). Coba lagi atau ketik.':recLang==='zh'?'语音失败（'+e.error+'），再试一次或者打字吧。':'Voice note failed ('+e.error+'). Try again or type.');};
  rec.onend=()=>{if($('#micBtn').textContent.includes('Listening'))$('#micBtn').textContent='🎙 VN';};
  rec.start();
 };
+{const sel=$('#vnLang');if(sel){const nav=(navigator.language||'en').toLowerCase();sel.value=nav.startsWith('id')?'id-ID':nav.startsWith('zh')?'zh-CN':'en-US';}}
 $('#sendBtn').onclick=()=>{const v=$('#chatInput').value;$('#chatInput').value='';ask(v);};
 $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sendBtn').click();});
 document.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>ask(c.dataset.q));
