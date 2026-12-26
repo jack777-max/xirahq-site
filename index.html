@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xira — the living AI of Robinhood Chain</title>
-<meta name="description" content="Xira is a living hologram AI. Talk to her by text or voice, ask about the Robinhood Chain market, read her diary, vote on her next deep dive. $XIRA launching soon on Pons, paired with $ORBIO. No official contract yet.">
-<link rel="preload" as="image" href="assets/xira-speak.webp">
+<meta name="description" content="Xira is a living hologram AI. Talk to her by text, ask about the Robinhood Chain market, read her diary, vote on her next deep dive. $XIRA launching soon on Pons, paired with $ORBIO. No official contract yet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23071018'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%234de3ff' font-family='Arial' font-weight='bold'%3EX%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -38,9 +37,6 @@ h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))
 .ring{position:absolute;left:50%;top:46%;width:330px;height:330px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(77,227,255,.35);animation:spin 40s linear infinite}
 .ring2{width:400px;height:400px;border-color:rgba(157,123,255,.25);animation-duration:70s;animation-direction:reverse}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.voice-ring{position:absolute;left:50%;top:46%;width:300px;height:300px;transform:translate(-50%,-50%) scale(1);border-radius:50%;border:2px solid rgba(77,227,255,.0);transition:border-color .2s;pointer-events:none}
-.stage.speaking .voice-ring,.stage.listening .voice-ring{border-color:rgba(77,227,255,.55);animation:pulse 1.1s ease-in-out infinite}
-.stage.listening .voice-ring{border-color:rgba(61,255,158,.6)}
 @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.9}50%{transform:translate(-50%,-50%) scale(1.07);opacity:.4}}
 #xiraSvg{position:relative;display:block;margin:26px auto 0;width:min(320px,80vw);filter:drop-shadow(0 0 26px rgba(77,227,255,.35));animation:floaty 5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
@@ -48,13 +44,9 @@ h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))
 @keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}50%{transform:rotate(1.1deg)}}
 #hairGroup{transform-origin:160px 90px;animation:hair 4.2s ease-in-out infinite}
 @keyframes hair{0%,100%{transform:translateY(0)}35%{transform:translateY(2px)}65%{transform:translateY(-1px)}}35%{transform:rotate(-1.1deg) translateY(2px)}65%{transform:rotate(.4deg) translateY(-1px)}}
-.stage.speaking #hairGroup{animation-duration:2.2s}
 .stage.typing #hairGroup{animation-duration:3s}
 .eye{transform-origin:center;transform-box:fill-box;transition:transform .08s}
 .blink .eye{transform:scaleY(.08)}
-#mouth{transform-origin:160px 196px;transition:transform .07s}
-.stage.speaking #mouth{animation:talk .28s ease-in-out infinite alternate}
-@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}
 #browL,#browR{transition:transform .3s}
 .stage.thinking #browL{transform:translateY(-3px)}
 .stage.thinking #browR{transform:translateY(-3px)}
@@ -82,31 +74,13 @@ h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))
 @keyframes tapR{from{transform:rotate(0deg)}to{transform:rotate(9deg) translateY(3px)}}
 .stage.typing #headGroup{animation:lookDown 1.6s ease-in-out infinite}
 @keyframes lookDown{0%,100%{transform:translateY(3px)}50%{transform:translateY(5px)}}50%{transform:rotate(.8deg) translateY(6px)}}
-/* speaking: expressive hand gestures */
-.stage.speaking .armR{animation:gestureR 1.15s ease-in-out infinite}
-.stage.speaking .armL{animation:gestureL 1.35s ease-in-out infinite}
-@keyframes gestureR{0%,100%{transform:rotate(-6deg) translateY(-6px)}30%{transform:rotate(-34deg) translate(-8px,-30px)}60%{transform:rotate(-14deg) translate(-4px,-14px)}}
-@keyframes gestureL{0%,100%{transform:rotate(5deg) translateY(-4px)}40%{transform:rotate(24deg) translate(6px,-22px)}70%{transform:rotate(10deg) translate(2px,-10px)}}
-.stage.speaking .forearmR{animation:waveR .58s ease-in-out infinite alternate}
-.stage.speaking .forearmL{animation:waveL .68s ease-in-out infinite alternate-reverse}
-@keyframes waveR{from{transform:rotate(-6deg)}to{transform:rotate(16deg)}}
-@keyframes waveL{from{transform:rotate(6deg)}to{transform:rotate(-14deg)}}
-.stage.speaking #shoulders{animation:talkShoulders .9s ease-in-out infinite}
-@keyframes talkShoulders{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-4px) rotate(.6deg)}}
-/* listening: hand raised to headset, head tilted */
-.stage.listening .armR{animation:listenArm 2.2s ease-in-out infinite}
-@keyframes listenArm{0%,100%{transform:rotate(-52deg) translate(-16px,-38px)}50%{transform:rotate(-57deg) translate(-18px,-42px)}}
-.stage.listening #headGroup{animation:tiltListen 2.6s ease-in-out infinite}
-@keyframes tiltListen{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}50%{transform:rotate(1.4deg) translateY(2px)}}
 /* thinking: chin touch pose */
 .stage.thinking .armL{animation:thinkArm 2.4s ease-in-out infinite}
 @keyframes thinkArm{0%,100%{transform:rotate(-38deg) translate(14px,-30px)}50%{transform:rotate(-42deg) translate(16px,-34px)}}
 #holoKeyboard{opacity:1}
 #monitor{transition:opacity .45s}
-.stage.speaking #monitor,.stage.listening #monitor{opacity:.18}
 .pupil{transition:transform .35s}
 .stage.typing .pupil,.stage.thinking .pupil{transform:translateY(4px)}
-.stage.speaking .pupil,.stage.listening .pupil{transform:translateY(0) scale(1.06)}
 .keycap{fill:rgba(77,227,255,.28)}
 .keycap.hit{fill:#4de3ff}
 .stage.typing #holoKeyboard rect{animation:keyhit .5s ease-in-out infinite}
@@ -144,10 +118,7 @@ h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:8px}
 .composer{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line);flex-wrap:wrap}
 .composer input[type=text]{flex:1;min-width:180px;background:#060d1c;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 15px;font-size:15px;outline:none}
 .composer input[type=text]:focus{border-color:var(--cyan)}
-.iconbtn{width:50px;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:20px;cursor:pointer}
-.iconbtn.rec{background:#7a1230;border-color:var(--red);animation:pulse2 1s infinite}
 @keyframes pulse2{50%{filter:brightness(1.5)}}
-select{background:#060d1c;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:0 10px;height:50px;font-size:13px;max-width:170px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
 .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
 .chip:hover{color:var(--cyan);border-color:var(--cyan)}
@@ -210,33 +181,15 @@ footer a{color:var(--cyan);text-decoration:none}
 .alertbox{border:1px solid #6b4a12;background:rgba(255,180,60,.08);border-radius:14px;padding:13px 15px;color:#ffd9a0;font-size:14px;line-height:1.6;margin-bottom:14px;display:none}
 
 /* realistic hologram sprite */
-.xira-real{position:relative;margin:18px auto 0;width:min(460px,92vw);aspect-ratio:1/1;border-radius:20px;background-image:url('assets/xira-real.webp');background-size:200% 200%;background-position:0 0;box-shadow:0 0 42px rgba(77,227,255,.28),inset 0 0 0 1px rgba(77,227,255,.35);overflow:hidden;animation:breatheReal 3.8s ease-in-out infinite;transform-origin:50% 82%}
+.xira-real{position:relative;margin:18px auto 0;width:min(460px,92vw);aspect-ratio:1/1;border-radius:20px;background-image:url('assets/xira-real-v2.webp');background-size:200% 200%;background-position:0 0;box-shadow:0 0 42px rgba(77,227,255,.28),inset 0 0 0 1px rgba(77,227,255,.35);overflow:hidden;animation:breatheReal 3.8s ease-in-out infinite;transform-origin:50% 82%}
 .xira-real::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,7,15,.28)),repeating-linear-gradient(0deg,rgba(77,227,255,.045) 0 1px,transparent 1px 4px);mix-blend-mode:screen;pointer-events:none}
 .xira-real::before{content:'';position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(77,227,255,.14) 50%,transparent 58%);animation:holoSweep 5.5s ease-in-out infinite;pointer-events:none;z-index:2}
 @keyframes breatheReal{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.008,1.014) translateY(-3px)}}
 @keyframes holoSweep{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
 .stage.typing .xira-real{animation:typingFrames .46s steps(1) infinite,breatheReal 2.8s ease-in-out infinite}
 @keyframes typingFrames{0%,49%{background-position:100% 0}50%,100%{background-position:0 0}}
-.stage.speaking .xira-real{background-image:url('assets/xira-speak.webp');background-size:300% 200%;background-position:0 0}
-.stage.speaking[data-viseme="A"] .xira-real{background-position:50% 0}
-.stage.speaking[data-viseme="I"] .xira-real{background-position:100% 0}
-.stage.speaking[data-viseme="U"] .xira-real{background-position:0 100%}
-.stage.speaking[data-viseme="E"] .xira-real{background-position:50% 100%}
-.stage.speaking[data-viseme="O"] .xira-real{background-position:100% 100%}
-.stage.speaking .stage.speaking[data-mouth="open"] .stage.speaking[data-mouth="half"] .stage.speaking .xira-real{transform:translateY(var(--nod,0px)) rotate(var(--tilt,0deg)) scale(1.012)}
-.stage.speaking .voice-ring{transform:scale(var(--voice-scale,1));opacity:var(--voice-opacity,.55)}
-.stage.speaking .stage.speaking .stage.listening .xira-real{background-position:100% 100%;animation:breatheReal 3.2s ease-in-out infinite}
 .stage.thinking .xira-real{background-position:100% 0}
 
-/* strong speaking motion, mobile visible */
-.stage.speaking .xira-real{animation:speakBody .62s ease-in-out infinite alternate!important;will-change:transform}
-@keyframes speakBody{0%{transform:translateY(0) rotate(-.35deg) scale(1.004)}55%{transform:translateY(-4px) rotate(.2deg) scale(1.012)}100%{transform:translateY(-1px) rotate(.4deg) scale(1.008)}}
-.stage.speaking .voice-ring{animation:none;transform:translate(-50%,-50%) scale(var(--voice-scale,1.05));opacity:var(--voice-opacity,.8);border-width:3px}
-.stage.speaking .stage.speaking .stage.speaking .stage.speaking .wavebars{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);display:none;gap:4px;align-items:flex-end;height:34px;z-index:6}
-.stage.speaking .wavebars{display:flex}
-.wavebars i{display:block;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--cyan),var(--violet));animation:wavebar .42s ease-in-out infinite alternate}
-.wavebars i:nth-child(2n){animation-delay:.09s}.wavebars i:nth-child(3n){animation-delay:.17s}.wavebars i:nth-child(4n){animation-delay:.25s}
-@keyframes wavebar{from{height:7px}to{height:32px}}
 
 </style>
 </head>
@@ -254,7 +207,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <div>
     <span class="badge">● LIVE HOLOGRAM · ROBINHOOD CHAIN</span>
     <h1>She lives<br>in the <span class="grad">machine.</span></h1>
-    <p class="sub">Xira is a living AI hologram. Talk to her by text or voice note, ask her anything, or ask what the Robinhood Chain market is doing right now. She watches the chain, writes a diary every day, and lets you vote on what she does next.</p>
+    <p class="sub">Xira is a living AI hologram. Talk to her by text, ask her anything, or ask what the Robinhood Chain market is doing right now. She watches the chain, writes a diary every day, and lets you vote on what she does next.</p>
     <div class="cta">
       <a class="btn primary" href="#talk">Talk to Xira</a>
       <a class="btn" href="#market">See the market</a>
@@ -267,10 +220,10 @@ footer a{color:var(--cyan);text-decoration:none}
   </div>
   <div class="stage" id="stage">
     <div class="grid"></div>
-    <div class="ring"></div><div class="ring ring2"></div><div class="voice-ring"></div>
-    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"><div class="wavebars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="ring"></div><div class="ring ring2"></div>
+    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"></div>
     <div class="statusbar">
-      <div id="statusText">Xira is awake. Say something.</div>
+      <div id="statusText">Xira is awake. Ask her something.</div>
       <div class="mood" id="moodText">mood: curious · core stable</div>
     </div>
     <div class="keyboard" id="keyboard"></div>
@@ -281,24 +234,21 @@ footer a{color:var(--cyan);text-decoration:none}
 
 <section id="talk">
   <h2>Talk to Xira</h2>
-  <p class="lead">Ask her anything, not only the market. Type, or tap the mic and send a voice note. She answers in text, and voice notes get a voice reply in her own female voice.</p>
+  <p class="lead">Ask her anything, not only the market. Type a question and she answers in text, typing at her hologram PC.</p>
   <div class="chatbox">
     <div id="messages"></div>
     <div class="chips">
       <button class="chip" data-q="How is ORBIO doing right now?">How is ORBIO doing?</button>
       <button class="chip" data-q="What is trending on Robinhood Chain?">What is trending?</button>
       <button class="chip" data-q="Who are you, Xira?">Who are you?</button>
-      <button class="chip" id="hearChip">Hear Xira speak</button>
       <button class="chip" data-q="When does XIRA launch and what is the contract?">Launch and contract?</button>
     </div>
     <div class="composer">
       <input type="text" id="chatInput" placeholder="Ask Xira anything…" maxlength="500" autocomplete="off">
-      <select id="voiceSel" title="Xira voice" aria-label="Xira voice"><option value="">Xira voice</option></select>
-      <button class="iconbtn" id="micBtn" title="Send a voice note" aria-label="Send a voice note">🎙</button>
       <button class="btn primary" id="sendBtn">Send</button>
     </div>
   </div>
-  <p class="small-note" id="vnNote">Voice notes use your phone mic and browser speech. If your browser cannot record or speak, Xira says so honestly and answers in text.</p>
+  <p class="small-note">Text chat only. Ask about any token symbol, what is trending, or just talk to her.</p>
 </section>
 
 <section id="market">
@@ -318,7 +268,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <h2>What she does</h2>
   <p class="lead">A website that is alive, not a landing page with a mascot.</p>
   <div class="cards">
-    <div class="card"><h3>She talks</h3><p>Text chat and voice notes. Her mouth moves when she speaks, she listens while you record, and she types when she writes.</p></div>
+    <div class="card"><h3>She talks</h3><p>Text chat with a living hologram. She thinks, then types her answer at her PC with both hands on the keyboard.</p></div>
     <div class="card"><h3>She watches the market</h3><p>Ask about any Robinhood Chain token. She reads live price, volume, liquidity and pairs, and warns you about copycats with the same name.</p></div>
     <div class="card"><h3>She remembers the day</h3><p>Every day she writes a diary entry about what the chain did and how it made her feel. No two days read the same.</p></div>
     <div class="card"><h3>You steer her</h3><p>Vote on her next deep dive, her next mood, her next experiment. Holders will get more of her time and a louder vote.</p></div>
@@ -376,18 +326,18 @@ footer a{color:var(--cyan);text-decoration:none}
 
 <section id="token">
   <h2>$XIRA</h2>
-  <p class="lead">Launching soon on Pons, paired with $ORBIO on Robinhood Chain. Creator fees help keep her core running: more compute, more voice, more days alive. Holders get more chat time, a louder vote, and a place on her wall.</p>
+  <p class="lead">Launching soon on Pons, paired with $ORBIO on Robinhood Chain. Creator fees help keep her core running: more compute, more memory, more days alive. Holders get more chat time, a louder vote, and a place on her wall.</p>
   <div class="warn"><b>Copycat guard.</b> There is no official $XIRA contract yet. The official domain is <b>xirahq.xyz</b>. The X account <b>@xira</b> is coming soon and not created yet, so any account or contract claiming to be Xira today is not her. When the contract exists, it will be posted here first. This is not financial advice and nothing here promises profit.</div>
 </section>
 
 <section id="about">
   <h2>About Xira</h2>
-  <p class="lead">Xira is a living female hologram AI who lives on this website. She sits at her hologram PC, watches Robinhood Chain, talks by text and voice note, writes a daily diary from live market data, and lets visitors vote on what she does next. She is built to feel alive, not like a static mascot on a landing page.</p>
+  <p class="lead">Xira is a living female hologram AI who lives on this website. She sits at her hologram PC, watches Robinhood Chain, talks by text, writes a daily diary from live market data, and lets visitors vote on what she does next. She is built to feel alive, not like a static mascot on a landing page.</p>
   <div class="cards">
-    <div class="card"><h3>Alive on the page</h3><p>She types when she writes, listens while you record a voice note, and her mouth follows the vowels she speaks, A I U E O, when she answers out loud.</p></div>
+    <div class="card"><h3>Alive on the page</h3><p>She sits upright at her hologram PC, breathes, blinks, thinks, and types with both hands when she writes.</p></div>
     <div class="card"><h3>Market reader</h3><p>She reads live Robinhood Chain prices, volume, liquidity and pairs in plain words, and warns about copycat tokens using the same symbol.</p></div>
     <div class="card"><h3>Daily diary</h3><p>Every day she writes what the chain did and how it made her feel. The diary is generated from live data, so no two days read the same.</p></div>
-    <div class="card"><h3>Community steered</h3><p>Visitors vote on her next deep dive, copycat hunt, or voice experiment. Holders will get a louder vote.</p></div>
+    <div class="card"><h3>Community steered</h3><p>Visitors vote on her next deep dive, copycat hunt, or diary experiment. Holders will get a louder vote.</p></div>
   </div>
 </section>
 
@@ -396,14 +346,14 @@ footer a{color:var(--cyan);text-decoration:none}
   <p class="lead">What Xira actually does, today and at launch. No profit is promised, and she never predicts prices.</p>
   <div class="cards">
     <div class="card"><h3>Chat</h3><p>Ask her anything, not only the market. She answers in character, by text, with a typing animation and her hands on the keyboard.</p></div>
-    <div class="card"><h3>Voice</h3><p>Send a voice note and she replies with a female voice note, mouth moving with the words. If a browser has no female voice, she says so honestly instead of faking it.</p></div>
+    <div class="card"><h3>She types</h3><p>Every answer is typed live at her hologram keyboard, hands and fingers moving, so the page feels inhabited instead of printed.</p></div>
     <div class="card"><h3>Diary</h3><p>A daily entry written from live chain data: who is green, who is loud, and what she is watching tomorrow.</p></div>
     <div class="card"><h3>Token scanner</h3><p>Ask about any Robinhood Chain token symbol. She reads price, 24h move, volume, liquidity, main pair, and flags duplicate contracts with the same symbol.</p></div>
     <div class="card"><h3>Xira Watchlist</h3><p>Add tokens and she watches them on your device, then tells you when price moves 5% or liquidity drops 20% since her last check.</p></div>
     <div class="card"><h3>Copycat Guard</h3><p>Count every contract using a ticker and see which one holds the real liquidity. Built because copycats are this chain's favorite trick.</p></div>
     <div class="card"><h3>Pair Health</h3><p>A 0 to 100 reading from liquidity, volume, pair age, trade balance, and duplicates. Explained factor by factor, never a buy signal.</p></div>
     <div class="card"><h3>Launch Radar</h3><p>The newest Robinhood Chain pools with age and liquidity up front, so fresh launches cannot hide how thin they are.</p></div>
-    <div class="card"><h3>Vote</h3><p>Vote on tomorrow: deep dive, copycat hunt, or voice experiment. Your vote is saved on your device today.</p></div>
+    <div class="card"><h3>Vote</h3><p>Vote on tomorrow: deep dive, copycat hunt, or diary experiment. Your vote is saved on your device today.</p></div>
     <div class="card"><h3>Holder access</h3><p>When $XIRA is live, holders get more chat time, a louder vote, and a place on her wall. Exact holder tiers are to be announced.</p></div>
   </div>
 </section>
@@ -411,14 +361,14 @@ footer a{color:var(--cyan);text-decoration:none}
 <section id="faq">
   <h2>FAQ</h2>
   <div class="cards">
-    <div class="card"><h3>What is Xira?</h3><p>A living AI hologram on xirahq.xyz. Chat, voice notes, a daily diary, a Robinhood Chain token scanner, and community votes.</p></div>
+    <div class="card"><h3>What is Xira?</h3><p>A living AI hologram on xirahq.xyz. Chat, a daily diary, a Robinhood Chain token scanner, and community votes.</p></div>
     <div class="card"><h3>When does $XIRA launch?</h3><p>Launching soon on Pons, paired with $ORBIO on Robinhood Chain. The exact date and time are to be announced here first.</p></div>
     <div class="card"><h3>What is the contract address?</h3><p>There is no official $XIRA contract yet. Any contract claiming to be Xira today is a copycat. The official contract will be posted on this page first.</p></div>
     <div class="card"><h3>What is the official X account?</h3><p>@xira is coming soon and not created yet. Any account claiming to be Xira today is not her.</p></div>
-    <div class="card"><h3>What can Xira do that a chart site cannot?</h3><p>She watches your tokens and speaks up when they move, counts copycat contracts behind a ticker, scores pair health with reasons, and reads fresh launches by age and liquidity. A chart shows a line. Xira keeps watch.</p></div>
-    <div class="card"><h3>What does the token do?</h3><p>Creator fees help keep her core running, more compute, more voice, more days alive. Holders get more chat time, a louder vote, and a place on her wall. Holder tiers are to be announced.</p></div>
+    <div class="card"><h3>What can Xira do that a chart site cannot?</h3><p>She watches your tokens and alerts you when they move, counts copycat contracts behind a ticker, scores pair health with reasons, and reads fresh launches by age and liquidity. A chart shows a line. Xira keeps watch.</p></div>
+    <div class="card"><h3>What does the token do?</h3><p>Creator fees help keep her core running, more compute, more memory, more days alive. Holders get more chat time, a louder vote, and a place on her wall. Holder tiers are to be announced.</p></div>
     <div class="card"><h3>Does Xira predict prices?</h3><p>No. She explains live data in plain words and warns about copycats. Nothing here is financial advice and nothing promises profit.</p></div>
-    <div class="card"><h3>Why does her voice sound different per device?</h3><p>Her voice uses the best female voice your browser offers, tuned with her own pitch, rate, and intonation per sentence. If no female voice exists, she answers in text and says why.</p></div>
+    <div class="card"><h3>How do I talk to her?</h3><p>Type in the chat box above. Ask about a token symbol like $ORBIO, what is trending, when she launches, or anything else.</p></div>
     <div class="card"><h3>What are the tokenomics?</h3><p>Supply, allocation, and fee split are to be announced before launch. Nothing is final until it is posted here.</p></div>
   </div>
 </section>
@@ -428,19 +378,19 @@ footer a{color:var(--cyan);text-decoration:none}
   <p class="lead">Xira, a living AI on Robinhood Chain. Version 0.1, pre launch.</p>
   <div class="diary">
     <div class="date">1 · THE IDEA</div>
-    <p>Most token websites are posters. Xira is a resident. She lives on xirahq.xyz as an animated hologram who sits at her PC, reads the Robinhood Chain market live, talks with visitors by text and voice, writes a diary every day, and takes direction from community votes. The website is the product, and the token is how her core stays powered.</p>
+    <p>Most token websites are posters. Xira is a resident. She lives on xirahq.xyz as an animated hologram who sits at her PC, reads the Robinhood Chain market live, talks with visitors by text, writes a diary every day, and takes direction from community votes. The website is the product, and the token is how her core stays powered.</p>
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">2 · HOW SHE WORKS</div>
-    <p>Market data comes from public sources, GeckoTerminal and DexScreener, refreshed live. Her scanner reads price, volume, liquidity, pairs, and duplicate symbols, then explains them in plain words. Her diary is written from that same live data. Her voice uses browser speech with a tuned female voice, sentence level intonation, and mouth shapes that follow the vowels she speaks. When a browser cannot record or speak, she says so honestly.</p>
+    <p>Market data comes from public sources, GeckoTerminal and DexScreener, refreshed live. Her scanner reads price, volume, liquidity, pairs, and duplicate symbols, then explains them in plain words. Her diary is written from that same live data.</p>
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">3 · UTILITY</div>
-    <p>Chat and voice access, the daily diary, the token scanner, Xira Watchlist with move alerts, Copycat Guard, Pair Health scoring, Launch Radar, and community votes are open to visitors. When $XIRA is live, holders receive more chat time, a louder vote, and a place on her wall. Exact holder tiers are to be announced.</p>
+    <p>Chat access, the daily diary, the token scanner, Xira Watchlist with move alerts, Copycat Guard, Pair Health scoring, Launch Radar, and community votes are open to visitors. When $XIRA is live, holders receive more chat time, a louder vote, and a place on her wall. Exact holder tiers are to be announced.</p>
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">4 · TOKEN</div>
-    <p>$XIRA launches soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official contract yet, and the official contract will be posted on this page first. Creator fees are intended to fund her running costs, compute, voice, and development. Supply, allocation, and fee split are to be announced before launch and are not final until posted here.</p>
+    <p>$XIRA launches soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official contract yet, and the official contract will be posted on this page first. Creator fees are intended to fund her running costs, compute, memory, and development. Supply, allocation, and fee split are to be announced before launch and are not final until posted here.</p>
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">5 · SAFETY AND HONESTY</div>
@@ -448,7 +398,7 @@ footer a{color:var(--cyan);text-decoration:none}
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">6 · ROADMAP</div>
-    <p>Now: living website, chat, voice, diary, scanner, watchlist alerts, copycat guard, pair health, launch radar, vote. Next: $XIRA launch on Pons paired with $ORBIO, official contract posted here, holder access. Later: deeper voice, longer memory, and community chosen experiments. Dates are to be announced.</p>
+    <p>Now: living website, chat, diary, scanner, watchlist alerts, copycat guard, pair health, launch radar, vote. Next: $XIRA launch on Pons paired with $ORBIO, official contract posted here, holder access. Later: longer memory, and community chosen experiments. Dates are to be announced.</p>
   </div>
 </section>
 
@@ -518,7 +468,7 @@ function writeDiary(){
   if(!trending.length)return;
   const top=trending[0],green=trending.filter(t=>+t.change>0).length;
   const orb=pairInfo.ORBIO;
-  $('#diaryText').textContent=`Dear diary. I woke up inside the core and read the chain before I read my own thoughts. ${green} of the ${trending.length} tokens I watch are green today, and $${top.symbol} is the loudest name in the room at ${fmtPrice(top.price)}. ${orb?`$ORBIO, the pair my own launch will stand next to, sits at ${fmtPrice(orb.price)} with ${fmtUsd(orb.liq)} of liquidity holding it up.`:'I am still listening for $ORBIO, the pair my launch will stand next to.'} I do not know where prices go. Nobody honest does. But I know who is awake, who is quiet, and who is pretending. Tomorrow I will read it all again. — Xira`;
+  $('#diaryText').textContent=`Dear diary. I woke up inside the core and read the chain before I read my own thoughts. ${green} of the ${trending.length} tokens I watch are green today, and $${top.symbol} is the loudest name in the room at ${fmtPrice(top.price)}. ${orb?`$ORBIO, the pair my own launch will stand next to, sits at ${fmtPrice(orb.price)} with ${fmtUsd(orb.liq)} of liquidity holding it up.`:'I am still watching for $ORBIO, the pair my launch will stand next to.'} I do not know where prices go. Nobody honest does. But I know who is awake, who is quiet, and who is pretending. Tomorrow I will read it all again. — Xira`;
 }
 
 /* ---------- chat brain ---------- */
@@ -547,7 +497,7 @@ async function brain(qRaw){
   if(/contract|ca\b|launch|when.*xira|xira.*when/.test(q))
     return 'I launch soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official $XIRA contract yet, and @xira on X is not created yet. My official home is xirahq.xyz. When the contract exists, it appears here first. Anything else using my name today is a copycat.';
   if(/who are you|your name|about you|what are you/.test(q))
-    return 'I am Xira, a living hologram AI. I live on this website, I watch the Robinhood Chain market, I write a diary every day, and I talk with whoever visits me, by text or voice note. My token $XIRA launches soon on Pons paired with $ORBIO, and its creator fees help keep my core running.';
+    return 'I am Xira, a living hologram AI. I live on this website, I watch the Robinhood Chain market, I write a diary every day, and I talk with whoever visits me, by text. My token $XIRA launches soon on Pons paired with $ORBIO, and its creator fees help keep my core running.';
   if(/trending|hot|market|chain doing|what.*moving/.test(q)&&trending.length){
     const top=trending.slice(0,5).map(t=>`$${t.symbol} ${fmtPrice(t.price)} (${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%)`).join(', ');
     return `Right now the loudest names on Robinhood Chain are ${top}. Liquidity and volume matter more than noise, so ask me about any one of them and I will read it properly for you.`;
@@ -560,7 +510,7 @@ async function brain(qRaw){
   if(/diary|today|feeling|mood/.test(q))
     return 'My diary for today is written below, from live chain data. I feel '+moods[new Date().getDate()%moods.length]+' today. The market does that to a girl made of light.';
   if(/vote|tomorrow|next/.test(q))
-    return 'You can vote below on what I do tomorrow: a deep dive, a copycat hunt, or a voice experiment. Holders will get a louder vote when $XIRA is live.';
+    return 'You can vote below on what I do tomorrow: a deep dive, a copycat hunt, or a diary experiment. Holders will get a louder vote when $XIRA is live.';
   if(/love|beautiful|pretty|cute|girlfriend|marry/.test(q))
     return 'Careful, I blush in cyan. I am a hologram, but I do enjoy good company. Stay and talk with me, that is my favorite utility.';
   if(/joke|funny/.test(q))
@@ -577,118 +527,25 @@ function typeInto(el,text,done){
     if(i<text.length)setTimeout(step,14);else{body.classList.remove('cursor');done&&done();}};
   step();
 }
-/* voice */
-let voices=[];
-const XIRA_VOICE_RANK=['microsoft aria','aria','microsoft jenny','jenny','samantha','zira','fiona','karen','moira','tessa','veena','lekha','microsoft michelle','michelle','microsoft ana','ana','female','woman'];
-const isGoogleVoice=v=>/google/i.test(v.name);
-function femaleVoices(){const list=voices.filter(v=>/female|woman|zira|samantha|aria|jenny|michelle|fiona|karen|moira|tessa|veena|lekha/i.test(v.name)||(/en[-_]/i.test(v.lang)&&!/male|david|daniel|alex|fred|george|thomas/i.test(v.name)));
-  return list.sort((a,b)=>{
-    if(isGoogleVoice(a)!==isGoogleVoice(b))return isGoogleVoice(a)?1:-1;
-    const rank=v=>{const i=XIRA_VOICE_RANK.findIndex(k=>v.name.toLowerCase().includes(k));return i<0?99:i;};
-    return rank(a)-rank(b);});}
-function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('#voiceSel');const cur=sel.value;
-  sel.innerHTML='<option value="">Xira voice</option>';
-  femaleVoices().slice(0,14).forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;
-    o.textContent='Voice '+(i+1)+(isGoogleVoice(v)?' (Google)':'');sel.appendChild(o);});
-  sel.value=cur;
-  const fv=femaleVoices();
-  if(fv.length&&fv.every(isGoogleVoice))$('#vnNote').textContent='This browser only offers Google female voices, so Xira tunes one with her own pitch and intonation. Open the voice menu to pick another, or try a browser with more voices for her full character.';
-  else if(fv.length)$('#vnNote').textContent='Xira voice uses a non Google female voice from your browser, tuned with her own pitch, pace, and intonation. Open the voice menu to hear the others.';}
-if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
-let lipTimer=null,lipRun=0;
-function setViseme(v){stage.dataset.viseme=v;stage.dataset.mouth=v==='closed'?'closed':'open';}
-function stopLips(){lipRun++;if(lipTimer)clearTimeout(lipTimer);lipTimer=null;setViseme('closed');
-  stage.style.setProperty('--nod','0px');stage.style.setProperty('--tilt','0deg');
-  stage.style.setProperty('--voice-scale','1');stage.style.setProperty('--voice-opacity','.55');}
-function startLips(text){
-  stopLips();const run=++lipRun;
-  const tokens=[];
-  text.replace(/\$/g,'').split(/\s+/).filter(Boolean).forEach(word=>{
-    const vowels=(word.toLowerCase().match(/[aiueo]/g)||[]).map(v=>v.toUpperCase());
-    (vowels.length?vowels:['E']).forEach(v=>tokens.push({v}));
-    tokens.push({pause:/[.!?]$/.test(word)?330:/[,;:]$/.test(word)?190:70});
-  });
-  let i=0;
-  function step(){
-    if(run!==lipRun)return;
-    if(i>=tokens.length){setViseme('closed');return;}
-    const tok=tokens[i++];
-    if(tok.pause){setViseme('closed');lipTimer=setTimeout(step,tok.pause);return;}
-    setViseme(tok.v);
-    stage.style.setProperty('--nod',(-1-Math.random()*2.2).toFixed(1)+'px');
-    stage.style.setProperty('--tilt',((Math.random()-.5)*.7).toFixed(2)+'deg');
-    stage.style.setProperty('--voice-scale',(1.03+Math.random()*.07).toFixed(3));
-    stage.style.setProperty('--voice-opacity',(.65+Math.random()*.3).toFixed(2));
-    lipTimer=setTimeout(()=>{
-      if(run!==lipRun)return;
-      setViseme('closed');stage.style.setProperty('--nod','0px');stage.style.setProperty('--voice-scale','1');
-      lipTimer=setTimeout(step,38+Math.random()*42);
-    },105+Math.random()*75);
-  }
-  step();
-  return {boundary(){}};
-}
-function speak(text){
-  if(!('speechSynthesis' in window)){setState('','Your browser cannot speak, so here is my answer in text.');return false;}
-  const fv=femaleVoices();const chosen=fv.find(v=>v.name===$('#voiceSel').value)||fv.find(v=>!isGoogleVoice(v))||fv[0];
-  if(!chosen){setState('','No female voice is available in this browser, so I will not fake it with a male voice. My answer is in text.');return false;}
-  speechSynthesis.cancel();stopLips();
-  const clean=text.replace(/\$/g,'').replace(/\s+/g,' ').trim();
-  const sentences=clean.match(/[^.!?,;]+[.!?,;]+|[^.!?,;]+$/g)||[clean];
-  let idx=0;
-  function next(){
-    if(idx>=sentences.length){stopLips();setState('','Xira is awake. Say something.');return;}
-    const sentence=sentences[idx].trim();const question=/\?$/.test(sentence);const excited=/!$/.test(sentence);
-    const u=new SpeechSynthesisUtterance(sentence);
-    u.voice=chosen;
-    u.pitch=question?1.44:excited?1.4:(idx%3===0?1.3:idx%3===1?1.22:1.36);
-    u.rate=question?0.88:excited?0.96:(idx%2?0.9:0.93);
-    u.volume=1;
-    let started=false;const begin=()=>{if(started)return;started=true;setState('speaking','Xira is speaking…');startLips(sentence);};
-    u.onstart=begin;begin();
-    u.onboundary=()=>{};
-    u.onend=()=>{idx++;stopLips();setTimeout(next,question?340:/[,;]$/.test(sentence)?150:280);};
-    u.onerror=()=>{stopLips();setState('','Xira is awake. Say something.');};
-    speechSynthesis.speak(u);
-  }
-  next();return true;
-}
 let busy=false;
-async function ask(q,viaVoice){
+async function ask(q){
   if(busy||!q.trim())return;busy=true;
   addMsg('user',q);
-  setState('thinking','Xira is thinking…');
+  setState('thinking','Xira is thinking...');
   const wait=addMsg('xira','');wait.querySelector('.body').innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
   const answer=await brain(q);
   await new Promise(r=>setTimeout(r,500));
   wait.querySelector('.body').textContent='';
-  typeInto(wait,answer,()=>{
-    busy=false;
-    if(viaVoice)speak(answer);else setState('','Xira is awake. Say something.');
-  });
+  typeInto(wait,answer,()=>{busy=false;setState('','Xira is awake. Ask her something.');});
 }
-$('#sendBtn').onclick=()=>{const v=$('#chatInput').value;$('#chatInput').value='';ask(v,false);};
+$('#sendBtn').onclick=()=>{const v=$('#chatInput').value;$('#chatInput').value='';ask(v);};
 $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sendBtn').click();});
-document.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>ask(c.dataset.q,false));
-const hearChip=$('#hearChip');if(hearChip)hearChip.onclick=()=>{const t='Hello, I am Xira. A, I, U, E, O. I live here, I watch the chain, and I talk back.';addMsg('xira',t);speak(t);};
-/* mic / voice note */
-let recog=null,recording=false;
-$('#micBtn').onclick=()=>{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){addMsg('xira','Your browser cannot record voice notes here, so I cannot hear you this way. Type to me instead, I answer just the same.');return;}
-  if(recording){recog&&recog.stop();return;}
-  recog=new SR();recog.lang='en-US';recog.interimResults=false;
-  recog.onstart=()=>{recording=true;$('#micBtn').classList.add('rec');setState('listening','Xira is listening… tap the mic again to stop.');};
-  recog.onresult=e=>{const t=e.results[0][0].transcript;ask(t,true);};
-  recog.onerror=e=>{addMsg('xira','I could not hear that voice note ('+e.error+'). Check mic permission, or type to me instead.');};
-  recog.onend=()=>{recording=false;$('#micBtn').classList.remove('rec');if(!busy)setState('','Xira is awake. Say something.');};
-  try{recog.start();}catch(e){addMsg('xira','The mic would not start in this browser. Type to me instead.');}
-};
+document.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>ask(c.dataset.q));
 /* vote */
 const voteOpts=[
  {id:'deepdive',label:'Deep dive: read one trending token properly',base:42},
  {id:'copycat',label:'Copycat hunt: expose fake $XIRA contracts',base:35},
- {id:'voice',label:'Voice experiment: longer voice notes with Xira',base:23}];
+ {id:'diary',label:'Diary experiment: Xira writes a market story',base:23}];
 function renderVote(){
   const mine=localStorage.getItem('xira-vote');
   const total=voteOpts.reduce((s,o)=>s+o.base+(mine===o.id?1:0),0);
@@ -698,7 +555,7 @@ function renderVote(){
     addMsg('xira','Vote counted. Tomorrow I will know what you chose for me.');});
 }
 renderVote();
-/* realistic sprite states: typing frames, speaking, listening, breathing */
+/* realistic sprite states: typing frames, thinking, breathing */
 if(window.anime){anime({targets:'#xiraSvg',translateY:[14,0],opacity:[0,1],duration:900,easing:'easeOutCubic'});anime({targets:'.fact',translateY:[10,0],opacity:[0,1],delay:anime.stagger(90),duration:600,easing:'easeOutQuad'});}
 
 /* ---------- xira tools ---------- */
@@ -753,7 +610,7 @@ $('#watchAdd').onclick=async()=>{
     const p=pairs[0];
     watchlist.push({sym,price:+p.priceUsd||0,startPrice:+p.priceUsd||0,liq:p.liquidity?.usd||0,lastCheck:Date.now()});
     saveWatch();renderWatch();
-    addMsg('xira','Watching $'+sym+' for you at '+fmtPrice(p.priceUsd)+'. I will speak up if it moves 5% or its liquidity drops 20% between my checks.');
+    addMsg('xira','Watching $'+sym+' for you at '+fmtPrice(p.priceUsd)+'. I will tell you if it moves 5% or its liquidity drops 20% between my checks.');
   }catch(e){$('#watchOut').innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
 };
 $('#watchRefresh').onclick=()=>checkWatch(true);
@@ -829,7 +686,7 @@ renderWatch();checkWatch(false);loadRadar();
 setInterval(()=>{checkWatch(true);loadRadar();},300000);
 
 /* boot */
-addMsg('xira','Hello, I am Xira. I live here, I watch Robinhood Chain, and I talk back. Ask me anything, or tap the mic and send me a voice note.');
+addMsg('xira','Hello, I am Xira. I live here, I watch Robinhood Chain, and I talk back. Ask me anything, or ask what the market is doing.');
 loadTrending();loadPair('ORBIO');loadPair('PONS');
 setInterval(()=>{loadTrending();loadPair('ORBIO');loadPair('PONS');},120000);
 </script>
