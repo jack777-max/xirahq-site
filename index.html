@@ -201,7 +201,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <div>
     <span class="badge">● LIVE HOLOGRAM · ROBINHOOD CHAIN</span>
     <h1>She lives<br>in the <span class="grad">machine.</span></h1>
-    <p class="sub">Xira is a living female robot AI hologram. Talk to her by text, ask her anything, or ask what the Robinhood Chain market is doing right now. She watches the chain, writes a diary every day, and lets you vote on what she does next.</p>
+    <p class="sub">Xira is a living female robot AI hologram. Talk to her by text or voice note, ask her anything, or ask what the Robinhood Chain market is doing right now. She watches the chain, writes a diary every day, and lets you vote on what she does next.</p>
     <div class="cta">
       <a class="btn primary" href="#talk">Talk to Xira</a>
       <a class="btn" href="#market">See the market</a>
@@ -296,10 +296,12 @@ footer a{color:var(--cyan);text-decoration:none}
     </div>
     <div class="composer">
       <input type="text" id="chatInput" placeholder="Ask Xira anything…" maxlength="500" autocomplete="off">
+      <button class="btn" id="micBtn" title="Voice note">🎙 VN</button>
       <button class="btn primary" id="sendBtn">Send</button>
     </div>
   </div>
-  <p class="small-note">Text chat only. Ask about any token symbol, what is trending, or just talk to her.</p>
+  <p class="small-note">Text or voice note. Tap VN, talk, and Xira replies with her voice. Ask about any token symbol, what is trending, or just talk to her.</p>
+  <p class="small-note" id="voiceNote"></p>
 </section>
 
 <section id="market">
@@ -621,7 +623,7 @@ function typeInto(el,text,done){
   step();
 }
 let busy=false;
-async function ask(q){
+async function ask(q,speakBack){
   if(busy||!q.trim())return;busy=true;
   addMsg('user',q);
   setState('thinking','Xira is thinking...');
@@ -629,8 +631,43 @@ async function ask(q){
   const answer=await brain(q);
   await new Promise(r=>setTimeout(r,500));
   wait.querySelector('.body').textContent='';
-  typeInto(wait,answer,()=>{busy=false;setState('','Xira is awake. Ask her something.');});
+  typeInto(wait,answer,()=>{busy=false;setState('','Xira is awake. Ask her something.');if(speakBack)speakXira(answer);});
 }
+
+/* voice note: mic in, Xira voice out. No lip sync by design. */
+let xiraVoices=[];
+function pickVoice(){
+ xiraVoices=speechSynthesis.getVoices();
+ const female=/aria|jenny|samantha|zira|fiona|karen|moira|tessa|veena|lekha|michelle|ana|female|woman/i;
+ const nonGoogle=xiraVoices.filter(v=>!/google/i.test(v.name));
+ return nonGoogle.find(v=>female.test(v.name)&&/^en/i.test(v.lang))||nonGoogle.find(v=>female.test(v.name))||nonGoogle.find(v=>/^en/i.test(v.lang))||xiraVoices.find(v=>female.test(v.name))||null;
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickVoice;pickVoice();}
+function speakXira(text){
+ if(!('speechSynthesis' in window)){$('#voiceNote').textContent='Voice reply is not supported in this browser. Xira answered in text.';return;}
+ speechSynthesis.cancel();
+ const clean=text.replace(/\$([A-Z]{2,10})/g,'$1').slice(0,420);
+ const parts=clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+ const v=pickVoice();
+ if(!v||/google/i.test(v.name))$('#voiceNote').textContent='This browser only offers its default voice, so Xira may sound plain here. Her text answer is above.';
+ parts.forEach((part,i)=>{
+  const u=new SpeechSynthesisUtterance(part);
+  if(v)u.voice=v;
+  u.pitch=1.28+((i%3)*0.07)+(part.includes('?')?0.1:0);
+  u.rate=0.92+((i%2)*0.04);
+  speechSynthesis.speak(u);
+ });
+}
+$('#micBtn').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('#voiceNote').textContent='Voice note recording is not supported in this browser. Type to Xira instead.';return;}
+ const rec=new SR();rec.lang='en-US';rec.interimResults=false;
+ $('#micBtn').textContent='● Listening…';setState('thinking','Xira is listening…');
+ rec.onresult=e=>{const text=e.results[0][0].transcript;$('#micBtn').textContent='🎙 VN';ask(text,true);};
+ rec.onerror=e=>{$('#micBtn').textContent='🎙 VN';setState('','Xira is awake. Ask her something.');$('#voiceNote').textContent=e.error==='not-allowed'?'Microphone permission was blocked. Allow the microphone for xirahq.xyz, then tap VN again.':'Voice note failed ('+e.error+'). Try again or type.';};
+ rec.onend=()=>{if($('#micBtn').textContent.includes('Listening'))$('#micBtn').textContent='🎙 VN';};
+ rec.start();
+};
 $('#sendBtn').onclick=()=>{const v=$('#chatInput').value;$('#chatInput').value='';ask(v);};
 $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sendBtn').click();});
 document.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>ask(c.dataset.q));
