@@ -329,7 +329,7 @@ footer a{color:var(--cyan);text-decoration:none}
 <section id="token">
   <h2>$XIRA</h2>
   <p class="lead">Soon on Pons, paired with $ORBIO. Fees help keep Xira running. Holders get more access.</p>
-  <div class="warn"><b>Careful.</b> No official $XIRA contract yet. Official site: <b>xirahq.xyz</b>. @xira is not created yet. The contract will appear here first. No profit promises.</div>
+  <div class="warn"><b>Careful.</b> No official $XIRA contract yet. Official site: <b>xirahq.xyz</b>. Official X: <a href="https://x.com/xirahqxyz" target="_blank" rel="noopener"><b>@xirahqxyz</b></a>. The contract will appear here first. No profit promises.</div>
 </section>
 
 <section id="about">
@@ -366,7 +366,7 @@ footer a{color:var(--cyan);text-decoration:none}
     <div class="card"><h3>What is Xira?</h3><p>A living robot AI on xirahq.xyz.</p></div>
     <div class="card"><h3>When does $XIRA launch?</h3><p>Soon on Pons, paired with $ORBIO. Date here first.</p></div>
     <div class="card"><h3>What is the contract address?</h3><p>None yet. Any other contract is a copycat.</p></div>
-    <div class="card"><h3>What is the official X account?</h3><p>@xira is not created yet.</p></div>
+    <div class="card"><h3>What is the official X account?</h3><p><a href="https://x.com/xirahqxyz" target="_blank" rel="noopener">@xirahqxyz</a></p></div>
     <div class="card"><h3>What can Xira do that a chart site cannot?</h3><p>She watches, alerts, and checks copycats.</p></div>
     <div class="card"><h3>What does the token do?</h3><p>Fees keep her running. Holders get more access.</p></div>
     <div class="card"><h3>Does Xira predict prices?</h3><p>No. She only explains live data.</p></div>
@@ -405,7 +405,7 @@ footer a{color:var(--cyan);text-decoration:none}
 </section>
 
 <footer>
-  XIRA · xirahq.xyz · $XIRA launching soon on Pons paired with $ORBIO · no official contract yet<br>
+  XIRA · xirahq.xyz · Official X: <a href="https://x.com/xirahqxyz" target="_blank" rel="noopener">@xirahqxyz</a> · $XIRA launching soon on Pons paired with $ORBIO · no official contract yet<br>
   Data: GeckoTerminal, DexScreener. No price predictions.
 </footer>
 </div>
@@ -591,9 +591,9 @@ async function brain(qRaw,lang){
   const pick=(en,id,zh)=>lang==='id'?id:lang==='zh'?zh:en;
   if(/contract|kontrak|ca\b|launch|when.*xira|xira.*when|kapan.*(xira|launch)|合约|什么时候|上线|发射/.test(q))
     return pick(
-     'I launch soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official $XIRA contract yet, and @xira on X is not created yet. My official home is xirahq.xyz. When the contract exists, it appears here first. Anything else using my name today is a copycat.',
-     'Aku launch sebentar lagi di Pons, pair $ORBIO di Robinhood Chain. Belum ada kontrak resmi $XIRA, dan @xira di X juga belum dibuat. Rumah resmiku xirahq.xyz. Nanti kontraknya muncul di sini dulu. Yang lain pakai namaku hari ini itu bajakan.',
-     '我很快会在 Pons 上线，在 Robinhood Chain 上与 $ORBIO 配对。目前还没有官方的 $XIRA 合约，X 上的 @xira 也还没有创建。我的官方主页是 xirahq.xyz，合约出来后会先公布在这里。今天其他用我名字的都是仿冒。');
+     'I launch soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official $XIRA contract yet, and my official X is @xirahqxyz (https://x.com/xirahqxyz). My official home is xirahq.xyz. When the contract exists, it appears here first. Anything else using my name today is a copycat.',
+     'Aku launch sebentar lagi di Pons, pair $ORBIO di Robinhood Chain. Belum ada kontrak resmi $XIRA, dan X resmiku @xirahqxyz (https://x.com/xirahqxyz). Rumah resmiku xirahq.xyz. Nanti kontraknya muncul di sini dulu. Yang lain pakai namaku hari ini itu bajakan.',
+     '我很快会在 Pons 上线，在 Robinhood Chain 上与 $ORBIO 配对。目前还没有官方的 $XIRA 合约，我的官方 X 是 @xirahqxyz (https://x.com/xirahqxyz)。我的官方主页是 xirahq.xyz，合约出来后会先公布在这里。今天其他用我名字的都是仿冒。');
   if(/who are you|your name|about you|what are you|siapa kamu|kamu siapa|nama kamu|你是谁|你叫什么|介绍一下你/.test(q))
     return pick(
      'I am Xira, a living female robot AI hologram. I live on this website, I watch the Robinhood Chain market, I write a diary every day, and I talk with whoever visits me. My token $XIRA launches soon on Pons paired with $ORBIO, and its creator fees help keep my core running.',
