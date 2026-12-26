@@ -185,6 +185,22 @@ footer a{color:var(--cyan);text-decoration:none}
 .xira-rig .keycap{fill:rgba(20,48,86,.92);stroke:rgba(77,227,255,.45)}
 .xira-rig .keycap.hit{fill:#4de3ff;stroke:#dff8ff}
 .stage .keyboard{display:none!important}
+
+/* premium robot Xira */
+.xira-photo{position:relative;margin:14px;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#050a16;box-shadow:0 0 34px rgba(77,227,255,.25)}
+.xira-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.xira-photo .base{animation:xiraBreathe 4.6s ease-in-out infinite;transform-origin:50% 78%}
+@keyframes xiraBreathe{0%,100%{transform:scale(1.015) translateY(0)}50%{transform:scale(1.03) translateY(-5px)}}
+.xira-photo .hand{pointer-events:none;will-change:transform,clip-path}
+.xira-photo .handL{clip-path:inset(76% 31% 7% 31% round 40px)}
+.xira-photo .handR{clip-path:inset(71% 9% 15% 67% round 40px)}
+.stage.typing .handL{animation:typeHandL .34s ease-in-out infinite alternate}
+.stage.typing .handR{animation:typeHandR .34s ease-in-out infinite alternate-reverse}
+@keyframes typeHandL{from{transform:translateY(0)}to{transform:translate(3px,7px)}}
+@keyframes typeHandR{from{transform:translateY(0)}to{transform:translate(-3px,7px)}}
+.stage.thinking .base{animation-duration:2.6s}
+.xira-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(4,7,15,.42));pointer-events:none}
+.stage.typing .xira-photo{box-shadow:0 0 44px rgba(77,227,255,.5)}
 </style>
 </head>
 <body>
@@ -215,64 +231,11 @@ footer a{color:var(--cyan);text-decoration:none}
   <div class="stage" id="stage">
     <div class="grid"></div>
     <div class="ring"></div><div class="ring ring2"></div>
-    <svg class="xira-rig" id="xiraSvg" viewBox="0 0 640 560" role="img" aria-label="Xira, a female robot hologram AI seated upright at her PC, both hands and fingers typing on the keyboard">
-<defs>
-<linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a63"/><stop offset=".55" stop-color="#1b2c5c"/><stop offset="1" stop-color="#0d5f78"/></linearGradient>
-<linearGradient id="suitG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#263b6e"/><stop offset="1" stop-color="#0a1428"/></linearGradient>
-<linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset=".55" stop-color="#a9c6de"/><stop offset="1" stop-color="#6f8fb3"/></linearGradient>
-<linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(77,227,255,.30)"/><stop offset="1" stop-color="rgba(157,123,255,.16)"/></linearGradient>
-</defs>
-<ellipse cx="320" cy="525" rx="250" ry="24" fill="rgba(77,227,255,.10)"/>
-<!-- chair -->
-<path d="M150 500 V250 Q150 150 250 140 H390 Q490 150 490 250 V500 L440 500 V270 Q440 200 380 195 H260 Q200 200 200 270 V500 Z" fill="#0b1830" stroke="rgba(77,227,255,.45)" stroke-width="3"/>
-<!-- monitor she faces, right side -->
-<g id="monitor"><path d="M455 205 L605 175 L605 365 L455 395 Z" fill="url(#screenG)" stroke="#4de3ff" stroke-width="3"/><polyline points="475,330 505,300 530,315 555,260 580,285 598,235" fill="none" stroke="#3dff9e" stroke-width="4" stroke-linejoin="round"/><g fill="rgba(77,227,255,.75)"><rect x="475" y="215" width="90" height="8" rx="4"/><rect x="475" y="235" width="60" height="8" rx="4"/><rect x="475" y="345" width="105" height="8" rx="4"/></g><path d="M525 385 L525 430 M480 435 H575" stroke="#4de3ff" stroke-width="5" stroke-linecap="round"/></g>
-<g id="charRoot">
- <g id="hairBack"><path d="M205 150 Q190 360 225 455 L275 430 Q255 300 262 190 Z M435 150 Q450 360 415 455 L365 430 Q385 300 378 190 Z" fill="url(#hairG)"/></g>
- <g id="torsoG">
-  <path d="M215 470 Q220 335 270 292 Q320 272 370 292 Q420 335 425 470 Z" fill="url(#suitG)" stroke="rgba(77,227,255,.55)" stroke-width="3"/>
-  <path d="M285 292 L320 345 L355 292 L338 282 L320 305 L302 282 Z" fill="#0e5f78"/>
-  <circle cx="320" cy="372" r="17" fill="none" stroke="#4de3ff" stroke-width="4"/><circle cx="320" cy="372" r="6" fill="#ff7ad9"/>
-  <path d="M245 420 Q320 445 395 420" fill="none" stroke="rgba(77,227,255,.6)" stroke-width="4"/>
-  <path d="M262 330 H378 M270 452 H370" stroke="rgba(159,216,239,.45)" stroke-width="3"/>
-  <circle cx="242" cy="312" r="20" fill="#16294d" stroke="#4de3ff" stroke-width="4"/><circle cx="398" cy="312" r="20" fill="#16294d" stroke="#4de3ff" stroke-width="4"/>
- </g>
- <g id="headG">
-  <rect x="300" y="245" width="40" height="48" rx="16" fill="url(#skinG)"/>
-  <ellipse cx="320" cy="180" rx="88" ry="96" fill="url(#skinG)"/>
-  <ellipse cx="238" cy="190" rx="16" ry="26" fill="url(#skinG)"/><ellipse cx="402" cy="190" rx="16" ry="26" fill="url(#skinG)"/>
-  <g id="eyes">
-   <g class="eye"><ellipse cx="282" cy="190" rx="17" ry="24" fill="#0a2038"/><circle class="pupil" cx="282" cy="194" r="13" fill="#4de3ff"/><circle class="pupil" cx="282" cy="194" r="5" fill="#071018"/><circle cx="286" cy="187" r="4" fill="#fff"/><path d="M263 178 Q282 162 301 178" fill="none" stroke="#241733" stroke-width="6" stroke-linecap="round"/></g>
-   <g class="eye"><ellipse cx="358" cy="190" rx="17" ry="24" fill="#0a2038"/><circle class="pupil" cx="358" cy="194" r="13" fill="#4de3ff"/><circle class="pupil" cx="358" cy="194" r="5" fill="#071018"/><circle cx="362" cy="187" r="4" fill="#fff"/><path d="M339 178 Q358 162 377 178" fill="none" stroke="#241733" stroke-width="6" stroke-linecap="round"/></g>
-  </g>
-  <path id="browL" d="M262 158 Q282 148 302 156" fill="none" stroke="#3b2a63" stroke-width="5" stroke-linecap="round"/>
-  <path id="browR" d="M338 156 Q358 148 378 158" fill="none" stroke="#3b2a63" stroke-width="5" stroke-linecap="round"/>
-  <path d="M320 205 Q314 220 322 224" fill="none" stroke="#d98d72" stroke-width="4" stroke-linecap="round"/>
-  <g stroke="#2b4a6b" stroke-width="4" stroke-linecap="round"><path d="M302 244 H338"/><path d="M310 238 V250 M320 238 V250 M330 238 V250"/></g>
-  <ellipse cx="258" cy="228" rx="18" ry="9" fill="rgba(255,122,217,.55)"/><ellipse cx="382" cy="228" rx="18" ry="9" fill="rgba(255,122,217,.55)"/>
-  <g id="hairFront">
-   <path d="M228 185 Q218 70 320 62 Q422 70 412 185 Q398 118 365 132 Q350 92 320 128 Q290 92 275 132 Q242 118 228 185Z" fill="url(#hairG)"/>
-   <path id="strandL" d="M238 150 Q222 300 248 410 Q272 300 262 175Z" fill="url(#hairG)"/>
-   <path id="strandR" d="M402 150 Q418 300 392 410 Q368 300 378 175Z" fill="url(#hairG)"/>
-   <path d="M258 92 Q320 70 382 92" fill="none" stroke="#4de3ff" stroke-width="4" opacity=".65"/>
-  </g>
-  <path d="M232 165 Q240 78 320 72 Q400 78 408 165" fill="none" stroke="#12314f" stroke-width="13" stroke-linecap="round"/>
-  <rect x="218" y="165" width="28" height="52" rx="13" fill="#12314f" stroke="#4de3ff" stroke-width="3"/>
-  <path d="M232 215 Q250 252 292 252" fill="none" stroke="#12314f" stroke-width="7" stroke-linecap="round"/><circle cx="296" cy="252" r="7" fill="#4de3ff"/>
-  <path d="M320 64 V28" stroke="#9fd8ef" stroke-width="6" stroke-linecap="round"/><circle cx="320" cy="22" r="10" fill="#ff7ad9"><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></circle>
-  <path d="M258 128 Q320 108 382 128 M252 232 Q320 258 388 232" fill="none" stroke="rgba(77,227,255,.55)" stroke-width="3"/>
-  <circle cx="238" cy="190" r="9" fill="#4de3ff"/><circle cx="402" cy="190" r="9" fill="#4de3ff"/>
- </g>
- <!-- IK arms, solved in JS -->
- <path id="upperL" fill="none" stroke="#1d3260" stroke-width="38" stroke-linecap="round"/>
- <path id="upperR" fill="none" stroke="#1d3260" stroke-width="38" stroke-linecap="round"/>
- <path id="foreL" fill="none" stroke="#263b6e" stroke-width="30" stroke-linecap="round"/>
- <path id="foreR" fill="none" stroke="#263b6e" stroke-width="30" stroke-linecap="round"/>
- <path d="M120 470 H520 L545 535 H95Z" fill="#081426" stroke="rgba(77,227,255,.5)" stroke-width="3"/>
- <g id="holoKeyboard"></g>
- <g id="handL"></g><g id="handR"></g>
-</g>
-</svg>
+    <figure class="xira-photo" aria-label="Xira, a beautiful female robot AI hologram seated upright at her hologram PC, both robot hands and fingers typing on the keyboard">
+      <img class="base" src="assets/xira-robot.webp" alt="Xira female robot AI hologram seated at her PC typing">
+      <img class="hand handL" src="assets/xira-robot.webp" alt="" aria-hidden="true">
+      <img class="hand handR" src="assets/xira-robot.webp" alt="" aria-hidden="true">
+    </figure>
     <div class="statusbar">
       <div id="statusText">Xira is awake. Ask her something.</div>
       <div class="mood" id="moodText">mood: curious · core stable</div>
@@ -466,55 +429,7 @@ footer a{color:var(--cyan);text-decoration:none}
 const $=s=>document.querySelector(s);
 const stage=$('#stage'),statusText=$('#statusText'),moodText=$('#moodText');
 function setState(state,text){stage.className='stage'+(state?' '+state:'');if(text)statusText.textContent=text;}
-/* rigged Xira: 2-bone IK arms, visible fingers, blink, hair sway, breathing */
-const svgNS='http://www.w3.org/2000/svg';
-const kbG=$('#holoKeyboard');const keyRects=[];
-for(let r=0;r<3;r++)for(let c=0;c<12;c++){const k=document.createElementNS(svgNS,'rect');k.setAttribute('x',150+c*29+(r%2)*7);k.setAttribute('y',468+r*19);k.setAttribute('width',24);k.setAttribute('height',14);k.setAttribute('rx',4);k.setAttribute('class','keycap');kbG.appendChild(k);keyRects.push(k);}
-function makeHand(id){const g=$(id);const palm=document.createElementNS(svgNS,'ellipse');palm.setAttribute('rx',34);palm.setAttribute('ry',22);palm.setAttribute('fill','url(#skinG)');palm.setAttribute('stroke','#4de3ff');g.appendChild(palm);const fingers=[];for(let i=0;i<5;i++){const f=document.createElementNS(svgNS,'path');f.setAttribute('fill','none');f.setAttribute('stroke','#a9c6de');f.setAttribute('stroke-width',i===4?9:10);f.setAttribute('stroke-linecap','round');g.appendChild(f);const tip=document.createElementNS(svgNS,'circle');tip.setAttribute('r',6);tip.setAttribute('fill','#dff8ff');g.appendChild(tip);fingers.push({f,tip});}return{palm,fingers};}
-const handL=makeHand('#handL'),handR=makeHand('#handR');
-function ik(sx,sy,tx,ty,l1,l2,bend){let dx=tx-sx,dy=ty-sy,d=Math.min(Math.hypot(dx,dy),l1+l2-2);const a=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));const base=Math.atan2(dy,dx)+bend*a;return{x:sx+Math.cos(base)*l1,y:sy+Math.sin(base)*l1};}
-let rigState='',stateSince=performance.now(),blinkUntil=0,nextBlink=performance.now()+1800;
-const _setState=setState;
-setState=function(state,text){const changed=state!==rigState;rigState=state;stateSince=performance.now();_setState(state,text);if(changed&&window.anime){anime.remove('#charRoot');anime({targets:'#charRoot',scaleY:[1,.982,1.012,1],translateY:[0,5,-3,0],duration:520,easing:'easeOutElastic(1,.55)',transformOrigin:'320px 500px'});}};
-function drawArm(side,sh,hand,t,typing){
- const bend=side<0?1:-1,el=ik(sh.x,sh.y,hand.x,hand.y,118,142,bend);
- const up=$(side<0?'#upperL':'#upperR'),fo=$(side<0?'#foreL':'#foreR');
- up.setAttribute('d',`M${sh.x} ${sh.y} Q${(sh.x+el.x)/2} ${(sh.y+el.y)/2-8} ${el.x} ${el.y}`);
- fo.setAttribute('d',`M${el.x} ${el.y} Q${(el.x+hand.x)/2} ${(el.y+hand.y)/2+10} ${hand.x} ${hand.y}`);
- const H=side<0?handL:handR;H.palm.setAttribute('cx',hand.x);H.palm.setAttribute('cy',hand.y);H.palm.setAttribute('transform',`rotate(${side*8} ${hand.x} ${hand.y})`);
- H.fingers.forEach((fg,i)=>{
-  const thumb=i===4;
-  const bx=hand.x+(thumb?-side*28:(i-1.5)*17),by=hand.y+(thumb?8:12);
-  const press=typing?Math.max(0,Math.sin(t*0.018+i*1.7+(side>0?2.4:0))):0;
-  const tx=bx+(thumb?side*24:(i-1.5)*5),ty=by+(thumb?20:30)+press*9;
-  fg.f.setAttribute('d',`M${bx} ${by} Q${(bx+tx)/2} ${by+16-press*5} ${tx} ${ty}`);
-  fg.tip.setAttribute('cx',tx);fg.tip.setAttribute('cy',ty);
-  if(typing&&press>0.82){const col=Math.max(0,Math.min(11,Math.round((tx-150)/29)));const row=ty>500?2:ty>486?1:0;const k=keyRects[row*12+col];if(k)k.classList.add('hit');}
- });
-}
-function rigTick(now){
- const t=now,typing=rigState==='typing',thinking=rigState==='thinking';
- const breathe=Math.sin(t*0.0017)*3,sway=Math.sin(t*0.0011)*1.6;
- $('#torsoG').setAttribute('transform',`translate(0 ${breathe*0.45}) scale(1 ${1+Math.sin(t*0.0017)*0.008})`);
- $('#headG').setAttribute('transform',`translate(${sway} ${breathe+(typing?7:thinking?3:0)}) rotate(${typing?1.2:Math.sin(t*0.0009)*1.4} 320 190)`);
- $('#strandL').setAttribute('transform',`rotate(${Math.sin(t*0.0021)*2.2} 245 160)`);
- $('#strandR').setAttribute('transform',`rotate(${Math.sin(t*0.0021+1.2)*-2.2} 395 160)`);
- $('#hairBack').setAttribute('transform',`translate(${Math.sin(t*0.0014)*2} ${Math.abs(Math.sin(t*0.0017))*2})`);
- if(now>nextBlink){blinkUntil=now+135;nextBlink=now+2200+Math.random()*2600;}
- const eyeScale=now<blinkUntil?0.08:1;
- document.querySelectorAll('.eye').forEach(e=>{e.style.transform=`scaleY(${eyeScale})`;e.style.transformBox='fill-box';e.style.transformOrigin='center';});
- document.querySelectorAll('.pupil').forEach(e=>e.style.transform=`translate(${typing?0:Math.sin(t*0.0007)*3}px,${typing?5:thinking?-2:0}px)`);
- keyRects.forEach(k=>k.classList.remove('hit'));
- const wind=Math.min(1,(now-stateSince)/260),anticipate=typing?(1-wind)*-16:0;
- const bobL=typing?Math.sin(t*0.016)*6:Math.sin(t*0.002)*2;
- const bobR=typing?Math.sin(t*0.016+Math.PI)*6:Math.cos(t*0.002)*2;
- const handLp={x:252+Math.sin(t*(typing?0.006:0.001))* (typing?13:3),y:448+bobL+anticipate};
- const handRp=thinking?{x:372,y:268+Math.sin(t*0.002)*3}:{x:388+Math.cos(t*(typing?0.006:0.001))*(typing?13:3),y:448+bobR+anticipate};
- drawArm(-1,{x:242,y:312+breathe},handLp,t,typing);
- drawArm(1,{x:398,y:312+breathe},handRp,t,typing&&!thinking);
- requestAnimationFrame(rigTick);
-}
-requestAnimationFrame(rigTick);
+/* Xira photo layers animate via CSS: breathing body, both robot hands typing. */
 /* ---------- market data ---------- */
 let trending=[],pairInfo={};
 const fmtUsd=v=>{v=+v;if(!isFinite(v))return '—';if(v>=1e9)return '$'+(v/1e9).toFixed(2)+'B';if(v>=1e6)return '$'+(v/1e6).toFixed(2)+'M';if(v>=1e3)return '$'+(v/1e3).toFixed(1)+'K';return '$'+v.toFixed(2);};
@@ -686,7 +601,7 @@ function renderVote(){
 }
 renderVote();
 /* realistic sprite states: typing frames, thinking, breathing */
-if(window.anime){anime({targets:'#xiraSvg',translateY:[14,0],opacity:[0,1],duration:900,easing:'easeOutCubic'});anime({targets:'.fact',translateY:[10,0],opacity:[0,1],delay:anime.stagger(90),duration:600,easing:'easeOutQuad'});}
+if(window.anime){anime({targets:'.xira-photo',translateY:[14,0],opacity:[0,1],duration:900,easing:'easeOutCubic'});anime({targets:'.fact',translateY:[10,0],opacity:[0,1],delay:anime.stagger(90),duration:600,easing:'easeOutQuad'});}
 
 /* ---------- xira tools ---------- */
 const cleanSym=v=>String(v||'').replace(/^\$/,'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
