@@ -139,11 +139,6 @@ th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px}
 .tok .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
 .tok .sym{color:var(--muted);font-size:12px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:6px 12px}
-.paircards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
-.paircard{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center}
-.paircard img,.paircard .tlogo-fallback{width:52px;height:52px;font-size:15px}
-.paircard .big{font-size:22px;font-weight:800}
-.paircard .small{color:var(--muted);font-size:13px;line-height:1.5}
 /* diary vote */
 .diary{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:18px;padding:17px}
 .diary .date{color:var(--cyan);font-size:13px;letter-spacing:2px;margin-bottom:10px}
@@ -158,7 +153,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:v
 footer a{color:var(--cyan);text-decoration:none}
 .small-note{color:var(--muted);font-size:12px;margin-top:8px}
 @media(max-width:560px){.msg{max-width:92%}#messages{height:340px}.tok .nm{max-width:104px}th.hide,td.hide{display:none}}
-@media(max-width:560px){.wrap{padding:0 14px 48px}.cards,.tools,.paircards{grid-template-columns:1fr;gap:12px}.card,.tool,.paircard{padding:18px}.card h3,.tool h3{font-size:16px;margin-bottom:6px}.card p,.tool p{font-size:15px;line-height:1.6}.diary{padding:18px}.voteopt{padding:16px}.warn{padding:16px;line-height:1.6;font-size:15px}section{padding:28px 0 4px}}
+@media(max-width:560px){.wrap{padding:0 14px 48px}.cards,.tools{grid-template-columns:1fr;gap:12px}.card,.tool{padding:18px}.card h3,.tool h3{font-size:16px;margin-bottom:6px}.card p,.tool p{font-size:15px;line-height:1.6}.diary{padding:18px}.voteopt{padding:16px}.warn{padding:16px;line-height:1.6;font-size:15px}section{padding:28px 0 4px}}
 
 
 /* xira tools */
@@ -272,7 +267,6 @@ footer a{color:var(--cyan);text-decoration:none}
 <section id="market">
   <h2>Market</h2>
   <p class="lead">Live price, volume, and liquidity. No profit promises.</p>
-  <div class="paircards" id="pairCards"></div>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Trending token</th><th>Price</th><th>24h</th><th class="hide">Volume 24h</th><th>Liquidity</th></tr></thead>
@@ -515,13 +509,6 @@ async function loadPair(sym){
     pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
     if(pairs.length){const p=pairs[0];pairInfo[sym]={name:p.baseToken.name,price:p.priceUsd,change:p.priceChange?.h24,vol:p.volume?.h24,liq:p.liquidity?.usd,logo:p.info?.imageUrl||null,pairs:pairs.length,quote:p.quoteToken.symbol};}
   }catch(e){}
-  renderPairs();
-}
-function renderPairs(){
-  $('#pairCards').innerHTML=['ORBIO','PONS'].map(sym=>{const p=pairInfo[sym];
-    if(!p)return `<div class="paircard">${logoHtml(sym,null,52)}<div><div class="big">$${sym}</div><div class="small">loading live data…</div></div></div>`;
-    return `<div class="paircard">${logoHtml(sym,p.logo,52)}<div><div class="big">$${sym} ${fmtPrice(p.price)}</div>
-    <div class="small">${esc(p.name)} · pair ${esc(p.quote)} · <span class="${+p.change>=0?'up':'down'}">${+p.change>=0?'+':''}${(+p.change||0).toFixed(1)}% 24h</span><br>volume ${fmtUsd(p.vol)} · liquidity ${fmtUsd(p.liq)}</div></div></div>`;}).join('');
 }
 function writeDiary(){
   const now=new Date();
