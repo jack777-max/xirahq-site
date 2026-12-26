@@ -194,8 +194,20 @@ footer a{color:var(--cyan);text-decoration:none}
 @keyframes holoSweep{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
 .stage.typing .xira-real{animation:typingFrames .46s steps(1) infinite,breatheReal 2.8s ease-in-out infinite}
 @keyframes typingFrames{0%,49%{background-position:100% 0}50%,100%{background-position:0 0}}
-.stage.speaking .xira-real{background-position:0 100%;animation:speakingReal .9s ease-in-out infinite}
-@keyframes speakingReal{0%,100%{transform:scale(1.01) translateY(0)}35%{transform:scale(1.018,1.024) translateY(-4px)}65%{transform:scale(1.012,1.016) translateY(-2px)}}
+.xira-frame{position:absolute;inset:0;background-image:url('assets/xira-real.webp');background-size:200% 200%;opacity:0;transition:opacity .045s linear;pointer-events:none}
+.xira-frame.open{background-position:0 100%}
+.xira-frame.closed{background-position:100% 100%}
+.stage.speaking .xira-real{background-position:100% 100%;animation:breatheReal 3.2s ease-in-out infinite}
+.stage.speaking .xira-frame.closed{opacity:1}
+.stage.speaking[data-mouth="open"] .xira-frame.open{opacity:1}
+.stage.speaking[data-mouth="half"] .xira-frame.open{opacity:.55}
+.stage.speaking .xira-real{transform:translateY(var(--nod,0px)) rotate(var(--tilt,0deg)) scale(1.012)}
+.stage.speaking .voice-ring{transform:scale(var(--voice-scale,1));opacity:var(--voice-opacity,.55)}
+.stage.speaking .xira-frame.open{clip-path:inset(52% 0 0 0)}
+.viseme{position:absolute;left:44.1%;top:30.4%;width:8.4%;aspect-ratio:1.55;transform:translate(-50%,-50%);opacity:0;transition:opacity .05s linear;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.stage.speaking .viseme{opacity:1}
+.viseme path,.viseme ellipse{transition:all .06s ease-in-out}
+.viseme .lip{fill:#b96a72}.viseme .inner{fill:#4a161d}.viseme .teeth{fill:#f4ecec}.viseme .tongue{fill:#c65d68}
 .stage.listening .xira-real{background-position:100% 100%;animation:breatheReal 3.2s ease-in-out infinite}
 .stage.thinking .xira-real{background-position:100% 0}
 </style>
@@ -228,7 +240,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <div class="stage" id="stage">
     <div class="grid"></div>
     <div class="ring"></div><div class="ring ring2"></div><div class="voice-ring"></div>
-    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"></div>
+    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"><div class="xira-frame closed"></div><div class="xira-frame open"></div><svg class="viseme" viewBox="0 0 100 64" aria-hidden="true"><defs><filter id="vsoft"><feGaussianBlur stdDeviation="0.7"/></filter></defs><g filter="url(#vsoft)"><path class="lip" d="M8 32 Q50 4 92 32 Q50 60 8 32Z"/><path class="inner" d="M22 32 Q50 18 78 32 Q50 48 22 32Z"/><path class="teeth" d="M30 27 Q50 20 70 27 L66 33 Q50 29 34 33Z"/><ellipse class="tongue" cx="50" cy="42" rx="15" ry="6"/></g></svg></div>
     <div class="statusbar">
       <div id="statusText">Xira is awake. Say something.</div>
       <div class="mood" id="moodText">mood: curious · core stable</div>
@@ -432,22 +444,87 @@ function typeInto(el,text,done){
 }
 /* voice */
 let voices=[];
-function femaleVoices(){return voices.filter(v=>/female|woman|zira|samantha|aria|jenny|google uk english female|google us english|microsoft aria|microsoft jenny|fiona|karen|moira|tessa|veena|lekha/i.test(v.name)||(/en[-_]/i.test(v.lang)&&!/male|david|daniel|alex|fred|george|thomas/i.test(v.name)));}
+const XIRA_VOICE_RANK=['microsoft aria','aria','microsoft jenny','jenny','google uk english female','samantha','fiona','karen','moira','tessa','zira','veena','lekha','google us english','female','woman'];
+function femaleVoices(){const list=voices.filter(v=>/female|woman|zira|samantha|aria|jenny|google uk english female|google us english|microsoft aria|microsoft jenny|fiona|karen|moira|tessa|veena|lekha/i.test(v.name)||(/en[-_]/i.test(v.lang)&&!/male|david|daniel|alex|fred|george|thomas/i.test(v.name)));
+  return list.sort((a,b)=>{const rank=v=>{const i=XIRA_VOICE_RANK.findIndex(k=>v.name.toLowerCase().includes(k));return i<0?99:i;};return rank(a)-rank(b);});}
 function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('#voiceSel');const cur=sel.value;
   sel.innerHTML='<option value="">Xira voice</option>';
   femaleVoices().slice(0,12).forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent='Voice '+(i+1);sel.appendChild(o);});
   sel.value=cur;}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+let lipTimer=null,lipRun=0;
+const VISEMES={
+ A:{lip:'M6 30 Q50 -2 94 30 Q50 66 6 30Z',inner:'M20 31 Q50 8 80 31 Q50 58 20 31Z',teeth:'M32 20 Q50 13 68 20 L64 27 Q50 22 36 27Z',tongue:[50,46,17,7]},
+ I:{lip:'M2 32 Q50 20 98 32 Q50 44 2 32Z',inner:'M14 32 Q50 25 86 32 Q50 39 14 32Z',teeth:'M20 29 Q50 24 80 29 L76 35 Q50 31 24 35Z',tongue:[50,37,10,2.5]},
+ U:{lip:'M34 32 Q50 14 66 32 Q50 50 34 32Z',inner:'M42 32 Q50 22 58 32 Q50 42 42 32Z',teeth:'M45 27 Q50 24 55 27 L53 30 Q50 28 47 30Z',tongue:[50,38,6,3]},
+ E:{lip:'M8 32 Q50 14 92 32 Q50 52 8 32Z',inner:'M20 32 Q50 21 80 32 Q50 45 20 32Z',teeth:'M26 27 Q50 20 74 27 L70 34 Q50 29 30 34Z',tongue:[50,41,13,5]},
+ O:{lip:'M28 32 Q50 6 72 32 Q50 58 28 32Z',inner:'M38 32 Q50 16 62 32 Q50 48 38 32Z',teeth:'M42 22 Q50 18 58 22 L56 27 Q50 24 44 27Z',tongue:[50,43,9,5]},
+ closed:{lip:'M10 32 Q50 24 90 32 Q50 40 10 32Z',inner:'M24 32 Q50 29 76 32 Q50 35 24 32Z',teeth:'M34 30 Q50 28 66 30 L63 33 Q50 31 37 33Z',tongue:[50,34,8,1.5]}
+};
+function setViseme(v){
+  const shape=VISEMES[v]||VISEMES.closed;const svg=document.querySelector('.viseme');if(!svg)return;
+  svg.querySelector('.lip').setAttribute('d',shape.lip);
+  svg.querySelector('.inner').setAttribute('d',shape.inner);
+  svg.querySelector('.teeth').setAttribute('d',shape.teeth);
+  const t=svg.querySelector('.tongue');
+  t.setAttribute('cx',shape.tongue[0]);t.setAttribute('cy',shape.tongue[1]);
+  t.setAttribute('rx',shape.tongue[2]);t.setAttribute('ry',shape.tongue[3]);
+  stage.dataset.viseme=v;stage.dataset.mouth=v==='closed'?'closed':'open';
+}
+function stopLips(){lipRun++;if(lipTimer)clearTimeout(lipTimer);lipTimer=null;setViseme('closed');
+  stage.style.setProperty('--nod','0px');stage.style.setProperty('--tilt','0deg');
+  stage.style.setProperty('--voice-scale','1');stage.style.setProperty('--voice-opacity','.55');}
+function startLips(text){
+  stopLips();const run=++lipRun;
+  const tokens=[];
+  text.replace(/\$/g,'').split(/\s+/).filter(Boolean).forEach(word=>{
+    const vowels=(word.toLowerCase().match(/[aiueo]/g)||[]).map(v=>v.toUpperCase());
+    (vowels.length?vowels:['E']).forEach(v=>tokens.push({v}));
+    tokens.push({pause:/[.!?]$/.test(word)?330:/[,;:]$/.test(word)?190:70});
+  });
+  let i=0;
+  function step(){
+    if(run!==lipRun)return;
+    if(i>=tokens.length){setViseme('closed');return;}
+    const tok=tokens[i++];
+    if(tok.pause){setViseme('closed');lipTimer=setTimeout(step,tok.pause);return;}
+    setViseme(tok.v);
+    stage.style.setProperty('--nod',(-1-Math.random()*2.2).toFixed(1)+'px');
+    stage.style.setProperty('--tilt',((Math.random()-.5)*.7).toFixed(2)+'deg');
+    stage.style.setProperty('--voice-scale',(1.03+Math.random()*.07).toFixed(3));
+    stage.style.setProperty('--voice-opacity',(.65+Math.random()*.3).toFixed(2));
+    lipTimer=setTimeout(()=>{
+      if(run!==lipRun)return;
+      setViseme('closed');stage.style.setProperty('--nod','0px');stage.style.setProperty('--voice-scale','1');
+      lipTimer=setTimeout(step,38+Math.random()*42);
+    },105+Math.random()*75);
+  }
+  step();
+  return {boundary(){}};
+}
 function speak(text){
   if(!('speechSynthesis' in window)){setState('','Your browser cannot speak, so here is my answer in text.');return false;}
   const fv=femaleVoices();const chosen=fv.find(v=>v.name===$('#voiceSel').value)||fv[0];
   if(!chosen){setState('','No female voice is available in this browser, so I will not fake it with a male voice. My answer is in text.');return false;}
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text.replace(/\$/g,''));
-  u.voice=chosen;u.pitch=1.08;u.rate=0.98;
-  u.onstart=()=>setState('speaking','Xira is speaking…');
-  u.onend=u.onerror=()=>setState('','Xira is awake. Say something.');
-  speechSynthesis.speak(u);return true;
+  speechSynthesis.cancel();stopLips();
+  const clean=text.replace(/\$/g,'').replace(/\s+/g,' ').trim();
+  const sentences=clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean];
+  let idx=0;
+  function next(){
+    if(idx>=sentences.length){stopLips();setState('','Xira is awake. Say something.');return;}
+    const sentence=sentences[idx].trim();const question=/\?$/.test(sentence);const excited=/!$/.test(sentence);
+    const u=new SpeechSynthesisUtterance(sentence);
+    u.voice=chosen;
+    u.pitch=question?1.28:excited?1.24:(idx%2?1.14:1.2);
+    u.rate=question?0.93:excited?0.99:0.94;
+    u.volume=1;
+    u.onstart=()=>{setState('speaking','Xira is speaking…');startLips(sentence);};
+    u.onboundary=()=>{};
+    u.onend=()=>{idx++;stopLips();setTimeout(next,question?260:210);};
+    u.onerror=()=>{stopLips();setState('','Xira is awake. Say something.');};
+    speechSynthesis.speak(u);
+  }
+  next();return true;
 }
 let busy=false;
 async function ask(q,viaVoice){
