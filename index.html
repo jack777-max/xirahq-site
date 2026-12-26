@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xira — the living AI of Robinhood Chain</title>
 <meta name="description" content="Xira is a living hologram AI. Talk to her by text or voice, ask about the Robinhood Chain market, read her diary, vote on her next deep dive. $XIRA launching soon on Pons, paired with $ORBIO. No official contract yet.">
+<link rel="preload" as="image" href="assets/xira-speak.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23071018'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%234de3ff' font-family='Arial' font-weight='bold'%3EX%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -216,43 +217,22 @@ footer a{color:var(--cyan);text-decoration:none}
 @keyframes holoSweep{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
 .stage.typing .xira-real{animation:typingFrames .46s steps(1) infinite,breatheReal 2.8s ease-in-out infinite}
 @keyframes typingFrames{0%,49%{background-position:100% 0}50%,100%{background-position:0 0}}
-.xira-frame{position:absolute;inset:0;background-image:url('assets/xira-real.webp');background-size:200% 200%;opacity:0;transition:opacity .045s linear;pointer-events:none}
-.xira-frame.open{background-position:0 100%}
-.xira-frame.closed{background-position:100% 100%}
-.stage.speaking .xira-real{background-position:100% 100%;animation:breatheReal 3.2s ease-in-out infinite}
-.stage.speaking .xira-frame.closed{opacity:1}
-.stage.speaking[data-mouth="open"] .xira-frame.open{opacity:1}
-.stage.speaking[data-mouth="half"] .xira-frame.open{opacity:.55}
-.stage.speaking .xira-real{transform:translateY(var(--nod,0px)) rotate(var(--tilt,0deg)) scale(1.012)}
+.stage.speaking .xira-real{background-image:url('assets/xira-speak.webp');background-size:300% 200%;background-position:0 0}
+.stage.speaking[data-viseme="A"] .xira-real{background-position:50% 0}
+.stage.speaking[data-viseme="I"] .xira-real{background-position:100% 0}
+.stage.speaking[data-viseme="U"] .xira-real{background-position:0 100%}
+.stage.speaking[data-viseme="E"] .xira-real{background-position:50% 100%}
+.stage.speaking[data-viseme="O"] .xira-real{background-position:100% 100%}
+.stage.speaking .stage.speaking[data-mouth="open"] .stage.speaking[data-mouth="half"] .stage.speaking .xira-real{transform:translateY(var(--nod,0px)) rotate(var(--tilt,0deg)) scale(1.012)}
 .stage.speaking .voice-ring{transform:scale(var(--voice-scale,1));opacity:var(--voice-opacity,.55)}
-.stage.speaking .xira-frame.open{clip-path:inset(52% 0 0 0)}
-.viseme{position:absolute;left:46.2%;top:30.7%;width:8.4%;aspect-ratio:1.55;transform:translate(-50%,-50%);opacity:0;transition:opacity .05s linear;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-.stage.speaking .viseme{opacity:1}
-.viseme path,.viseme ellipse{transition:all .06s ease-in-out}
-.viseme .lip{fill:#9e5560}.viseme .inner{fill:#4a161d}.viseme .teeth{fill:#f4ecec}.viseme .tongue{fill:#c65d68}
-.stage.listening .xira-real{background-position:100% 100%;animation:breatheReal 3.2s ease-in-out infinite}
+.stage.speaking .stage.speaking .stage.listening .xira-real{background-position:100% 100%;animation:breatheReal 3.2s ease-in-out infinite}
 .stage.thinking .xira-real{background-position:100% 0}
 
 /* strong speaking motion, mobile visible */
-.stage.speaking .xira-real{animation:speakBody .46s ease-in-out infinite alternate!important;will-change:transform}
-@keyframes speakBody{0%{transform:translateY(0) rotate(-.7deg) scale(1.005)}55%{transform:translateY(-7px) rotate(.35deg) scale(1.02)}100%{transform:translateY(-2px) rotate(.85deg) scale(1.012)}}
+.stage.speaking .xira-real{animation:speakBody .62s ease-in-out infinite alternate!important;will-change:transform}
+@keyframes speakBody{0%{transform:translateY(0) rotate(-.35deg) scale(1.004)}55%{transform:translateY(-4px) rotate(.2deg) scale(1.012)}100%{transform:translateY(-1px) rotate(.4deg) scale(1.008)}}
 .stage.speaking .voice-ring{animation:none;transform:translate(-50%,-50%) scale(var(--voice-scale,1.05));opacity:var(--voice-opacity,.8);border-width:3px}
-.viseme{width:9.6%!important;z-index:5;opacity:0}
-.stage.speaking .viseme{opacity:.94}
-.stage[data-viseme="A"] .viseme{transform:translate(-50%,-50%) scale(1.12,1.35)}
-.stage[data-viseme="I"] .viseme{transform:translate(-50%,-50%) scale(1.28,.72)}
-.stage[data-viseme="U"] .viseme{transform:translate(-50%,-50%) scale(.72,1.05)}
-.stage[data-viseme="E"] .viseme{transform:translate(-50%,-50%) scale(1.18,.95)}
-.stage[data-viseme="O"] .viseme{transform:translate(-50%,-50%) scale(.88,1.3)}
-.stage[data-viseme="closed"] .viseme{transform:translate(-50%,-50%) scale(1,.55)}
-.gesture-hand{position:absolute;bottom:9%;width:17%;z-index:4;opacity:0;pointer-events:none;filter:drop-shadow(0 0 10px rgba(77,227,255,.8));transition:opacity .15s}
-.gesture-hand.left{left:4%}.gesture-hand.right{right:4%;transform:scaleX(-1)}
-.stage.speaking .gesture-hand{opacity:.96}
-.stage.speaking .gesture-hand.left{animation:handL .62s ease-in-out infinite alternate}
-.stage.speaking .gesture-hand.right{animation:handR .62s ease-in-out infinite alternate-reverse}
-@keyframes handL{from{transform:translateY(10px) rotate(-9deg)}to{transform:translateY(-22px) rotate(11deg)}}
-@keyframes handR{from{transform:scaleX(-1) translateY(10px) rotate(-9deg)}to{transform:scaleX(-1) translateY(-24px) rotate(12deg)}}
-.wavebars{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);display:none;gap:4px;align-items:flex-end;height:34px;z-index:6}
+.stage.speaking .stage.speaking .stage.speaking .stage.speaking .wavebars{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);display:none;gap:4px;align-items:flex-end;height:34px;z-index:6}
 .stage.speaking .wavebars{display:flex}
 .wavebars i{display:block;width:5px;border-radius:99px;background:linear-gradient(180deg,var(--cyan),var(--violet));animation:wavebar .42s ease-in-out infinite alternate}
 .wavebars i:nth-child(2n){animation-delay:.09s}.wavebars i:nth-child(3n){animation-delay:.17s}.wavebars i:nth-child(4n){animation-delay:.25s}
@@ -288,7 +268,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <div class="stage" id="stage">
     <div class="grid"></div>
     <div class="ring"></div><div class="ring ring2"></div><div class="voice-ring"></div>
-    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"><div class="xira-frame closed"></div><div class="xira-frame open"></div><svg class="viseme" viewBox="0 0 100 64" aria-hidden="true"><defs><filter id="vsoft"><feGaussianBlur stdDeviation="0.7"/></filter></defs><g filter="url(#vsoft)"><path class="lip" d="M8 32 Q50 4 92 32 Q50 60 8 32Z"/><path class="inner" d="M22 32 Q50 18 78 32 Q50 48 22 32Z"/><path class="teeth" d="M30 27 Q50 20 70 27 L66 33 Q50 29 34 33Z"/><ellipse class="tongue" cx="50" cy="42" rx="15" ry="6"/></g></svg><svg class="gesture-hand left" viewBox="0 0 100 110" aria-hidden="true"><path d="M28 104 V58 q-12-4-10-17 q2-11 12-8 l4 8 V24 q0-10 9-10 q8 0 8 10 V14 q0-10 9-10 q9 0 9 11 v7 q1-9 9-8 q8 1 7 11 l-3 24 q10-6 15 1 q5 8-4 17 l-16 18 q-8 12-24 16 z" fill="rgba(120,225,255,.28)" stroke="#4de3ff" stroke-width="3"/></svg><svg class="gesture-hand right" viewBox="0 0 100 110" aria-hidden="true"><path d="M28 104 V58 q-12-4-10-17 q2-11 12-8 l4 8 V24 q0-10 9-10 q8 0 8 10 V14 q0-10 9-10 q9 0 9 11 v7 q1-9 9-8 q8 1 7 11 l-3 24 q10-6 15 1 q5 8-4 17 l-16 18 q-8 12-24 16 z" fill="rgba(120,225,255,.28)" stroke="#4de3ff" stroke-width="3"/></svg><div class="wavebars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="xira-real" id="xiraSvg" role="img" aria-label="Xira, a realistic female hologram AI seated upright at a hologram PC, hands on the keyboard"><div class="wavebars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="statusbar">
       <div id="statusText">Xira is awake. Say something.</div>
       <div class="mood" id="moodText">mood: curious · core stable</div>
@@ -616,24 +596,7 @@ function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('#voiceSel'
   else if(fv.length)$('#vnNote').textContent='Xira voice uses a non Google female voice from your browser, tuned with her own pitch, pace, and intonation. Open the voice menu to hear the others.';}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
 let lipTimer=null,lipRun=0;
-const VISEMES={
- A:{lip:'M6 30 Q50 -2 94 30 Q50 66 6 30Z',inner:'M20 31 Q50 8 80 31 Q50 58 20 31Z',teeth:'M32 20 Q50 13 68 20 L64 27 Q50 22 36 27Z',tongue:[50,46,17,7]},
- I:{lip:'M2 32 Q50 20 98 32 Q50 44 2 32Z',inner:'M14 32 Q50 25 86 32 Q50 39 14 32Z',teeth:'M20 29 Q50 24 80 29 L76 35 Q50 31 24 35Z',tongue:[50,37,10,2.5]},
- U:{lip:'M34 32 Q50 14 66 32 Q50 50 34 32Z',inner:'M42 32 Q50 22 58 32 Q50 42 42 32Z',teeth:'M45 27 Q50 24 55 27 L53 30 Q50 28 47 30Z',tongue:[50,38,6,3]},
- E:{lip:'M8 32 Q50 14 92 32 Q50 52 8 32Z',inner:'M20 32 Q50 21 80 32 Q50 45 20 32Z',teeth:'M26 27 Q50 20 74 27 L70 34 Q50 29 30 34Z',tongue:[50,41,13,5]},
- O:{lip:'M28 32 Q50 6 72 32 Q50 58 28 32Z',inner:'M38 32 Q50 16 62 32 Q50 48 38 32Z',teeth:'M42 22 Q50 18 58 22 L56 27 Q50 24 44 27Z',tongue:[50,43,9,5]},
- closed:{lip:'M10 32 Q50 24 90 32 Q50 40 10 32Z',inner:'M24 32 Q50 29 76 32 Q50 35 24 32Z',teeth:'M34 30 Q50 28 66 30 L63 33 Q50 31 37 33Z',tongue:[50,34,8,1.5]}
-};
-function setViseme(v){
-  const shape=VISEMES[v]||VISEMES.closed;const svg=document.querySelector('.viseme');if(!svg)return;
-  svg.querySelector('.lip').setAttribute('d',shape.lip);
-  svg.querySelector('.inner').setAttribute('d',shape.inner);
-  svg.querySelector('.teeth').setAttribute('d',shape.teeth);
-  const t=svg.querySelector('.tongue');
-  t.setAttribute('cx',shape.tongue[0]);t.setAttribute('cy',shape.tongue[1]);
-  t.setAttribute('rx',shape.tongue[2]);t.setAttribute('ry',shape.tongue[3]);
-  stage.dataset.viseme=v;stage.dataset.mouth=v==='closed'?'closed':'open';
-}
+function setViseme(v){stage.dataset.viseme=v;stage.dataset.mouth=v==='closed'?'closed':'open';}
 function stopLips(){lipRun++;if(lipTimer)clearTimeout(lipTimer);lipTimer=null;setViseme('closed');
   stage.style.setProperty('--nod','0px');stage.style.setProperty('--tilt','0deg');
   stage.style.setProperty('--voice-scale','1');stage.style.setProperty('--voice-opacity','.55');}
