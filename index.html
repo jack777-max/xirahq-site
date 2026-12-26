@@ -259,12 +259,11 @@ footer a{color:var(--cyan);text-decoration:none}
     </div>
     <div class="composer">
       <input type="text" id="chatInput" placeholder="Ask Xira anything…" maxlength="500" autocomplete="off">
-      <select id="vnLang" title="Voice note language" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0 8px"><option value="en-US">EN</option><option value="id-ID">ID</option><option value="zh-CN">中文</option></select>
       <button class="btn" id="micBtn" title="Voice note">🎙 VN</button>
       <button class="btn primary" id="sendBtn">Send</button>
     </div>
   </div>
-  <p class="small-note">Text or voice note, in English, Indonesian, or Chinese. Xira answers in the language you ask in, and her voice follows. For VN, pick EN, ID, or 中文 first.</p>
+  <p class="small-note">Type in English, Indonesian, or Chinese and Xira answers in the language you ask in. Voice notes are English only.</p>
   <p class="small-note" id="voiceNote"></p>
 </section>
 
@@ -607,17 +606,16 @@ function typeInto(el,text,done){
   step();
 }
 let busy=false;
-async function ask(q,speakBack){
+async function ask(q,speakBack,forceLang){
   if(busy||!q.trim())return;busy=true;
-  xiraLang=detectLang(q);
-  const sel=$('#vnLang');if(sel)sel.value=xiraLang==='id'?'id-ID':xiraLang==='zh'?'zh-CN':'en-US';
+  xiraLang=forceLang||detectLang(q);
   addMsg('user',q);
   setState('thinking',L.thinking[xiraLang]);
   const wait=addMsg('xira','');wait.querySelector('.body').innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
   const answer=await brain(q,xiraLang);
   await new Promise(r=>setTimeout(r,500));
   wait.querySelector('.body').textContent='';
-  typeInto(wait,answer,()=>{busy=false;setState('',L.awake[xiraLang]);if(speakBack)speakXira(answer,xiraLang);});
+  typeInto(wait,answer,()=>{busy=false;setState('',L.awake[xiraLang]);if(speakBack)speakXira(answer);});
 }
 
 /* voice note: mic in, Xira voice out. No lip sync by design. */
@@ -630,18 +628,18 @@ function pickVoice(lang){
  const nonGoogle=xiraVoices.filter(v=>!/google/i.test(v.name));
  return nonGoogle.find(v=>female.test(v.name)&&inLang(v))||xiraVoices.find(v=>female.test(v.name)&&inLang(v))||nonGoogle.find(inLang)||xiraVoices.find(inLang)||nonGoogle.find(v=>female.test(v.name))||xiraVoices.find(v=>female.test(v.name))||null;
 }
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>pickVoice(xiraLang);pickVoice(xiraLang);}
-function speakXira(text,lang){lang=lang||xiraLang;
- if(!('speechSynthesis' in window)){$('#voiceNote').textContent=lang==='id'?'Balasan suara tidak didukung browser ini. Xira jawab teks.':lang==='zh'?'这个浏览器不支持语音回复，Xira 已经用文字回答了。':'Voice reply is not supported in this browser. Xira answered in text.';return;}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>pickVoice('en');pickVoice('en');}
+function speakXira(text){const lang='en';
+ if(!('speechSynthesis' in window)){$('#voiceNote').textContent='Voice reply is not supported in this browser. Xira answered in text.';return;}
  speechSynthesis.cancel();
  const clean=text.replace(/\$([A-Z]{2,10})/g,'$1').slice(0,420);
  const parts=clean.split(/(?<=[.!?。！？])\s*/).filter(Boolean);
  const v=pickVoice(lang);
- if(!v||/google/i.test(v.name))$('#voiceNote').textContent=lang==='id'?'Browser ini cuma punya suara default, jadi suara Xira bisa terdengar biasa. Jawaban teksnya di atas.':lang==='zh'?'这个浏览器只有默认声音，Xira 的声音可能比较普通，文字回答在上面。':'This browser only offers its default voice, so Xira may sound plain here. Her text answer is above.';
+ if(!v||/google/i.test(v.name))$('#voiceNote').textContent='This browser only offers its default voice, so Xira may sound plain here. Her text answer is above.';
  parts.forEach((part,i)=>{
   const u=new SpeechSynthesisUtterance(part);
   if(v)u.voice=v;
-  u.lang=lang==='id'?'id-ID':lang==='zh'?'zh-CN':'en-US';
+  u.lang='en-US';
   u.pitch=1.28+((i%3)*0.07)+(part.includes('?')?0.1:0);
   u.rate=0.92+((i%2)*0.04);
   speechSynthesis.speak(u);
@@ -650,14 +648,13 @@ function speakXira(text,lang){lang=lang||xiraLang;
 $('#micBtn').onclick=()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){$('#voiceNote').textContent='Voice note recording is not supported in this browser. Type to Xira instead.';return;}
- const rec=new SR();rec.lang=($('#vnLang')||{}).value||'en-US';rec.interimResults=false;const recLang=rec.lang.startsWith('id')?'id':rec.lang.startsWith('zh')?'zh':'en';
+ const rec=new SR();rec.lang='en-US';rec.interimResults=false;const recLang='en';
  $('#micBtn').textContent='● Listening…';setState('thinking',L.listening[recLang]);
- rec.onresult=e=>{const text=e.results[0][0].transcript;$('#micBtn').textContent='🎙 VN';ask(text,true);};
- rec.onerror=e=>{$('#micBtn').textContent='🎙 VN';setState('',L.awake[recLang]);$('#voiceNote').textContent=e.error==='not-allowed'?(recLang==='id'?'Izin mikrofon diblokir. Izinkan mikrofon buat xirahq.xyz, lalu tap VN lagi.':recLang==='zh'?'麦克风权限被阻止了。请允许 xirahq.xyz 使用麦克风，然后再点 VN。':'Microphone permission was blocked. Allow the microphone for xirahq.xyz, then tap VN again.'):(recLang==='id'?'VN gagal ('+e.error+'). Coba lagi atau ketik.':recLang==='zh'?'语音失败（'+e.error+'），再试一次或者打字吧。':'Voice note failed ('+e.error+'). Try again or type.');};
+ rec.onresult=e=>{const text=e.results[0][0].transcript;$('#micBtn').textContent='🎙 VN';ask(text,true,'en');};
+ rec.onerror=e=>{$('#micBtn').textContent='🎙 VN';setState('',L.awake[recLang]);$('#voiceNote').textContent=e.error==='not-allowed'?'Microphone permission was blocked. Allow the microphone for xirahq.xyz, then tap VN again.':'Voice note failed ('+e.error+'). Try again or type.';};
  rec.onend=()=>{if($('#micBtn').textContent.includes('Listening'))$('#micBtn').textContent='🎙 VN';};
  rec.start();
 };
-{const sel=$('#vnLang');if(sel){const nav=(navigator.language||'en').toLowerCase();sel.value=nav.startsWith('id')?'id-ID':nav.startsWith('zh')?'zh-CN':'en-US';}}
 $('#sendBtn').onclick=()=>{const v=$('#chatInput').value;$('#chatInput').value='';ask(v);};
 $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sendBtn').click();});
 document.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>ask(c.dataset.q));
