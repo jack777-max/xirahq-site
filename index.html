@@ -436,25 +436,84 @@ let trending=[],pairInfo={};
 const fmtUsd=v=>{v=+v;if(!isFinite(v))return '—';if(v>=1e9)return '$'+(v/1e9).toFixed(2)+'B';if(v>=1e6)return '$'+(v/1e6).toFixed(2)+'M';if(v>=1e3)return '$'+(v/1e3).toFixed(1)+'K';return '$'+v.toFixed(2);};
 const fmtPrice=v=>{v=+v;if(!isFinite(v)||v===0)return '—';if(v>=1)return '$'+v.toFixed(3);if(v>=0.01)return '$'+v.toFixed(4);return '$'+v.toPrecision(3);};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function logoHtml(sym,url,size){const init=esc((sym||'?').slice(0,2).toUpperCase());
-  if(url)return `<img class="tlogo" ${size?`style="width:${size}px;height:${size}px"`:''} src="${esc(url)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'tlogo-fallback\\'>${init}</span>'">`;
+function logoHtml(sym,url,size,altUrl){const init=esc((sym||'?').slice(0,2).toUpperCase());
+  if(url)return `<img class="tlogo" ${size?`style="width:${size}px;height:${size}px"`:''} src="${esc(url)}" ${altUrl?`data-alt="${esc(altUrl)}"`:''} alt="" loading="lazy" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt')}else{this.outerHTML='<span class=\\'tlogo-fallback\\'>${init}</span>'}">`;
   return `<span class="tlogo-fallback">${init}</span>`;}
+/* Real token logos: GeckoTerminal image_url first, then DexScreener info.imageUrl
+   by contract address, then the token's own on-chain logo() (Pons tokens store an
+   ipfs:// logo there minutes after launch, long before aggregators index it).
+   Initials stay only when every source truly has no logo. */
+const logoCache={};
+function ipfsLogo(uri){
+  if(!uri)return null;
+  if(uri.startsWith('ipfs://')){const cid=uri.slice(7).replace(/^ipfs\//,'');
+    return {logo:'https://dbk-vercel.vercel.app/api/ipfs/content/'+cid+'?variant=compact',
+            logoAlt:'https://gateway.pinata.cloud/ipfs/'+cid};}
+  if(/^https:\/\//.test(uri))return {logo:uri,logoAlt:null};
+  return null;
+}
+async function enrichLogos(items){
+  const missing=items.filter(t=>{if(t.logo||!t.address)return false;const c=logoCache[t.address.toLowerCase()];return !c||(!c.logo&&Date.now()-c.at>600000);});
+  if(missing.length){
+    const addrs=[...new Set(missing.map(t=>t.address.toLowerCase()))];
+    try{
+      const r=await fetch('https://api.dexscreener.com/tokens/v1/robinhood/'+addrs.join(','));
+      const pairs=await r.json();
+      (Array.isArray(pairs)?pairs:[]).forEach(p=>{
+        const a=(p.baseToken?.address||'').toLowerCase(),img=p.info?.imageUrl;
+        if(a&&img&&!logoCache[a]?.logo)logoCache[a]={logo:img,logoAlt:null,at:Date.now()};
+      });
+    }catch(e){}
+    const still=addrs.filter(a=>!logoCache[a]?.logo);
+    if(still.length){
+      try{
+        const body=still.map((a,i)=>({jsonrpc:'2.0',id:i,method:'eth_call',
+          params:[{to:a,data:'0xfb7f21eb'},'latest']}));
+        const r=await fetch('https://rpc.mainnet.chain.robinhood.com',{method:'POST',
+          headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+        const res=await r.json();
+        (Array.isArray(res)?res:[res]).forEach(x=>{
+          const a=still[x.id];if(!a)return;
+          const hex=(x.result||'').slice(2);
+          if(hex.length>128){
+            const len=parseInt(hex.slice(64,128),16);
+            if(len>0&&len<512){
+              const bytes=hex.slice(128,128+len*2).match(/../g).map(h=>parseInt(h,16));
+              const found=ipfsLogo(new TextDecoder().decode(new Uint8Array(bytes)).trim());
+              if(found)logoCache[a]={...found,at:Date.now()};
+            }
+          }
+        });
+      }catch(e){}
+    }
+    addrs.forEach(a=>{if(!logoCache[a]?.logo)logoCache[a]={logo:null,logoAlt:null,at:Date.now()};});
+  }
+  let changed=false;
+  items.forEach(t=>{
+    if(!t.logo&&t.address){
+      const hit=logoCache[t.address.toLowerCase()];
+      if(hit&&hit.logo){t.logo=hit.logo;t.logoAlt=hit.logoAlt;changed=true;}
+    }
+  });
+  return changed;
+}
 async function loadTrending(){
   try{
     const r=await fetch('https://api.geckoterminal.com/api/v2/networks/robinhood/trending_pools?page=1&include=base_token');
     const d=await r.json();const inc={};
     (d.included||[]).forEach(i=>inc[i.id]=i.attributes);
     trending=(d.data||[]).slice(0,12).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
-      return {name:bt.name||a.name,symbol:bt.symbol||'',logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,
+      return {name:bt.name||a.name,symbol:bt.symbol||'',address:bt.address||null,logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,logoAlt:null,
         price:a.base_token_price_usd,change:a.price_change_percentage?.h24,vol:a.volume_usd?.h24,liq:a.reserve_in_usd};});
     renderTrending();
+    if(await enrichLogos(trending))renderTrending();
   }catch(e){$('#trendBody').innerHTML='<tr><td colspan="5" style="text-align:left;color:var(--muted)">Market data could not load right now. Ask Xira again in a moment.</td></tr>';}
 }
 function renderTrending(){
-  $('#trendBody').innerHTML=trending.map(t=>`<tr><td><div class="tok">${logoHtml(t.symbol,t.logo)}<span><span class="nm">${esc(t.name)}</span><br><span class="sym">$${esc(t.symbol)}</span></span></div></td>
+  $('#trendBody').innerHTML=trending.map(t=>`<tr><td><div class="tok">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<span><span class="nm">${esc(t.name)}</span><br><span class="sym">$${esc(t.symbol)}</span></span></div></td>
     <td>${fmtPrice(t.price)}</td><td class="${+t.change>=0?'up':'down'}">${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%</td>
     <td class="hide">${fmtUsd(t.vol)}</td><td>${fmtUsd(t.liq)}</td></tr>`).join('');
-  $('#ticker').innerHTML=trending.map(t=>`<span class="tick">${logoHtml(t.symbol,t.logo)}<b>$${esc(t.symbol)}</b> ${fmtPrice(t.price)} <span class="${+t.change>=0?'up':'down'}">${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%</span></span>`).join('');
+  $('#ticker').innerHTML=trending.map(t=>`<span class="tick">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<b>$${esc(t.symbol)}</b> ${fmtPrice(t.price)} <span class="${+t.change>=0?'up':'down'}">${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%</span></span>`).join('');
   writeDiary();
 }
 async function loadPair(sym){
@@ -793,10 +852,12 @@ async function loadRadar(){
     const d=await r.json();const inc={};
     (d.included||[]).forEach(i=>inc[i.id]=i.attributes);
     const pools=(d.data||[]).slice(0,8).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
-      return {name:bt.name||a.name,symbol:bt.symbol||'',logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,
+      return {name:bt.name||a.name,symbol:bt.symbol||'',address:bt.address||null,logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,logoAlt:null,
         created:a.pool_created_at?Date.parse(a.pool_created_at):null,liq:a.reserve_in_usd,vol:a.volume_usd?.h24,price:a.base_token_price_usd};});
     if(!pools.length){out.innerHTML='<span class="mini">Radar is quiet right now. No fresh pools returned.</span>';return;}
-    out.innerHTML=pools.map(t=>`<div class="row"><span class="tok">${logoHtml(t.symbol,t.logo)}<span><span class="nm">${esc(t.name)}</span><br><span class="mini">$${esc(t.symbol)} · ${ageText(t.created)}</span></span></span><span style="text-align:right">${fmtUsd(t.liq)}<br><span class="mini">liq · vol ${fmtUsd(t.vol)}</span></span></div>`).join('');
+    const draw=()=>{out.innerHTML=pools.map(t=>`<div class="row"><span class="tok">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<span><span class="nm">${esc(t.name)}</span><br><span class="mini">$${esc(t.symbol)} · ${ageText(t.created)}</span></span></span><span style="text-align:right">${fmtUsd(t.liq)}<br><span class="mini">liq · vol ${fmtUsd(t.vol)}</span></span></div>`).join('');};
+    draw();
+    if(await enrichLogos(pools))draw();
   }catch(e){out.innerHTML='<span class="mini">Radar feed hiccuped. Tap refresh in a few seconds.</span>';}
 }
 $('#radarBtn').onclick=loadRadar;
