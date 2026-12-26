@@ -588,6 +588,16 @@ async function tokenAnswer(sym,lang){
     if(lang==='zh')return '我的行情数据刚刚卡了一下，几秒后再问我吧。';
     return 'My market feed hiccuped just now. Ask me again in a few seconds.';}
 }
+async function aiAnswer(q,lang){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),14000);
+  try{
+    const r=await fetch('/api/chat',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,lang})});
+    if(!r.ok)return null;
+    const d=await r.json();
+    return typeof d.answer==='string'&&d.answer.trim()?d.answer.trim():null;
+  }catch(e){return null;}finally{clearTimeout(timer);}
+}
 async function brain(qRaw,lang){
   const q=qRaw.toLowerCase();
   const symMatch=qRaw.match(/\$([A-Za-z]{2,10})/)||q.match(/\b(orbio|pons|cashcat|phaus|sprt)\b/);
@@ -614,6 +624,8 @@ async function brain(qRaw,lang){
      'Tell me the token symbol, like $ORBIO, and I will read its live price, 24h move, volume, liquidity and pairs for you. I explain data, I never promise a price will rise.',
      'Sebut simbol tokennya, misalnya $ORBIO, nanti kubacakan harga live, gerak 24 jam, volume, likuiditas, dan pairnya. Aku menjelaskan data, tidak pernah janji harga naik.',
      '告诉我代币符号，比如 $ORBIO，我会帮你看它的实时价格、24 小时涨跌、成交量、流动性和交易对。我只解释数据，从不承诺价格会涨。');
+  const ai=await aiAnswer(qRaw,lang);
+  if(ai)return ai;
   if(/hello|hi\b|hey|halo|hai|你好|嗨/.test(q))
     return pick(
      'Hello. I was just watching the chain breathe. Ask me about the market, my diary, my launch, or anything else on your mind.',
