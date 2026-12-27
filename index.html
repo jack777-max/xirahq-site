@@ -487,9 +487,20 @@ async function loadTrending(){
     const r=await fetch('https://api.geckoterminal.com/api/v2/networks/robinhood/trending_pools?page=1&include=base_token');
     const d=await r.json();const inc={};
     (d.included||[]).forEach(i=>inc[i.id]=i.attributes);
-    trending=(d.data||[]).slice(0,12).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
+    const pools=(d.data||[]).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
       return {name:bt.name||a.name,symbol:bt.symbol||'',address:bt.address||null,logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,logoAlt:null,
         price:a.base_token_price_usd,change:a.price_change_percentage?.h24,vol:a.volume_usd?.h24,liq:a.reserve_in_usd};});
+    /* One row per token contract: a token can trend in several pools at once
+       (e.g. PONS paired with different assets). Keep its deepest pool. */
+    const byToken=new Map();
+    pools.forEach((t,i)=>{
+      const key=(t.address||(t.symbol+'|'+t.name)).toLowerCase();
+      const cur=byToken.get(key);
+      if(!cur)byToken.set(key,{t,at:i});
+      else if((+t.liq||0)>(+cur.t.liq||0)){t.logo=t.logo||cur.t.logo;byToken.set(key,{t,at:cur.at});}
+      else if(!cur.t.logo&&t.logo)cur.t.logo=t.logo;
+    });
+    trending=[...byToken.values()].sort((a,b)=>a.at-b.at).map(x=>x.t).slice(0,12);
     renderTrending();
     if(await enrichLogos(trending))renderTrending();
   }catch(e){$('#trendBody').innerHTML='<tr><td colspan="5" style="text-align:left;color:var(--muted)">Market data could not load right now. Ask Xira again in a moment.</td></tr>';}
