@@ -303,7 +303,7 @@ footer a{color:var(--cyan);text-decoration:none}
     </div>
     <div class="tool">
       <h3>Launch Radar</h3>
-      <p>Newest pools, with age and liquidity.</p>
+      <p>Fresh launches only. New pools of old tokens are filtered out.</p>
       <div class="toolrow"><button class="btn primary" id="radarBtn">Refresh radar</button></div>
       <div class="toolout" id="radarOut"><span class="mini">Scanning fresh pools…</span></div>
     </div>
@@ -845,28 +845,63 @@ $('#healthBtn').onclick=async()=>{
   }catch(e){out.innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
 };
 /* launch radar */
+/* Established tokens never belong on Launch Radar: a brand new pool for an
+   old token (or a fresh contract copying its name, e.g. a fake $PONS pool
+   showing $36M) is not a new launch. */
+const RADAR_OLD_SYMBOLS=new Set(['PONS','ORBIO','WETH','ETH','USDG','USDC','USDT','WBTC','BTC']);
 async function loadRadar(){
   const out=$('#radarOut');if(!out)return;
   try{
-    const r=await fetch('https://api.geckoterminal.com/api/v2/networks/robinhood/new_pools?page=1&include=base_token');
-    if(!r.ok)throw new Error('feed');
-    const d=await r.json();const inc={};
-    (d.included||[]).forEach(i=>inc[i.id]=i.attributes);
-    const allPools=(d.data||[]).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
-      return {name:bt.name||a.name,symbol:bt.symbol||'',address:bt.address||null,logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,logoAlt:null,
-        created:a.pool_created_at?Date.parse(a.pool_created_at):null,liq:a.reserve_in_usd,vol:a.volume_usd?.h24,price:a.base_token_price_usd};});
+    const pages=await Promise.all([1,2].map(async pg=>{
+      const r=await fetch('https://api.geckoterminal.com/api/v2/networks/robinhood/new_pools?page='+pg+'&include=base_token');
+      if(!r.ok)throw new Error('feed');
+      return r.json();
+    }));
+    const allPools=[];
+    pages.forEach(d=>{
+      const inc={};
+      (d.included||[]).forEach(i=>inc[i.id]=i.attributes);
+      (d.data||[]).forEach(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
+        allPools.push({name:bt.name||a.name,symbol:bt.symbol||'',address:bt.address||null,logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,logoAlt:null,
+          created:a.pool_created_at?Date.parse(a.pool_created_at):null,liq:a.reserve_in_usd,vol:a.volume_usd?.h24,price:a.base_token_price_usd});});
+    });
     /* One row per token: collapse repeat pools of one contract, and also
        same name+ticker copycats on different contracts (e.g. four
        "Live Until 2027" $2027 launches). Keep the deepest pool. */
     const byToken=new Map();
     allPools.forEach((t,i)=>{
+      if(RADAR_OLD_SYMBOLS.has((t.symbol||'').trim().toUpperCase()))return;
       const key=((t.name||'')+'|'+(t.symbol||'')).trim().toLowerCase()||(t.address||'').toLowerCase();
       const cur=byToken.get(key);
       if(!cur)byToken.set(key,{t,at:i});
       else if((+t.liq||0)>(+cur.t.liq||0)){t.logo=t.logo||cur.t.logo;byToken.set(key,{t,at:cur.at});}
       else if(!cur.t.logo&&t.logo)cur.t.logo=t.logo;
     });
-    const pools=[...byToken.values()].sort((a,b)=>a.at-b.at).map(x=>x.t).slice(0,8);
+    let candidates=[...byToken.values()].sort((a,b)=>a.at-b.at).map(x=>x.t);
+    /* Fresh launch means the token's FIRST pool is new, not just this one.
+       Ask DexScreener for every pair of each candidate contract and drop
+       tokens whose earliest pair is older than 24h (old token, new pool).
+       Unknown first-pool data keeps the token: unproven is not old. */
+    const addrs=[...new Set(candidates.map(t=>(t.address||'').toLowerCase()).filter(Boolean))];
+    const firstPool={};
+    for(let i=0;i<addrs.length;i+=30){
+      try{
+        const r=await fetch('https://api.dexscreener.com/tokens/v1/robinhood/'+addrs.slice(i,i+30).join(','));
+        const pairs=await r.json();
+        (Array.isArray(pairs)?pairs:[]).forEach(p=>{
+          const a=(p.baseToken?.address||'').toLowerCase();
+          if(a&&p.pairCreatedAt&&(!firstPool[a]||p.pairCreatedAt<firstPool[a]))firstPool[a]=p.pairCreatedAt;
+        });
+      }catch(e){}
+    }
+    const dayAgo=Date.now()-86400000;
+    candidates=candidates.filter(t=>{
+      const first=t.address?firstPool[t.address.toLowerCase()]:null;
+      if(first&&first<dayAgo)return false;
+      if(first&&(!t.created||first<t.created))t.created=first;
+      return true;
+    });
+    const pools=candidates.slice(0,8);
     if(!pools.length){out.innerHTML='<span class="mini">Radar is quiet right now. No fresh pools returned.</span>';return;}
     const draw=()=>{out.innerHTML=pools.map(t=>`<div class="row"><span class="tok">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<span><span class="nm">${esc(t.name)}</span><br><span class="mini">$${esc(t.symbol)} · ${ageText(t.created)}</span></span></span><span style="text-align:right">${fmtUsd(t.liq)}<br><span class="mini">liq · vol ${fmtUsd(t.vol)}</span></span></div>`).join('');};
     draw();
