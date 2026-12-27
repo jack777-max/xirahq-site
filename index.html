@@ -852,9 +852,21 @@ async function loadRadar(){
     if(!r.ok)throw new Error('feed');
     const d=await r.json();const inc={};
     (d.included||[]).forEach(i=>inc[i.id]=i.attributes);
-    const pools=(d.data||[]).slice(0,8).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
+    const allPools=(d.data||[]).map(p=>{const a=p.attributes;const bt=inc[p.relationships?.base_token?.data?.id]||{};
       return {name:bt.name||a.name,symbol:bt.symbol||'',address:bt.address||null,logo:bt.image_url&&!bt.image_url.includes('missing')?bt.image_url:null,logoAlt:null,
         created:a.pool_created_at?Date.parse(a.pool_created_at):null,liq:a.reserve_in_usd,vol:a.volume_usd?.h24,price:a.base_token_price_usd};});
+    /* One row per token: collapse repeat pools of one contract, and also
+       same name+ticker copycats on different contracts (e.g. four
+       "Live Until 2027" $2027 launches). Keep the deepest pool. */
+    const byToken=new Map();
+    allPools.forEach((t,i)=>{
+      const key=((t.name||'')+'|'+(t.symbol||'')).trim().toLowerCase()||(t.address||'').toLowerCase();
+      const cur=byToken.get(key);
+      if(!cur)byToken.set(key,{t,at:i});
+      else if((+t.liq||0)>(+cur.t.liq||0)){t.logo=t.logo||cur.t.logo;byToken.set(key,{t,at:cur.at});}
+      else if(!cur.t.logo&&t.logo)cur.t.logo=t.logo;
+    });
+    const pools=[...byToken.values()].sort((a,b)=>a.at-b.at).map(x=>x.t).slice(0,8);
     if(!pools.length){out.innerHTML='<span class="mini">Radar is quiet right now. No fresh pools returned.</span>';return;}
     const draw=()=>{out.innerHTML=pools.map(t=>`<div class="row"><span class="tok">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<span><span class="nm">${esc(t.name)}</span><br><span class="mini">$${esc(t.symbol)} · ${ageText(t.created)}</span></span></span><span style="text-align:right">${fmtUsd(t.liq)}<br><span class="mini">liq · vol ${fmtUsd(t.vol)}</span></span></div>`).join('');};
     draw();
