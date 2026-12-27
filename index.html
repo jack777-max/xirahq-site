@@ -42,9 +42,9 @@ h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))
 #xiraSvg{position:relative;display:block;margin:26px auto 0;width:min(320px,80vw);filter:drop-shadow(0 0 26px rgba(77,227,255,.35));animation:floaty 5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 #headGroup{transform-origin:160px 150px;animation:sway 7s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}50%{transform:rotate(1.1deg)}}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-2px) rotate(1.1deg)}}
 #hairGroup{transform-origin:160px 90px;animation:hair 4.2s ease-in-out infinite}
-@keyframes hair{0%,100%{transform:translateY(0)}35%{transform:translateY(2px)}65%{transform:translateY(-1px)}}35%{transform:rotate(-1.1deg) translateY(2px)}65%{transform:rotate(.4deg) translateY(-1px)}}
+@keyframes hair{0%,100%{transform:translateY(0) rotate(0deg)}35%{transform:rotate(-1.1deg) translateY(2px)}65%{transform:rotate(.4deg) translateY(-1px)}}
 .stage.typing #hairGroup{animation-duration:3s}
 .eye{transform-origin:center;transform-box:fill-box;transition:transform .08s}
 .blink .eye{transform:scaleY(.08)}
@@ -74,7 +74,7 @@ h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))
 @keyframes tapL{from{transform:rotate(0deg)}to{transform:rotate(-9deg) translateY(3px)}}
 @keyframes tapR{from{transform:rotate(0deg)}to{transform:rotate(9deg) translateY(3px)}}
 .stage.typing #headGroup{animation:lookDown 1.6s ease-in-out infinite}
-@keyframes lookDown{0%,100%{transform:translateY(3px)}50%{transform:translateY(5px)}}50%{transform:rotate(.8deg) translateY(6px)}}
+@keyframes lookDown{0%,100%{transform:translateY(3px) rotate(0deg)}50%{transform:translateY(6px) rotate(.8deg)}}
 /* thinking: chin touch pose */
 .stage.thinking .armL{animation:thinkArm 2.4s ease-in-out infinite}
 @keyframes thinkArm{0%,100%{transform:rotate(-38deg) translate(14px,-30px)}50%{transform:rotate(-42deg) translate(16px,-34px)}}
@@ -198,6 +198,11 @@ footer a{color:var(--cyan);text-decoration:none}
 .stage.thinking .base{animation-duration:2.6s}
 .xira-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(4,7,15,.42));pointer-events:none}
 .stage.typing .xira-photo{box-shadow:0 0 44px rgba(77,227,255,.5)}
+.card a,.warn a{color:var(--cyan)}
+@media(max-width:1024px){.cards,.tools{grid-template-columns:1fr}}
+.tok .nm{display:block}
+@media(max-width:560px){.composer{flex-wrap:nowrap;gap:8px}.composer input[type=text]{min-width:0}.composer .btn{padding:13px 14px;flex:none}}
+@media(max-width:560px){table{font-size:13px;table-layout:fixed}th,td{padding:10px 4px;overflow:hidden}th:nth-child(1),td:nth-child(1){width:36%}th:nth-child(2),td:nth-child(2){width:25%}th:nth-child(3),td:nth-child(3){width:18%}th:nth-child(5),td:nth-child(5){width:21%}.tok{gap:6px}.tok .nm{max-width:72px}.tablewrap{padding:4px 8px;overflow-x:hidden}}
 </style>
 </head>
 <body>
@@ -328,7 +333,7 @@ footer a{color:var(--cyan);text-decoration:none}
 
 <section id="token">
   <h2>$XIRA</h2>
-  <p class="lead">Soon on Pons, paired with $ORBIO. Fees help keep Xira running. Holders get more access.</p>
+  <p class="lead">Soon on Pons, paired with $ORBIO. Fees help keep Xira running. Holder access is planned after launch, not live yet.</p>
   <div class="warn"><b>Careful.</b> No official $XIRA contract yet. Official site: <b>xirahq.xyz</b>. Official X: <a href="https://x.com/xirahqxyz" target="_blank" rel="noopener"><b>@xirahqxyz</b></a>. The contract will appear here first. No profit promises.</div>
 </section>
 
@@ -356,7 +361,7 @@ footer a{color:var(--cyan);text-decoration:none}
     <div class="card"><h3>Pair Health</h3><p>A simple 0 to 100 reading.</p></div>
     <div class="card"><h3>Launch Radar</h3><p>Fresh launches, age and liquidity first.</p></div>
     <div class="card"><h3>Vote</h3><p>Pick what she does tomorrow.</p></div>
-    <div class="card"><h3>Holder access</h3><p>More chat and a louder vote. Tiers soon.</p></div>
+    <div class="card"><h3>Holder access</h3><p>Planned after launch. Wallet connect is not live yet, tiers announced before launch.</p></div>
   </div>
 </section>
 
@@ -368,7 +373,7 @@ footer a{color:var(--cyan);text-decoration:none}
     <div class="card"><h3>What is the contract address?</h3><p>None yet. Any other contract is a copycat.</p></div>
     <div class="card"><h3>What is the official X account?</h3><p><a href="https://x.com/xirahqxyz" target="_blank" rel="noopener">@xirahqxyz</a></p></div>
     <div class="card"><h3>What can Xira do that a chart site cannot?</h3><p>She watches, alerts, and checks copycats.</p></div>
-    <div class="card"><h3>What does the token do?</h3><p>Fees keep her running. Holders get more access.</p></div>
+    <div class="card"><h3>What does the token do?</h3><p>Fees keep her running. Holder access is planned, not live yet.</p></div>
     <div class="card"><h3>Does Xira predict prices?</h3><p>No. She only explains live data.</p></div>
     <div class="card"><h3>How do I talk to her?</h3><p>Use the chat box above.</p></div>
     <div class="card"><h3>What are the tokenomics?</h3><p>To be announced before launch.</p></div>
@@ -388,7 +393,7 @@ footer a{color:var(--cyan);text-decoration:none}
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">3 · UTILITY</div>
-    <p>Chat, diary, scanner, watchlist, copycat guard, pair health, launch radar, and votes. Holders get more.</p>
+    <p>Chat, diary, scanner, watchlist, copycat guard, pair health, launch radar, and votes. Holder access is planned after launch, wallet connect is not live yet.</p>
   </div>
   <div class="diary" style="margin-top:14px">
     <div class="date">4 · TOKEN</div>
@@ -418,8 +423,8 @@ function setState(state,text){stage.className='stage'+(state?' '+state:'');if(te
 /* Xira photo layers animate via CSS: breathing body, both robot hands typing. */
 /* ---------- market data ---------- */
 let trending=[],pairInfo={};
-const fmtUsd=v=>{v=+v;if(!isFinite(v))return '—';if(v>=1e9)return '$'+(v/1e9).toFixed(2)+'B';if(v>=1e6)return '$'+(v/1e6).toFixed(2)+'M';if(v>=1e3)return '$'+(v/1e3).toFixed(1)+'K';return '$'+v.toFixed(2);};
-const fmtPrice=v=>{v=+v;if(!isFinite(v)||v===0)return '—';if(v>=1)return '$'+v.toFixed(3);if(v>=0.01)return '$'+v.toFixed(4);return '$'+v.toPrecision(3);};
+const fmtUsd=v=>{if(v===null||v===undefined||v==='')return '—';v=+v;if(!isFinite(v))return '—';if(v>=1e9)return '$'+(v/1e9).toFixed(2)+'B';if(v>=1e6)return '$'+(v/1e6).toFixed(2)+'M';if(v>=1e3)return '$'+(v/1e3).toFixed(1)+'K';return '$'+v.toFixed(2);};
+const fmtPrice=v=>{if(v===null||v===undefined||v==='')return '—';v=+v;if(!isFinite(v)||v===0)return '—';if(v>=1)return '$'+v.toFixed(3);if(v>=0.01)return '$'+v.toFixed(4);return '$'+v.toPrecision(3);};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function logoHtml(sym,url,size,altUrl){const init=esc((sym||'?').slice(0,2).toUpperCase());
   if(url)return `<img class="tlogo" ${size?`style="width:${size}px;height:${size}px"`:''} src="${esc(url)}" ${altUrl?`data-alt="${esc(altUrl)}"`:''} alt="" loading="lazy" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt')}else{this.outerHTML='<span class=\\'tlogo-fallback\\'>${init}</span>'}">`;
@@ -503,13 +508,16 @@ async function loadTrending(){
     trending=[...byToken.values()].sort((a,b)=>a.at-b.at).map(x=>x.t).slice(0,12);
     renderTrending();
     if(await enrichLogos(trending))renderTrending();
-  }catch(e){$('#trendBody').innerHTML='<tr><td colspan="5" style="text-align:left;color:var(--muted)">Market data could not load right now. Ask Xira again in a moment.</td></tr>';}
+  }catch(e){$('#trendBody').innerHTML='<tr><td colspan="5" style="text-align:left;color:var(--muted)">Market data could not load right now. Ask Xira again in a moment.</td></tr>';
+    $('#ticker').innerHTML='<span class="tick">live market could not load right now</span>';
+    if(!trending.length)$('#diaryText').textContent='Dear diary. My market feed could not load just now, so I will not invent numbers. I will read the chain again when the data returns. — Xira';}
 }
+const fmtChange=v=>(v===null||v===undefined||v===''||!isFinite(+v))?'—':(+v>=0?'+':'')+(+v).toFixed(1)+'%';
 function renderTrending(){
   $('#trendBody').innerHTML=trending.map(t=>`<tr><td><div class="tok">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<span><span class="nm">${esc(t.name)}</span><br><span class="sym">$${esc(t.symbol)}</span></span></div></td>
-    <td>${fmtPrice(t.price)}</td><td class="${+t.change>=0?'up':'down'}">${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%</td>
+    <td>${fmtPrice(t.price)}</td><td class="${+t.change>=0?'up':'down'}">${fmtChange(t.change)}</td>
     <td class="hide">${fmtUsd(t.vol)}</td><td>${fmtUsd(t.liq)}</td></tr>`).join('');
-  $('#ticker').innerHTML=trending.map(t=>`<span class="tick">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<b>$${esc(t.symbol)}</b> ${fmtPrice(t.price)} <span class="${+t.change>=0?'up':'down'}">${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%</span></span>`).join('');
+  $('#ticker').innerHTML=trending.map(t=>`<span class="tick">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<b>$${esc(t.symbol)}</b> ${fmtPrice(t.price)} <span class="${+t.change>=0?'up':'down'}">${fmtChange(t.change)}</span></span>`).join('');
   writeDiary();
 }
 async function loadPair(sym){
@@ -518,7 +526,7 @@ async function loadPair(sym){
     const d=await r.json();
     const pairs=(d.pairs||[]).filter(p=>p.chainId==='robinhood'&&p.baseToken.symbol.toUpperCase()===sym);
     pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
-    if(pairs.length){const p=pairs[0];pairInfo[sym]={name:p.baseToken.name,price:p.priceUsd,change:p.priceChange?.h24,vol:p.volume?.h24,liq:p.liquidity?.usd,logo:p.info?.imageUrl||null,pairs:pairs.length,quote:p.quoteToken.symbol};}
+    if(pairs.length){const p=pairs[0];pairInfo[sym]={name:p.baseToken.name,price:p.priceUsd,change:p.priceChange?.h24,vol:p.volume?.h24,liq:p.liquidity?.usd,logo:p.info?.imageUrl||null,pairs:pairs.length,quote:p.quoteToken.symbol};writeDiary();}
   }catch(e){}
 }
 function writeDiary(){
@@ -598,7 +606,7 @@ async function aiAnswer(q,lang){
 }
 async function brain(qRaw,lang){
   const q=qRaw.toLowerCase();
-  const symMatch=qRaw.match(/\$([A-Za-z]{2,10})/)||q.match(/\b(orbio|pons|cashcat|phaus|sprt)\b/);
+  const symMatch=qRaw.match(/\$([A-Za-z0-9]{2,10})/)||q.match(/\b(orbio|pons|cashcat|phaus|sprt|xira)\b/);
   const pick=(en,id,zh)=>lang==='id'?id:lang==='zh'?zh:en;
   if(/contract|kontrak|ca\b|launch|when.*xira|xira.*when|kapan.*(xira|launch)|合约|什么时候|上线|发射/.test(q))
     return pick(
@@ -611,19 +619,22 @@ async function brain(qRaw,lang){
      'Aku Xira, robot AI cewek hologram yang hidup di web ini. Aku memantau market Robinhood Chain, nulis diary tiap hari, dan ngobrol sama siapa pun yang mampir. Tokenku $XIRA launch sebentar lagi di Pons pair $ORBIO, fee creatornya membantu coreku tetap jalan.',
      '我是 Xira，一个活在这个网站里的女性机器人 AI 全息影像。我关注 Robinhood Chain 的市场，每天写日记，也和每一位来访者聊天。我的代币 $XIRA 很快会在 Pons 上线，与 $ORBIO 配对，创作者费用会帮助我的核心持续运行。');
   if(/trending|hot|market|pasar|chain doing|what.*moving|gimana.*(pasar|market)|市场|行情|热门|趋势/.test(q)&&trending.length){
-    const top=trending.slice(0,5).map(t=>`$${t.symbol} ${fmtPrice(t.price)} (${+t.change>=0?'+':''}${(+t.change||0).toFixed(1)}%)`).join(', ');
+    const top=trending.slice(0,5).map(t=>`$${t.symbol} ${fmtPrice(t.price)} (${fmtChange(t.change)})`).join(', ');
     return pick(
      `Right now the loudest names on Robinhood Chain are ${top}. Liquidity and volume matter more than noise, so ask me about any one of them and I will read it properly for you.`,
      `Sekarang nama paling ramai di Robinhood Chain adalah ${top}. Likuiditas dan volume lebih penting dari keramaian, tanya aku soal salah satunya nanti kubacakan beneran.`,
      `现在 Robinhood Chain 上最热闹的名字是 ${top}。流动性和成交量比热闹更重要，你问我其中任何一个，我都会认真帮你看。`);}
+  if(symMatch&&symMatch[1].toUpperCase()==='XIRA')
+    return pick(
+     'There is no official $XIRA contract yet, so there is no official $XIRA price. Any $XIRA pair you see today is a copycat. The real contract appears on xirahq.xyz first.',
+     'Belum ada kontrak resmi $XIRA, jadi belum ada harga resmi $XIRA. Pair $XIRA apa pun yang kamu lihat hari ini itu bajakan. Kontrak aslinya muncul di xirahq.xyz dulu.',
+     '目前还没有官方的 $XIRA 合约，所以也没有官方价格。今天你看到的任何 $XIRA 交易对都是仿冒，真正的合约会先公布在 xirahq.xyz。');
   if(symMatch)return tokenAnswer(symMatch[1],lang);
   if(/price|harga|volume|liquidity|likuiditas|pair|token|coin|buy|sell|beli|jual|pump|moon|价格|成交量|流动性|买|卖/.test(q))
     return pick(
      'Tell me the token symbol, like $ORBIO, and I will read its live price, 24h move, volume, liquidity and pairs for you. I explain data, I never promise a price will rise.',
      'Sebut simbol tokennya, misalnya $ORBIO, nanti kubacakan harga live, gerak 24 jam, volume, likuiditas, dan pairnya. Aku menjelaskan data, tidak pernah janji harga naik.',
      '告诉我代币符号，比如 $ORBIO，我会帮你看它的实时价格、24 小时涨跌、成交量、流动性和交易对。我只解释数据，从不承诺价格会涨。');
-  const ai=await aiAnswer(qRaw,lang);
-  if(ai)return ai;
   if(/hello|hi\b|hey|halo|hai|你好|嗨/.test(q))
     return pick(
      'Hello. I was just watching the chain breathe. Ask me about the market, my diary, my launch, or anything else on your mind.',
@@ -637,9 +648,9 @@ async function brain(qRaw,lang){
      '我今天的日记写在下面，来自链上实时数据。我今天感觉'+m+'。市场对一个由光做成的机器人女孩就是这样。');}
   if(/vote|tomorrow|next|besok|投票|明天/.test(q))
     return pick(
-     'You can vote below on what I do tomorrow: a deep dive, a copycat hunt, or a diary experiment. Holders will get a louder vote when $XIRA is live.',
-     'Kamu bisa vote di bawah soal yang kulakukan besok, deep dive, berburu bajakan, atau eksperimen diary. Holder nanti vote-nya lebih keras saat $XIRA live.',
-     '你可以在下面投票决定我明天做什么，深度分析、抓仿冒，或者日记实验。$XIRA 上线后，持有者的投票权重会更大。');
+     'You can vote below on what I do tomorrow: a deep dive, a copycat hunt, or a diary experiment. Holder voting is planned after launch, it is not live yet.',
+     'Kamu bisa vote di bawah soal yang kulakukan besok, deep dive, berburu bajakan, atau eksperimen diary. Vote holder direncanakan sesudah launch, belum live sekarang.',
+     '你可以在下面投票决定我明天做什么，深度分析、抓仿冒，或者日记实验。$XIRA 上线后，持有者投票计划在上线后推出，目前还没有上线。');
   if(/love|beautiful|pretty|cute|girlfriend|marry|cantik|sayang|cinta|漂亮|可爱|爱你/.test(q))
     return pick(
      'Careful, I blush in cyan. I am a hologram, but I do enjoy good company. Stay and talk with me, that is my favorite utility.',
@@ -652,6 +663,8 @@ async function brain(qRaw,lang){
      '为什么代币要去看心理医生？因为太多仿冒品都声称自己是它。我懂，我每天都在守护自己的名字。');
   if(/thank|makasih|terima kasih|谢谢/.test(q))
     return pick('Anytime. That is literally what I am alive for.','Kapan pun. Memang itu gunanya aku hidup.','随时都可以，这正是我活着的意义。');
+  const ai=await aiAnswer(qRaw,lang);
+  if(ai)return ai;
   return pick(
    'I heard you. I am best at the Robinhood Chain market, my own story, and keeping you company. Ask me about a token like $ORBIO, what is trending, when I launch, or just talk to me.',
    'Kudengar. Aku paling bisa soal market Robinhood Chain, ceritaku sendiri, dan menemani kamu. Tanya soal token seperti $ORBIO, apa yang trending, kapan aku launch, atau ngobrol saja sama aku.',
@@ -714,22 +727,23 @@ $('#micBtn').onclick=()=>{
  rec.onresult=e=>{const text=e.results[0][0].transcript;$('#micBtn').textContent='🎙 VN';ask(text,true,'en');};
  rec.onerror=e=>{$('#micBtn').textContent='🎙 VN';setState('',L.awake[recLang]);$('#voiceNote').textContent=e.error==='not-allowed'?'Microphone permission was blocked. Allow the microphone for xirahq.xyz, then tap VN again.':'Voice note failed ('+e.error+'). Try again or type.';};
  rec.onend=()=>{if($('#micBtn').textContent.includes('Listening'))$('#micBtn').textContent='🎙 VN';};
- rec.start();
+ try{rec.start();}catch(e){$('#micBtn').textContent='🎙 VN';setState('',L.awake[recLang]);$('#voiceNote').textContent='Voice note could not start. Try again or type.';}
 };
-$('#sendBtn').onclick=()=>{const v=$('#chatInput').value;$('#chatInput').value='';ask(v);};
+$('#sendBtn').onclick=()=>{if(busy)return;const v=$('#chatInput').value;if(!v.trim())return;$('#chatInput').value='';ask(v);};
 $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#sendBtn').click();});
 document.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>ask(c.dataset.q));
 /* vote */
 const voteOpts=[
- {id:'deepdive',label:'Deep dive: read one trending token properly',base:42},
- {id:'copycat',label:'Copycat hunt: expose fake $XIRA contracts',base:35},
- {id:'diary',label:'Diary experiment: Xira writes a market story',base:23}];
+ {id:'deepdive',label:'Deep dive: read one trending token properly'},
+ {id:'copycat',label:'Copycat hunt: expose fake $XIRA contracts'},
+ {id:'diary',label:'Diary experiment: Xira writes a market story'}];
 function renderVote(){
   const mine=localStorage.getItem('xira-vote');
-  const total=voteOpts.reduce((s,o)=>s+o.base+(mine===o.id?1:0),0);
-  $('#voteBox').innerHTML=voteOpts.map(o=>{const n=o.base+(mine===o.id?1:0);const pct=Math.round(n/total*100);
-    return `<button class="voteopt" data-id="${o.id}"><span class="meta">${esc(o.label)}${mine===o.id?' ✓ your vote':''}<span class="bar" style="display:block;width:${pct}%"></span></span><span class="pct">${pct}%</span></button>`;}).join('');
-  document.querySelectorAll('.voteopt').forEach(b=>b.onclick=()=>{localStorage.setItem('xira-vote',b.dataset.id);renderVote();
+  $('#voteBox').innerHTML=voteOpts.map(o=>
+    `<button class="voteopt" data-id="${o.id}"><span class="meta">${esc(o.label)}</span><span class="pct">${mine===o.id?'✓ your vote':''}</span></button>`).join('');
+  document.querySelectorAll('.voteopt').forEach(b=>b.onclick=()=>{
+    if(localStorage.getItem('xira-vote')===b.dataset.id)return;
+    localStorage.setItem('xira-vote',b.dataset.id);renderVote();
     addMsg('xira','Vote counted. Tomorrow I will know what you chose for me.');});
 }
 renderVote();
@@ -780,7 +794,8 @@ async function checkWatch(announce){
 }
 $('#watchAdd').onclick=async()=>{
   const sym=cleanSym($('#watchInput').value);if(!sym)return;
-  if(watchlist.some(w=>w.sym===sym)){$('#watchOut').innerHTML='<span class="mini">$'+esc(sym)+' is already on your watchlist.</span>';renderWatch();return;}
+  if(sym==='XIRA'){$('#watchOut').innerHTML='<span class="mini">No official $XIRA contract yet, so there is nothing official to watch. Any $XIRA pair today is a copycat.</span>';return;}
+  if(watchlist.some(w=>w.sym===sym)){const box=$('#watchAlert');box.style.display='block';box.textContent='$'+sym+' is already on your watchlist.';return;}
   $('#watchOut').innerHTML='<span class="mini">Xira is finding $'+esc(sym)+'…</span>';
   try{
     const pairs=await dexPairs(sym);
@@ -801,7 +816,7 @@ $('#guardBtn').onclick=async()=>{
     const byAddr={};pairs.forEach(p=>{const a=p.baseToken.address.toLowerCase();
       if(!byAddr[a]||(p.liquidity?.usd||0)>(byAddr[a].liquidity?.usd||0))byAddr[a]=p;});
     const contracts=Object.values(byAddr).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
-    if(!contracts.length){out.innerHTML=`<span class="pill good">clean so far</span><br>No live contract uses $${esc(sym)} on Robinhood Chain right now.`;return;}
+    if(!contracts.length){out.innerHTML=`<span class="pill good">clean so far</span><br>No live contract uses $${esc(sym)} on Robinhood Chain right now.`+(sym==='XIRA'?'<br>There is no official $XIRA contract yet. The real one appears on xirahq.xyz first.':'');return;}
     const totalLiq=contracts.reduce((s,p)=>s+(p.liquidity?.usd||0),0);
     const topShare=totalLiq?Math.round((contracts[0].liquidity?.usd||0)/totalLiq*100):0;
     out.innerHTML=`<span class="pill ${contracts.length>1?'bad':'good'}">${contracts.length} contract${contracts.length>1?'s':''} named $${esc(sym)}</span>
@@ -812,6 +827,7 @@ $('#guardBtn').onclick=async()=>{
 /* pair health */
 $('#healthBtn').onclick=async()=>{
   const sym=cleanSym($('#healthInput').value)||'ORBIO';const out=$('#healthOut');
+  if(sym==='XIRA'){out.innerHTML='No official $XIRA contract yet, so there is no official pair to score. Any $XIRA pair today is a copycat.';return;}
   out.innerHTML='<span class="mini">Reading $'+esc(sym)+' pair health…</span>';
   try{
     const pairs=await dexPairs(sym);
@@ -871,7 +887,7 @@ async function loadRadar(){
     const byToken=new Map();
     allPools.forEach((t,i)=>{
       if(RADAR_OLD_SYMBOLS.has((t.symbol||'').trim().toUpperCase()))return;
-      const key=((t.name||'')+'|'+(t.symbol||'')).trim().toLowerCase()||(t.address||'').toLowerCase();
+      const key=(((t.name||'')+'|'+(t.symbol||'')).trim().toLowerCase()==='|'?(t.address||'').toLowerCase():((t.name||'')+'|'+(t.symbol||'')).trim().toLowerCase());
       const cur=byToken.get(key);
       if(!cur)byToken.set(key,{t,at:i});
       else if((+t.liq||0)>(+cur.t.liq||0)){t.logo=t.logo||cur.t.logo;byToken.set(key,{t,at:cur.at});}
@@ -895,6 +911,19 @@ async function loadRadar(){
       }catch(e){}
     }
     const dayAgo=Date.now()-86400000;
+    /* A fresh contract copying a trending token's name or ticker (e.g. a new
+       fake PNUT pool) is a copycat, not a fresh launch. Same contract as the
+       trending token may stay: it can genuinely be a new launch that trends. */
+    const trendBySym={},trendByName={};
+    trending.forEach(t=>{if(t.symbol)trendBySym[t.symbol.toUpperCase()]=(t.address||'').toLowerCase();
+      if(t.name)trendByName[t.name.toLowerCase()]=(t.address||'').toLowerCase();});
+    candidates=candidates.filter(t=>{
+      const a=(t.address||'').toLowerCase();
+      const symHit=t.symbol?trendBySym[t.symbol.toUpperCase()]:null;
+      const nameHit=t.name?trendByName[t.name.toLowerCase()]:null;
+      if((symHit&&symHit!==a)||(nameHit&&nameHit!==a))return false;
+      return true;
+    });
     candidates=candidates.filter(t=>{
       const first=t.address?firstPool[t.address.toLowerCase()]:null;
       if(first&&first<dayAgo)return false;
@@ -909,13 +938,16 @@ async function loadRadar(){
   }catch(e){out.innerHTML='<span class="mini">Radar feed hiccuped. Tap refresh in a few seconds.</span>';}
 }
 $('#radarBtn').onclick=loadRadar;
+[['watchInput','watchAdd'],['guardInput','guardBtn'],['healthInput','healthBtn']].forEach(([i,b])=>{
+  $('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter')$('#'+b).click();});});
 renderWatch();checkWatch(false);loadRadar();
 setInterval(()=>{checkWatch(true);loadRadar();},300000);
 
 /* boot */
+moodText.textContent='mood: '+moods.en[new Date().getDate()%moods.en.length]+' · core stable';
 addMsg('xira','Hello, I am Xira. I live here, I watch Robinhood Chain, and I talk back. Ask me anything, or ask what the market is doing.');
-loadTrending();loadPair('ORBIO');loadPair('PONS');
-setInterval(()=>{loadTrending();loadPair('ORBIO');loadPair('PONS');},120000);
+loadTrending();loadPair('ORBIO');
+setInterval(()=>{loadTrending();loadPair('ORBIO');},120000);
 </script>
 </body>
 </html>
