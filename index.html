@@ -124,10 +124,20 @@ h2{font-size:clamp(24px,5vw,32px);margin-bottom:6px}
 .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
 .chip:hover{color:var(--cyan);border-color:var(--cyan)}
 /* market */
-.ticker{display:flex;gap:26px;overflow-x:auto;padding:12px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:none}
-.ticker::-webkit-scrollbar{display:none}
-.tick{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;color:var(--muted)}
-.tick b{color:var(--text)}
+.ticker{overflow:hidden;padding:14px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.market-row{display:flex;width:max-content;gap:12px;padding:0 6px 12px;animation:marketWalk 42s linear infinite;will-change:transform}
+.market-row.reverse{animation-direction:reverse;animation-duration:48s}
+.ticker:hover .market-row,.ticker:active .market-row{animation-play-state:paused}
+@keyframes marketWalk{to{transform:translateX(calc(-50% - 6px))}}
+.market-card{width:196px;flex:none;border:1px solid var(--line);background:linear-gradient(160deg,rgba(20,48,86,.72),rgba(10,18,38,.82));border-radius:18px;padding:14px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.market-card .mc-top{display:flex;align-items:center;gap:9px;min-width:0}
+.market-card .mc-name{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.market-card .mc-sym{color:var(--muted);font-size:12px}
+.market-card .mc-price{font-size:20px;font-weight:800;margin-top:12px}
+.market-card .mc-meta{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;margin-top:7px;font-size:12px;color:var(--muted)}
+.tick{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;color:var(--muted);padding:0 4px 12px}
+@media(max-width:560px){.market-card{width:168px;padding:12px}.market-card .mc-price{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.market-row{animation:none}}
 .up{color:var(--green)}.down{color:var(--red)}
 .tlogo{width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--panel2);flex:none}
 .tlogo-fallback{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#123,#2a1a4a);color:var(--cyan);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
@@ -246,7 +256,7 @@ footer a{color:var(--cyan);text-decoration:none}
   </div>
 </div>
 
-<div class="ticker" id="ticker"><span class="tick">loading live market…</span></div>
+<div class="ticker" id="ticker" aria-label="Live Robinhood Chain market"><span class="tick">loading live market…</span></div>
 
 <section id="talk">
   <h2>Talk to Xira</h2>
@@ -517,7 +527,10 @@ function renderTrending(){
   $('#trendBody').innerHTML=trending.map(t=>`<tr><td><div class="tok">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<span><span class="nm">${esc(t.name)}</span><br><span class="sym">$${esc(t.symbol)}</span></span></div></td>
     <td>${fmtPrice(t.price)}</td><td class="${+t.change>=0?'up':'down'}">${fmtChange(t.change)}</td>
     <td class="hide">${fmtUsd(t.vol)}</td><td>${fmtUsd(t.liq)}</td></tr>`).join('');
-  $('#ticker').innerHTML=trending.map(t=>`<span class="tick">${logoHtml(t.symbol,t.logo,null,t.logoAlt)}<b>$${esc(t.symbol)}</b> ${fmtPrice(t.price)} <span class="${+t.change>=0?'up':'down'}">${fmtChange(t.change)}</span></span>`).join('');
+  const card=t=>`<article class="market-card"><div class="mc-top">${logoHtml(t.symbol,t.logo,34,t.logoAlt)}<span style="min-width:0;flex:1;text-align:left"><span class="mc-name">${esc(t.name)}</span><br><span class="mc-sym">$${esc(t.symbol)}</span></span></div><div class="mc-price">${fmtPrice(t.price)}</div><div class="mc-meta"><span class="${+t.change>=0?'up':'down'}">${Math.abs(+t.change)>=1000?((+t.change>=0?'+':'')+(+t.change/1000).toFixed(1)+'K%'):fmtChange(t.change)} 24h</span><span>Vol ${fmtUsd(t.vol)}</span></div></article>`;
+  const row=(items,reverse)=>{const cards=items.map(card).join('');return `<div class="market-row${reverse?' reverse':''}">${cards}<span aria-hidden="true" style="display:contents">${cards}</span></div>`;};
+  const half=Math.ceil(trending.length/2);
+  $('#ticker').innerHTML=row(trending.slice(0,half),false)+(trending.length>half?row(trending.slice(half),true):'');
   writeDiary();
 }
 async function loadPair(sym){
