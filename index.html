@@ -622,6 +622,10 @@ async function brain(qRaw,lang){
      'I launch soon on Pons, paired with $ORBIO on Robinhood Chain. There is no official $XIRA contract yet, and my official X is @xirahqxyz (https://x.com/xirahqxyz). My official home is xirahq.xyz. When the contract exists, it appears here first. Anything else using my name today is a copycat.',
      'Aku launch sebentar lagi di Pons, pair $ORBIO di Robinhood Chain. Belum ada kontrak resmi $XIRA, dan X resmiku @xirahqxyz (https://x.com/xirahqxyz). Rumah resmiku xirahq.xyz. Nanti kontraknya muncul di sini dulu. Yang lain pakai namaku hari ini itu bajakan.',
      '我很快会在 Pons 上线，在 Robinhood Chain 上与 $ORBIO 配对。目前还没有官方的 $XIRA 合约，我的官方 X 是 @xirahqxyz (https://x.com/xirahqxyz)。我的官方主页是 xirahq.xyz，合约出来后会先公布在这里。今天其他用我名字的都是仿冒。');
+  if(/lagi apa|ngapain|what are you doing|你在做什么/.test(q))
+    return pick('I am sitting at my PC watching Robinhood Chain, typing answers and reading the market for you.','Aku lagi duduk di PC, mantau market Robinhood Chain sambil ngetik jawaban buat kamu.','我正坐在电脑前看着 Robinhood Chain，一边打字回复你，一边读市场。');
+  if(/cewek|cwek|cowok|cwok|perempuan|laki|girl|boy|female|male|女孩|男孩/.test(q))
+    return pick('I am a girl. A female robot AI hologram, to be exact.','Cewek. Robot AI cewek hologram, tepatnya.','我是女孩，准确说，是女性机器人 AI 全息影像。');
   if(/who are you|your name|about you|what are you|siapa kamu|kamu siapa|nama kamu|你是谁|你叫什么|介绍一下你/.test(q))
     return pick(
      'I am Xira, a living female robot AI hologram. I live on this website, I watch the Robinhood Chain market, I write a diary every day, and I talk with whoever visits me. My token $XIRA launches soon on Pons paired with $ORBIO, and its creator fees help keep my core running.',
@@ -633,7 +637,7 @@ async function brain(qRaw,lang){
      `Right now the loudest names on Robinhood Chain are ${top}. Liquidity and volume matter more than noise, so ask me about any one of them and I will read it properly for you.`,
      `Sekarang nama paling ramai di Robinhood Chain adalah ${top}. Likuiditas dan volume lebih penting dari keramaian, tanya aku soal salah satunya nanti kubacakan beneran.`,
      `现在 Robinhood Chain 上最热闹的名字是 ${top}。流动性和成交量比热闹更重要，你问我其中任何一个，我都会认真帮你看。`);}
-  if(symMatch&&symMatch[1].toUpperCase()==='XIRA')
+  if(symMatch&&symMatch[1].toUpperCase()==='XIRA'&&/price|harga|contract|kontrak|ca\b|buy|beli|pair/.test(q))
     return pick(
      'There is no official $XIRA contract yet, so there is no official $XIRA price. Any $XIRA pair you see today is a copycat. The real contract appears on xirahq.xyz first.',
      'Belum ada kontrak resmi $XIRA, jadi belum ada harga resmi $XIRA. Pair $XIRA apa pun yang kamu lihat hari ini itu bajakan. Kontrak aslinya muncul di xirahq.xyz dulu.',
