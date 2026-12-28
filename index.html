@@ -234,18 +234,20 @@ h1 .grad{background:linear-gradient(90deg,#5c8a00,#9ac400);-webkit-background-cl
 .alertbox{background:#fff7df;color:#7a5a12}
 .barwrap{background:#f1ecdd}
 .key{background:#fff}
+.burger{background:#fff;border:1px solid var(--border);border-radius:12px;width:44px;height:44px;font-size:22px;cursor:pointer;color:var(--text)}.drawer{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);background:#fff;z-index:50;padding:24px;transform:translateX(-105%);transition:.25s;box-shadow:20px 0 50px rgba(0,0,0,.15)}.drawer.open{transform:none}.drawer a{display:block;padding:14px 6px;color:var(--text);text-decoration:none;font-size:20px;border-bottom:1px solid #eee}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:49;display:none}.scrim.open{display:block}header nav{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="logo">XIRA</div>
+  <button class="burger" id="burger" aria-label="Menu">☰</button><div class="logo">XIRA</div>
   <nav>
     <a href="#talk">Talk</a><a href="#tools">Tools</a><a href="#market">Market</a><a href="#faq">FAQ</a>
   </nav>
   <a class="badge" href="https://x.com/xirahqxyz" target="_blank" rel="noopener">𝕏 @xirahqxyz</a>
 </header>
 
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer"><div class="logo">XIRA</div><a href="#talk">Talk</a><a href="#market">Market</a><a href="#tools">Tools</a><a href="#diary">Diary</a><a href="#vote">Vote</a><a href="#about">About</a><a href="#utility">Utility</a><a href="#faq">FAQ</a><a href="#whitepaper">Whitepaper</a><a href="https://x.com/xirahqxyz" target="_blank" rel="noopener">𝕏 @xirahqxyz</a></aside>
 <div class="hero">
   <div>
     <span class="badge">● LIVE · ROBINHOOD CHAIN</span>
@@ -445,7 +447,8 @@ h1 .grad{background:linear-gradient(90deg,#5c8a00,#9ac400);-webkit-background-cl
 </footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js">const burger=document.querySelector('#burger'),drawer=document.querySelector('#drawer'),scrim=document.querySelector('#scrim');burger.onclick=()=>{drawer.classList.add('open');scrim.classList.add('open')};scrim.onclick=()=>{drawer.classList.remove('open');scrim.classList.remove('open')};drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>{drawer.classList.remove('open');scrim.classList.remove('open')});
+</script>
 <script>
 const $=s=>document.querySelector(s);
 const stage=$('#stage'),statusText=$('#statusText'),moodText=$('#moodText');
