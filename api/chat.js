@@ -1,6 +1,7 @@
 const ALLOWED_ORIGINS = new Set([
   'https://xirahq.xyz',
-  'https://www.xirahq.xyz'
+  'https://www.xirahq.xyz',
+  'https://xirahq-site.vercel.app'
 ]);
 
 function send(res, status, body, origin) {
@@ -23,7 +24,6 @@ module.exports = async function handler(req, res) {
   if (origin && !ALLOWED_ORIGINS.has(origin)) return send(res, 403, { error: 'origin_not_allowed' }, origin);
 
   const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) return send(res, 503, { error: 'ai_unavailable' }, origin);
 
   let body = req.body;
   if (typeof body === 'string') {
@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
   const timer = setTimeout(() => controller.abort(), 20000);
 
   try {
-    const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const upstream = apiKey ? await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       signal: controller.signal,
       headers: {
@@ -65,7 +65,7 @@ module.exports = async function handler(req, res) {
         max_tokens: 220,
         temperature: 0.7
       })
-    });
+    }) : await fetch('https://text.pollinations.ai/openai', {method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:'You are Xira, a living female robot AI hologram on xirahq.xyz. Reply only in '+language+'. Warm, clear, under 90 words. Do not invent market numbers or contracts. $XIRA has no official contract yet, launches soon on Pons paired with $ORBIO. Never promise profit.'},{role:'user',content:message}]})});
 
     if (!upstream.ok) return send(res, 503, { error: 'ai_unavailable' }, origin);
     const data = await upstream.json();
