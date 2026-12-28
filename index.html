@@ -265,7 +265,7 @@ h1 .grad{background:linear-gradient(90deg,#5c8a00,#9ac400);-webkit-background-cl
     <div class="grid"></div>
     <div class="ring"></div><div class="ring ring2"></div>
     <figure class="xira-photo" aria-label="Xira, a beautiful female robot AI hologram seated upright at her hologram PC, both robot hands and fingers typing on the keyboard">
-      <video class="base" src="assets/xira-typing.mp4" poster="assets/xira-cream-portrait.webp" autoplay muted loop playsinline aria-label="Xira female robot AI hologram seated at her PC typing"></video>
+      <video class="base" src="assets/xira-typing.mp4" poster="assets/xira-cream-portrait.webp" muted loop playsinline preload="auto" aria-label="Xira female robot AI hologram seated at her PC typing"></video>
     </figure>
     <div class="statusbar">
       <div id="statusText">Xira is awake. Ask her something.</div>
@@ -443,7 +443,7 @@ h1 .grad{background:linear-gradient(90deg,#5c8a00,#9ac400);-webkit-background-cl
 <script>
 const $=s=>document.querySelector(s);
 const stage=$('#stage'),statusText=$('#statusText'),moodText=$('#moodText');
-function setState(state,text){stage.className='stage'+(state?' '+state:'');if(text)statusText.textContent=text;}
+function setState(state,text){stage.className='stage'+(state?' '+state:'');if(text)statusText.textContent=text;const v=document.querySelector('.xira-photo video');if(v){if(state==='typing'){v.play().catch(()=>{})}else{v.pause();v.currentTime=0}}}
 /* Xira photo layers animate via CSS: breathing body, both robot hands typing. */
 /* ---------- market data ---------- */
 let trending=[],pairInfo={};
