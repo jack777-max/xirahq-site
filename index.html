@@ -236,6 +236,7 @@ h1 .grad{background:linear-gradient(90deg,#5c8a00,#9ac400);-webkit-background-cl
 .key{background:#fff}
 .burger{background:#fff;border:1px solid var(--border);border-radius:12px;width:44px;height:44px;font-size:22px;cursor:pointer;color:var(--text)}.drawer{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);background:#fff;z-index:50;padding:24px;transform:translateX(-105%);transition:.25s;box-shadow:20px 0 50px rgba(0,0,0,.15)}.drawer.open{transform:none}.drawer a{display:block;padding:14px 6px;color:var(--text);text-decoration:none;font-size:20px;border-bottom:1px solid #eee}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:49;display:none}.scrim.open{display:block}header nav{display:none!important}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}.hero h1{font-size:clamp(38px,9vw,72px)}.hero .facts,.hero .cta{display:none}.hero .stage{width:min(520px,100%)}.hero .sub{margin:0 auto}
+section{display:none}section.show{display:block}.ticker{display:none}
 </style>
 </head>
 <body>
@@ -1028,6 +1029,7 @@ moodText.textContent='mood: '+moods.en[new Date().getDate()%moods.en.length]+' Â
 addMsg('xira','Hello, I am Xira. I live here, I watch Robinhood Chain, and I talk back. Ask me anything, or ask what the market is doing.');
 loadTrending();loadPair('ORBIO');
 setInterval(()=>{loadTrending();loadPair('ORBIO');},120000);
+function showSec(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('show',x.id===id));if(id)document.querySelector('#'+id)?.scrollIntoView({behavior:'smooth'})}document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showSec(a.getAttribute('href').slice(1))}));if(location.hash)showSec(location.hash.slice(1));
 </script>
 </body>
 </html>
