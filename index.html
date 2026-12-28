@@ -335,6 +335,12 @@ h1 .grad{background:linear-gradient(90deg,#5c8a00,#9ac400);-webkit-background-cl
       <div class="toolout" id="healthOut"><span class="mini">Thin liquidity and many copies score low. Deep and old scores high.</span></div>
     </div>
     <div class="tool">
+      <h3>Deep Scanner</h3>
+      <p>Paste a contract or ticker. Xira reads the pair, copies, flow, and risk.</p>
+      <div class="toolrow"><input id="deepInput" placeholder="$ORBIO or 0x..." maxlength="60"><button class="btn primary" id="deepBtn">Scan deep</button></div>
+      <div class="toolout" id="deepOut"><span class="mini">Liquidity, volume, age, buys, sells, copycats, and a plain verdict.</span></div>
+    </div>
+    <div class="tool">
       <h3>Launch Radar</h3>
       <p>Fresh launches only. New pools of old tokens are filtered out.</p>
       <div class="toolrow"><button class="btn primary" id="radarBtn">Refresh radar</button></div>
@@ -891,6 +897,45 @@ $('#healthBtn').onclick=async()=>{
       <div class="mini" style="margin-top:8px">A health reading from live data, not a buy signal.</div>`;
   }catch(e){out.innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
 };
+
+/* deep scanner */
+$('#deepBtn').onclick=async()=>{
+  const raw=$('#deepInput').value.trim();const out=$('#deepOut');
+  if(!raw){out.innerHTML='<span class="mini">Paste a ticker or contract first.</span>';return;}
+  out.innerHTML='<span class="mini">Xira is reading the chain...</span>';
+  try{
+    let pairs=[];
+    if(/^0x[0-9a-fA-F]{40}$/.test(raw)){
+      const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+raw);const d=await r.json();
+      pairs=(d.pairs||[]).filter(p=>p.chainId==='robinhood').sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0));
+    }else pairs=await dexPairs(cleanSym(raw));
+    if(!pairs.length){out.innerHTML='No live Robinhood Chain pair found for that input.';return;}
+    const p=pairs[0],liq=p.liquidity?.usd||0,vol=p.volume?.h24||0,fdv=p.fdv||p.marketCap||0;
+    const addrs=new Set(pairs.map(x=>x.baseToken.address.toLowerCase())).size;
+    const buys=p.txns?.h24?.buys||0,sells=p.txns?.h24?.sells||0;
+    const ratio=liq?vol/liq:0,liqFdv=fdv?liq/fdv*100:0;
+    const risks=[];
+    if(liq<5000)risks.push('liquidity is thin');
+    if(ratio>3)risks.push('volume is very hot versus liquidity');
+    if(addrs>1)risks.push(addrs+' contracts share this ticker');
+    if(sells>buys*1.5&&sells>20)risks.push('sellers dominate the last 24h');
+    if(p.pairCreatedAt&&Date.now()-p.pairCreatedAt<86400000)risks.push('pair is under one day old');
+    const verdict=risks.length?('Watch: '+risks.join(', ')+'.'):'No loud warning in live pair data. Still not a buy signal.';
+    out.innerHTML=`<span class="pill ${risks.length?'bad':'good'}">$${esc(p.baseToken.symbol)} deep scan</span>
+      <div class="row"><span>Contract</span><b>${shortAddr(p.baseToken.address)}</b></div>
+      <div class="row"><span>Price</span><b>${fmtPrice(p.priceUsd)}</b></div>
+      <div class="row"><span>Liquidity</span><b>${fmtUsd(liq)}</b></div>
+      <div class="row"><span>Volume 24h</span><b>${fmtUsd(vol)}</b></div>
+      <div class="row"><span>FDV</span><b>${fmtUsd(fdv)}</b></div>
+      <div class="row"><span>Liquidity / FDV</span><b>${liqFdv.toFixed(1)}%</b></div>
+      <div class="row"><span>Pair</span><b>${esc(p.dexId)} / ${esc(p.quoteToken.symbol)}</b></div>
+      <div class="row"><span>Pair age</span><b>${ageText(p.pairCreatedAt)}</b></div>
+      <div class="row"><span>Buys / sells 24h</span><b>${buys} / ${sells}</b></div>
+      <div class="row"><span>Contracts same ticker</span><b>${addrs}</b></div>
+      <div class="mini" style="margin-top:8px">${esc(verdict)}</div>
+      <div class="mini"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open live chart</a></div>`;
+  }catch(e){out.innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
+};
 /* launch radar */
 /* Established tokens never belong on Launch Radar: a brand new pool for an
    old token (or a fresh contract copying its name, e.g. a fake $PONS pool
@@ -969,7 +1014,7 @@ async function loadRadar(){
   }catch(e){out.innerHTML='<span class="mini">Radar feed hiccuped. Tap refresh in a few seconds.</span>';}
 }
 $('#radarBtn').onclick=loadRadar;
-[['watchInput','watchAdd'],['guardInput','guardBtn'],['healthInput','healthBtn']].forEach(([i,b])=>{
+[['watchInput','watchAdd'],['guardInput','guardBtn'],['healthInput','healthBtn'],['deepInput','deepBtn']].forEach(([i,b])=>{
   $('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter')$('#'+b).click();});});
 renderWatch();checkWatch(false);loadRadar();
 setInterval(()=>{checkWatch(true);loadRadar();},300000);
