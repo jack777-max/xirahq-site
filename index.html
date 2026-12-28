@@ -1030,7 +1030,7 @@ moodText.textContent='mood: '+moods.en[new Date().getDate()%moods.en.length]+' Â
 addMsg('xira','Hello, I am Xira. I live here, I watch Robinhood Chain, and I talk back. Ask me anything, or ask what the market is doing.');
 loadTrending();loadPair('ORBIO');
 setInterval(()=>{loadTrending();loadPair('ORBIO');},120000);
-function showSec(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('show',x.id===id));if(id)document.querySelector('#'+id)?.scrollIntoView({behavior:'smooth'})}document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showSec(a.getAttribute('href').slice(1))}));if(location.hash)showSec(location.hash.slice(1));
+function showSec(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('show',x.id===id));const el=document.querySelector('#'+id);if(el){el.querySelectorAll('details').forEach(d=>d.open=true);el.scrollIntoView({behavior:'smooth'})}}document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showSec(a.getAttribute('href').slice(1))}));if(location.hash)showSec(location.hash.slice(1));
 </script>
 </body>
 </html>
