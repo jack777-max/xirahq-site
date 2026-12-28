@@ -625,7 +625,7 @@ async function aiAnswer(q,lang){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),14000);
   try{
-    const r=await fetch('/api/chat',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,lang})});
+    const r=await fetch('https://xirahq-site.vercel.app/api/chat',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,lang})});
     if(!r.ok)return null;
     const d=await r.json();
     return typeof d.answer==='string'&&d.answer.trim()?d.answer.trim():null;
