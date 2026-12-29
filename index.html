@@ -237,6 +237,7 @@ h1 .grad{background:linear-gradient(90deg,#5c8a00,#9ac400);-webkit-background-cl
 .burger{background:#fff;border:1px solid var(--border);border-radius:12px;width:44px;height:44px;font-size:22px;cursor:pointer;color:var(--text)}.drawer{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);background:#fff;z-index:50;padding:24px;transform:translateX(-105%);transition:.25s;box-shadow:20px 0 50px rgba(0,0,0,.15)}.drawer.open{transform:none}.drawer a{display:block;padding:14px 6px;color:var(--text);text-decoration:none;font-size:20px;border-bottom:1px solid #eee}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:49;display:none}.scrim.open{display:block}header nav{display:none!important}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}.hero h1{font-size:clamp(38px,9vw,72px)}.hero .facts,.hero .cta{display:none}.hero .stage{width:min(520px,100%)}.hero .sub{margin:0 auto}
 section{display:none}section.show,section#talk{display:block}.ticker{display:none}
+.countdown{display:inline-flex;flex-direction:column;gap:2px;margin-top:16px;padding:12px 22px;background:#fff;border:1px solid var(--border);border-radius:999px;box-shadow:0 10px 28px rgba(90,80,40,.08)}.countdown b{font-size:clamp(20px,5vw,30px);letter-spacing:.04em;color:var(--text)}.countdown span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b7a63}
 </style>
 </head>
 <body>
@@ -255,6 +256,7 @@ section{display:none}section.show,section#talk{display:block}.ticker{display:non
     <span class="badge">● LIVE · ROBINHOOD CHAIN</span>
     <h1>what would you like to <span class="grad">ask?</span></h1>
     <p class="sub">chat, market, scanner, voice.</p>
+    <div class="countdown" aria-label="XIRA launch countdown"><span>$XIRA launches in</span><b id="countdown">--:--:--</b><span>Dec 30 · 15:00 UTC · Pons</span></div>
     <div class="cta">
       <a class="btn primary" href="#talk">Talk to Xira</a>
       <a class="btn" href="#market">See the market</a>
@@ -1030,6 +1032,7 @@ moodText.textContent='mood: '+moods.en[new Date().getDate()%moods.en.length]+' �
 addMsg('xira','Hello, I am Xira. I live here, I watch Robinhood Chain, and I talk back. Ask me anything, or ask what the market is doing.');
 loadTrending();loadPair('ORBIO');
 setInterval(()=>{loadTrending();loadPair('ORBIO');},120000);
+const launchAt=Date.UTC(2026,11,30,15,0,0);function tickCountdown(){const el=document.querySelector('#countdown');if(!el)return;let ms=launchAt-Date.now();if(ms<=0){el.textContent='LIVE NOW';return;}const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;el.textContent=h+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';}tickCountdown();setInterval(tickCountdown,1000);
 function showSec(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('show',x.id===id));const el=document.querySelector('#'+id);if(el){el.querySelectorAll('details').forEach(d=>d.open=true);el.scrollIntoView({behavior:'smooth'})}}document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showSec(a.getAttribute('href').slice(1))}));if(location.hash)showSec(location.hash.slice(1));
 </script>
 </body>
