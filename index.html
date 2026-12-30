@@ -324,6 +324,12 @@ section{display:none}section.show,section#talk{display:block}.ticker{display:non
   <div class="alertbox" id="watchAlert"></div>
   <div class="tools">
     <div class="tool">
+      <h3>Xira Morning Brief</h3>
+      <p>Your watchlist, read back to you by voice.</p>
+      <div class="toolrow"><button class="btn primary" id="briefBtn">Make my brief</button><button class="btn" id="briefVoice">Hear Xira</button></div>
+      <div class="toolout" id="briefOut"><span class="mini">Add tokens to your watchlist, then Xira reads what moved, what is loud, and what to watch.</span></div>
+    </div>
+    <div class="tool">
       <h3>Xira Watchlist</h3>
       <p>Add a token. Get alerts on big moves.</p>
       <div class="toolrow"><input id="watchInput" placeholder="$ORBIO" maxlength="12"><button class="btn primary" id="watchAdd">Watch it</button><button class="btn" id="watchRefresh">Check now</button></div>
@@ -852,6 +858,20 @@ $('#watchAdd').onclick=async()=>{
   }catch(e){$('#watchOut').innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
 };
 $('#watchRefresh').onclick=()=>checkWatch(true);
+/* morning brief */
+let lastBrief='';
+$('#briefBtn').onclick=async()=>{
+  const out=$('#briefOut');out.innerHTML='<span class="mini">Xira is reading your watchlist...</span>';
+  try{
+    await checkWatch(false);
+    const mine=watchlist.length?watchlist.map(w=>{const d=w.startPrice?((w.price-w.startPrice)/w.startPrice*100):0;return `$${w.sym} ${fmtPrice(w.price)}, ${d>=0?'up':'down'} ${Math.abs(d).toFixed(1)}% since you added it, liquidity ${fmtUsd(w.liq)}`;}).join('. '):'Your watchlist is empty, so this is the general chain brief';
+    const loud=trending.slice(0,3).map(t=>`$${t.symbol} ${fmtChange(t.change)}`).join(', ');
+    lastBrief=`Good morning. ${mine}. The loudest names on Robinhood Chain right now are ${loud}. I am watching for copycats and thin liquidity. That is the data, not a promise.`;
+    out.innerHTML='<div class="mini">'+esc(lastBrief)+'</div>';
+  }catch(e){out.innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
+};
+$('#briefVoice').onclick=()=>{if(!lastBrief)$('#briefOut').innerHTML='<span class="mini">Make your brief first, then hear Xira read it.</span>';else speakXira(lastBrief);};
+
 /* copycat guard */
 $('#guardBtn').onclick=async()=>{
   const sym=cleanSym($('#guardInput').value)||'XIRA';const out=$('#guardOut');
