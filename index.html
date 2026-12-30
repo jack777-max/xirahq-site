@@ -652,7 +652,7 @@ async function brain(qRaw,lang){
   if(/contract|kontrak|ca\b|launch|when.*xira|xira.*when|kapan.*(xira|launch)|合约|什么时候|上线|发射/.test(q))
     return pick(
      'I am live on Pons, paired with $ORBIO on Robinhood Chain. My official CA is 0x11545d4985efcfdbe26efc3bb470abaa3242f5e7, my official X is @xirahqxyz (https://x.com/xirahqxyz), and my official home is xirahq.xyz. Any other $XIRA contract is a copycat.',
-     'Aku launch sebentar lagi di Pons, pair $ORBIO di Robinhood Chain. Belum ada kontrak resmi $XIRA, dan X resmiku @xirahqxyz (https://x.com/xirahqxyz). Rumah resmiku xirahq.xyz. Nanti kontraknya muncul di sini dulu. Yang lain pakai namaku hari ini itu bajakan.',
+     'Aku sudah live di Pons, pair $ORBIO di Robinhood Chain. Ca resmiku 0x11545d4985efcfdbe26efc3bb470abaa3242f5e7, X resmiku @xirahqxyz (https://x.com/xirahqxyz), rumah resmiku xirahq.xyz. Kontrak $XIRA lain itu bajakan.',
      '我很快会在 Pons 上线，在 Robinhood Chain 上与 $ORBIO 配对。目前还没有官方的 $XIRA 合约，我的官方 X 是 @xirahqxyz (https://x.com/xirahqxyz)。我的官方主页是 xirahq.xyz，合约出来后会先公布在这里。今天其他用我名字的都是仿冒。');
   if(/lagi apa|ngapain|what are you doing|你在做什么/.test(q))
     return pick('I am sitting at my PC watching Robinhood Chain, typing answers and reading the market for you.','Aku lagi duduk di PC, mantau market Robinhood Chain sambil ngetik jawaban buat kamu.','我正坐在电脑前看着 Robinhood Chain，一边打字回复你，一边读市场。');
@@ -661,9 +661,9 @@ async function brain(qRaw,lang){
   if(/who are you|your name|about you|what are you|siapa kamu|kamu siapa|nama kamu|你是谁|你叫什么|介绍一下你/.test(q))
     return pick(
      'I am Xira, a living female robot AI hologram. I live on this website, I watch the Robinhood Chain market, I write a diary every day, and I talk with whoever visits me. My token $XIRA is live on Pons paired with $ORBIO, and its creator fees help keep my core running.',
-     'Aku Xira, robot AI cewek hologram yang hidup di web ini. Aku memantau market Robinhood Chain, nulis diary tiap hari, dan ngobrol sama siapa pun yang mampir. Tokenku $XIRA launch sebentar lagi di Pons pair $ORBIO, fee creatornya membantu coreku tetap jalan.',
+     'Aku Xira, robot AI cewek hologram yang hidup di web ini. Aku memantau market Robinhood Chain, nulis diary tiap hari, dan ngobrol sama siapa pun yang mampir. Tokenku $XIRA sudah live di Pons pair $ORBIO, fee creatornya membantu coreku tetap jalan.',
      '我是 Xira，一个活在这个网站里的女性机器人 AI 全息影像。我关注 Robinhood Chain 的市场，每天写日记，也和每一位来访者聊天。我的代币 $XIRA 很快会在 Pons 上线，与 $ORBIO 配对，创作者费用会帮助我的核心持续运行。');
-  if(/trending|hot|market|pasar|chain doing|what.*moving|gimana.*(pasar|market)|市场|行情|热门|趋势/.test(q)&&trending.length){
+  if(/what is trending|what.*trending|trending now|hot now|market now|pasar sekarang|gimana.*(pasar|market)|up the most|paling naik|市场怎么样|行情怎么样|热门|趋势/.test(q)&&trending.length){
     const top=trending.slice(0,5).map(t=>`$${t.symbol} ${fmtPrice(t.price)} (${fmtChange(t.change)})`).join(', ');
     return pick(
      `Right now the loudest names on Robinhood Chain are ${top}. Liquidity and volume matter more than noise, so ask me about any one of them and I will read it properly for you.`,
@@ -672,7 +672,7 @@ async function brain(qRaw,lang){
   if(symMatch&&symMatch[1].toUpperCase()==='XIRA'&&/price|harga|contract|kontrak|ca\b|buy|beli|pair/.test(q))
     return pick(
      'My official CA is 0x11545d4985efcfdbe26efc3bb470abaa3242f5e7. Only trust that contract, any other $XIRA pair is a copycat.',
-     'Belum ada kontrak resmi $XIRA, jadi belum ada harga resmi $XIRA. Pair $XIRA apa pun yang kamu lihat hari ini itu bajakan. Kontrak aslinya muncul di xirahq.xyz dulu.',
+     'Ca resmiku 0x11545d4985efcfdbe26efc3bb470abaa3242f5e7. Percaya hanya kontrak itu, pair $XIRA lain itu bajakan.',
      '目前还没有官方的 $XIRA 合约，所以也没有官方价格。今天你看到的任何 $XIRA 交易对都是仿冒，真正的合约会先公布在 xirahq.xyz。');
   if(symMatch)return tokenAnswer(symMatch[1],lang);
   if(/price|harga|volume|liquidity|likuiditas|pair|token|coin|buy|sell|beli|jual|pump|moon|价格|成交量|流动性|买|卖/.test(q))
