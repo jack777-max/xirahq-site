@@ -929,6 +929,27 @@ $('#deepBtn').onclick=async()=>{
     if(sells>buys*1.5&&sells>20)risks.push('sellers dominate the last 24h');
     if(p.pairCreatedAt&&Date.now()-p.pairCreatedAt<86400000)risks.push('pair is under one day old');
     const verdict=risks.length?('Watch: '+risks.join(', ')+'.'):'No loud warning in live pair data. Still not a buy signal.';
+    let chainHtml='';
+    try{
+      const rpc=async(method,params)=>{const r=await fetch('https://rpc.mainnet.chain.robinhood.com',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const d=await r.json();if(d.error)throw new Error(d.error.message);return d.result;};
+      const ca=p.baseToken.address;
+      const latest=parseInt(await rpc('eth_blockNumber',[]),16);
+      const from='0x'+Math.max(0,latest-200000).toString(16);
+      const logs=await rpc('eth_getLogs',[{address:ca,fromBlock:from,toBlock:'latest',topics:['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef']}]);
+      const supplyHex=await rpc('eth_call',[{to:ca,data:'0x18160ddd'},'latest']);
+      const supply=BigInt(supplyHex);
+      const bal=new Map();
+      const addr=t=>'0x'+t.slice(-40).toLowerCase();
+      logs.forEach(l=>{const f=addr(l.topics[1]),t=addr(l.topics[2]),v=BigInt(l.data);bal.set(f,(bal.get(f)||0n)-v);bal.set(t,(bal.get(t)||0n)+v);});
+      const holders=[...bal.entries()].filter(([,v])=>v>0n).sort((a,b)=>a[1]<b[1]?1:-1);
+      const top=holders.slice(0,10);
+      const pct=v=>supply?Number(v*10000n/supply)/100:0;
+      const top10=top.reduce((a,[,v])=>a+pct(v),0);
+      chainHtml=`<div class="row"><span>Chain holders seen</span><b>${holders.length}</b></div>
+      <div class="row"><span>Top 10 hold</span><b>${top10.toFixed(1)}%</b></div>
+      <div class="mini">Top holders from Transfer logs, last 200,000 blocks. ${top.slice(0,5).map(([a,v])=>shortAddr(a)+' '+pct(v).toFixed(1)+'%').join(', ')}</div>`;
+      if(top10>50)chainHtml+='<div class="mini">Watch: top 10 wallets hold over half the supply seen.</div>';
+    }catch(e){chainHtml='<div class="mini">Chain holder read failed this time. Pair data above is still live.</div>';}
     out.innerHTML=`<span class="pill ${risks.length?'bad':'good'}">$${esc(p.baseToken.symbol)} deep scan</span>
       <div class="row"><span>Contract</span><b>${shortAddr(p.baseToken.address)}</b></div>
       <div class="row"><span>Price</span><b>${fmtPrice(p.priceUsd)}</b></div>
@@ -940,7 +961,7 @@ $('#deepBtn').onclick=async()=>{
       <div class="row"><span>Pair age</span><b>${ageText(p.pairCreatedAt)}</b></div>
       <div class="row"><span>Buys / sells 24h</span><b>${buys} / ${sells}</b></div>
       <div class="row"><span>Contracts same ticker</span><b>${addrs}</b></div>
-      <div class="mini" style="margin-top:8px">${esc(verdict)}</div>
+      ${chainHtml}<div class="mini" style="margin-top:8px">${esc(verdict)}</div>
       <div class="mini"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open live chart</a></div>`;
   }catch(e){out.innerHTML='<span class="mini">My market feed hiccuped. Try again in a few seconds.</span>';}
 };
